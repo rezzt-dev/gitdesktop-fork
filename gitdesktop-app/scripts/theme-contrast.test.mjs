@@ -16,8 +16,9 @@ function declarations(selector) {
   );
 }
 
-// Convert the shipped OKLCH tokens to linear sRGB for WCAG relative luminance.
-// Clipping matches the display gamut; no dependency or copied palette to drift.
+// Convert CSS color tokens to sRGB channels for WCAG relative luminance.
+// Supports the OKLCH tokens the theme shipped with and the neutral hex tokens
+// of the Enki palette; clipping matches the display gamut, no dependency.
 function color(tokens, name, seen = new Set()) {
   assert.ok(!seen.has(name), `Circular token ${name}`);
   seen.add(name);
@@ -25,6 +26,18 @@ function color(tokens, name, seen = new Set()) {
   assert.ok(value, `Missing token ${name}`);
   const alias = value.match(/^var\((--[\w-]+)\)$/);
   if (alias) return color(tokens, alias[1], seen);
+  const hex = value.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+  if (hex) {
+    const digits =
+      hex[1].length === 3
+        ? [...hex[1]].map((c) => c + c).join("")
+        : hex[1];
+    const linear = (channel) => {
+      const c = channel / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return [0, 2, 4].map((i) => linear(parseInt(digits.slice(i, i + 2), 16)));
+  }
   const match = value.match(/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/);
   assert.ok(match, `Unsupported color ${name}: ${value}`);
   const [, lightness, chroma, hue] = match.map(Number);

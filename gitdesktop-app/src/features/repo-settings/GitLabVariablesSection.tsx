@@ -147,7 +147,7 @@ export function GitLabVariablesSection({
             data-confirm-fallback
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            placeholder="VARIABLE_KEY"
+            placeholder="variable_key"
             autoComplete="off"
             spellCheck={false}
             className="font-mono"
@@ -293,7 +293,7 @@ function VariableRow({
             className="text-muted-foreground hover:text-destructive"
             onClick={onConfirm}
             aria-label={`Delete ${rowName}`}
-            title="Delete"
+            title="delete"
           >
             <XIcon />
           </Button>

@@ -213,7 +213,7 @@ function BlameCommitCell({
         <div className="flex flex-col gap-1.5">
           <p className="font-mono text-muted-foreground">{short}</p>
           <p className="line-clamp-2 font-medium break-words">{line.summary}</p>
-          <p className="text-muted-foreground">
+          <p className="verbatim text-muted-foreground">
             {line.author}
             {whenIso && (
               <>

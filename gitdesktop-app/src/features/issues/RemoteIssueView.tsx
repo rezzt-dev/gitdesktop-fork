@@ -670,7 +670,7 @@ export function RemoteIssueView({
               <DisabledReasonButton
                 variant="outline"
                 size="xs"
-                aria-label="More actions"
+                aria-label="more actions"
                 disabled
                 reason={ISSUE_SWITCH_LOADING_REASON}
               >
@@ -1263,7 +1263,7 @@ export function RemoteIssueView({
                     <DisabledReasonButton
                       variant="outline"
                       size="icon-sm"
-                      aria-label="Other close options"
+                      aria-label="other close options"
                       disabled={closeBlocked}
                       reason={closeReason}
                     />
@@ -1319,7 +1319,7 @@ export function RemoteIssueView({
             the actions would stay put and the title collapse instead. Growing also
             replaces the spacer that used to right-align them. */}
         <div className="flex flex-wrap items-start gap-2">
-          <h2 className="min-w-0 flex-auto text-sm font-medium break-words">
+          <h2 className="verbatim min-w-0 flex-auto text-sm font-medium break-words">
             {issue.title}{" "}
             <span className="font-normal text-muted-foreground">
               #{issue.number}
@@ -1349,7 +1349,7 @@ export function RemoteIssueView({
               disabled={detailsPlaceholder}
               reason={staleReason}
               onClick={openIssueEdit}
-              title="Edit the title and description"
+              title="edit the title and description"
             >
               <PencilSimpleIcon data-icon="inline-start" />
               Edit
@@ -1378,7 +1378,7 @@ export function RemoteIssueView({
                   <DisabledReasonButton
                     variant="outline"
                     size="xs"
-                    aria-label="More actions"
+                    aria-label="more actions"
                     disabled={detailsPlaceholder}
                     reason={staleReason}
                   />
@@ -1555,7 +1555,7 @@ export function RemoteIssueView({
                         <Button
                           variant="ghost"
                           size="icon-xs"
-                          aria-label="Description actions"
+                          aria-label="description actions"
                           className="text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                         />
                       }
@@ -1702,7 +1702,7 @@ export function RemoteIssueView({
         <CommentComposer
           ref={composerRef}
           ariaLabel="Leave a comment"
-          placeholder="Leave a comment…"
+          placeholder="leave a comment…"
           value={compose.value}
           onChange={compose.set}
           onSubmit={submitComment}
@@ -1725,7 +1725,7 @@ export function RemoteIssueView({
                   disabled={busy}
                   reason={composerReason}
                   onClick={() => compose.set("")}
-                  title="Discard this draft (e.g. a quote reply)"
+                  title="discard this draft (e.g. a quote reply)"
                 >
                   Clear
                 </DisabledReasonButton>
@@ -1743,7 +1743,7 @@ export function RemoteIssueView({
         form={edit.form}
         open={edit.open && hold.interactive}
         onOpenChange={edit.setOpen}
-        title="Edit issue"
+        title="edit issue"
         description={`Updates the title and description of #${number} on ${remoteLabel}.`}
         contentClassName="sm:max-w-lg"
         bodyTextareaClassName="max-h-72 min-h-24 resize-y font-mono"

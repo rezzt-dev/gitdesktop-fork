@@ -225,7 +225,7 @@ export function RebaseOntoDialog({
                     <span className="shrink-0 font-mono text-muted-foreground">
                       {c.hash.slice(0, 7)}
                     </span>
-                    <span className="truncate" title={c.subject}>
+                    <span className="verbatim truncate" title={c.subject}>
                       {c.subject}
                     </span>
                   </li>

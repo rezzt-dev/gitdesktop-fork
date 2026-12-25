@@ -2,7 +2,11 @@ import { useSelector } from "@tanstack/react-store";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { PRIVACY_POLICY_URL, resetAnalyticsId } from "@/lib/analytics";
+import {
+  analyticsConfigured,
+  PRIVACY_POLICY_URL,
+  resetAnalyticsId,
+} from "@/lib/analytics";
 import { withForm } from "@/lib/form";
 import type { AUTO_FETCH_INTERVALS } from "@/lib/settings/api";
 import { settingsFormOpts } from "./settings-form";
@@ -117,62 +121,66 @@ export const GeneralSection = withForm({
             the linked site.
           </p>
         </div>
-        <div className="space-y-1.5">
-          <form.AppField name="analyticsEnabled">
-            {(field) => (
-              <field.CheckboxField
-                label="Send anonymous usage data"
-                className="flex cursor-pointer items-center gap-2 text-xs"
-              />
-            )}
-          </form.AppField>
-          <p className="text-xs text-muted-foreground">
-            Sends anonymous, content-free usage events to PostHog (EU region) to
-            help improve the app. No code, file names, repo paths, or secrets
-            are ever captured. Takes effect after saving.
-          </p>
-        </div>
-        <div className="space-y-1.5">
-          <form.AppField name="recordReplay">
-            {(field) => (
-              <field.CheckboxField
-                label="Allow masked session recordings"
-                className="flex cursor-pointer items-center gap-2 text-xs"
-              />
-            )}
-          </form.AppField>
-          <p className="text-xs text-muted-foreground">
-            Off by default. Records your interactions to help diagnose issues —
-            all text is masked and diffs, file content, and editors are blocked,
-            so recordings never reveal what you're working on. Requires usage
-            data above.
-          </p>
-        </div>
-        <div className="flex items-center gap-4 pt-1">
-          {PRIVACY_POLICY_URL && (
-            <button
-              type="button"
-              className="cursor-pointer text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
-              onClick={() => openUrl(PRIVACY_POLICY_URL)}
-            >
-              Privacy policy
-            </button>
-          )}
-          <Button
-            type="button"
-            variant="outline"
-            size="xs"
-            onClick={async () => {
-              await resetAnalyticsId();
-              toast.success("Analytics identity reset", {
-                description:
-                  "Future events use a new anonymous id, unlinkable from past ones.",
-              });
-            }}
-          >
-            Reset analytics identity
-          </Button>
-        </div>
+        {analyticsConfigured() && (
+          <>
+            <div className="space-y-1.5">
+              <form.AppField name="analyticsEnabled">
+                {(field) => (
+                  <field.CheckboxField
+                    label="Send anonymous usage data"
+                    className="flex cursor-pointer items-center gap-2 text-xs"
+                  />
+                )}
+              </form.AppField>
+              <p className="text-xs text-muted-foreground">
+                Sends anonymous, content-free usage events to PostHog (EU
+                region) to help improve the app. No code, file names, repo
+                paths, or secrets are ever captured. Takes effect after saving.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <form.AppField name="recordReplay">
+                {(field) => (
+                  <field.CheckboxField
+                    label="Allow masked session recordings"
+                    className="flex cursor-pointer items-center gap-2 text-xs"
+                  />
+                )}
+              </form.AppField>
+              <p className="text-xs text-muted-foreground">
+                Off by default. Records your interactions to help diagnose
+                issues — all text is masked and diffs, file content, and editors
+                are blocked, so recordings never reveal what you're working on.
+                Requires usage data above.
+              </p>
+            </div>
+            <div className="flex items-center gap-4 pt-1">
+              {PRIVACY_POLICY_URL && (
+                <button
+                  type="button"
+                  className="cursor-pointer text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                  onClick={() => openUrl(PRIVACY_POLICY_URL)}
+                >
+                  Privacy policy
+                </button>
+              )}
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                onClick={async () => {
+                  await resetAnalyticsId();
+                  toast.success("Analytics identity reset", {
+                    description:
+                      "Future events use a new anonymous id, unlinkable from past ones.",
+                  });
+                }}
+              >
+                Reset analytics identity
+              </Button>
+            </div>
+          </>
+        )}
       </section>
     );
   },

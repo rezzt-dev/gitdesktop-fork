@@ -182,7 +182,7 @@ export function StashesDialog({
         {/* Segmented source toggle — keyboard-focusable native buttons. */}
         <div
           role="group"
-          aria-label="Stash source"
+          aria-label="stash source"
           className="flex shrink-0 gap-1"
         >
           <Button
@@ -228,7 +228,7 @@ export function StashesDialog({
                       )}
                       onClick={() => setSelectedIndex(stash.index)}
                     >
-                      <p className="truncate text-xs font-medium">
+                      <p className="verbatim truncate text-xs font-medium">
                         {stash.message}
                       </p>
                       <p className="mt-0.5 text-[11px] text-muted-foreground">
@@ -248,7 +248,7 @@ export function StashesDialog({
                     variant="ghost"
                     size="xs"
                     className="text-destructive"
-                    aria-label="Drop stash"
+                    aria-label="drop stash"
                     disabled={busy}
                     onClick={() => setConfirmDrop(effectiveIndex)}
                   >
@@ -435,7 +435,9 @@ function RecoverableView({
                 )}
                 onClick={() => setSelectedSha(o.sha)}
               >
-                <p className="truncate text-xs font-medium">{o.message}</p>
+                <p className="verbatim truncate text-xs font-medium">
+                  {o.message}
+                </p>
                 <p className="mt-0.5 text-[11px] text-muted-foreground">
                   <RelativeTime date={o.date} /> · {o.fileCount} file
                   {o.fileCount === 1 ? "" : "s"}
@@ -469,7 +471,7 @@ function RecoverableView({
       <ConfirmDialog
         open={confirmRestore !== null}
         onCancel={() => setConfirmRestore(null)}
-        title="Restore over your changes?"
+        title="restore over your changes?"
         body="You have uncommitted changes — restoring may conflict. Continue?"
         confirmLabel="Restore"
         pending={restore.isPending}

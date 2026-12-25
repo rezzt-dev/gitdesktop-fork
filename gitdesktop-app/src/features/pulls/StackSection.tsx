@@ -257,7 +257,7 @@ export function StackSection({
                   #{member.number}
                 </span>
                 <span
-                  className="min-w-0 flex-1 truncate"
+                  className="verbatim min-w-0 flex-1 truncate"
                   onMouseEnter={clipTitle(member.title)}
                 >
                   {member.title}
@@ -473,7 +473,7 @@ export function StackOffer({
               #{row.number}
             </span>
             <span
-              className="min-w-0 flex-1 truncate"
+              className="verbatim min-w-0 flex-1 truncate"
               onMouseEnter={clipTitle(row.title)}
             >
               {row.title}

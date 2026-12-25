@@ -391,7 +391,7 @@ function ReconnectFlow({
                 type="button"
                 className="cursor-pointer font-mono underline underline-offset-2"
                 onClick={() => copyText(fallbackCommand, "Command copied")}
-                title="Copy command"
+                title="copy command"
               >
                 {fallbackCommand}
               </button>{" "}

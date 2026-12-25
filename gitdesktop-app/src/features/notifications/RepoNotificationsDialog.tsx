@@ -705,7 +705,7 @@ function RepoNotificationsBody({
                 onClick={() => setEdited(EMPTY_OVERRIDE)}
                 disabled={!hasOverrides}
                 reason="No overrides to reset"
-                title="Remove all overrides and inherit the global defaults"
+                title="remove all overrides and inherit the global defaults"
               >
                 Reset to global defaults
               </DisabledReasonButton>

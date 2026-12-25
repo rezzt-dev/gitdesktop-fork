@@ -247,7 +247,7 @@ export function ResolveRemotePrView({
           className="w-64 shrink-0 overflow-y-auto border-r"
           onKeyDown={onListKeyDown}
           role="listbox"
-          aria-label="Conflicted files"
+          aria-label="conflicted files"
         >
           {done ? (
             <div className="flex items-start gap-1.5 p-3 text-xs text-muted-foreground">

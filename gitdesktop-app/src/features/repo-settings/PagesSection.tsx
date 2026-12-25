@@ -166,7 +166,7 @@ function PagesDisabled({ repoPath }: { repoPath: string }) {
             <Select value={branch} onValueChange={(v) => v && setBranch(v)}>
               <SelectTrigger id="pages-branch" className="w-44">
                 <SelectValue
-                  placeholder="Pick a branch"
+                  placeholder="pick a branch"
                   onMouseEnter={clipTitleFromText}
                 />
               </SelectTrigger>
@@ -399,7 +399,7 @@ function PagesEnabled({
             <Select value={branch} onValueChange={(v) => v && setBranch(v)}>
               <SelectTrigger className="w-44">
                 <SelectValue
-                  placeholder="Branch"
+                  placeholder="branch"
                   onMouseEnter={clipTitleFromText}
                 />
               </SelectTrigger>

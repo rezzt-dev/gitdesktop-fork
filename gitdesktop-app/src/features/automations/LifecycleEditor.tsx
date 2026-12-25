@@ -149,7 +149,7 @@ function ConditionsEditor({
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Remove pattern"
+              aria-label="remove pattern"
               onClick={() =>
                 patchList(
                   key,

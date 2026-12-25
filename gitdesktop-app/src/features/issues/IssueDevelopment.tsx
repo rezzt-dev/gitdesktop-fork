@@ -168,7 +168,7 @@ export function IssueDevelopment({
               <Button
                 variant="ghost"
                 size="xs"
-                aria-label="Development actions"
+                aria-label="development actions"
               />
             }
           >
@@ -217,7 +217,7 @@ export function IssueDevelopment({
                 it from running into the number in the accessible name. */}
             <span className="sr-only">{`${word} `}</span>
             <span className="text-muted-foreground">#{pr.number}</span>
-            <span className="min-w-0 flex-1 truncate">{pr.title}</span>
+            <span className="verbatim min-w-0 flex-1 truncate">{pr.title}</span>
           </button>
         );
       })}

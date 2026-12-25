@@ -1094,7 +1094,7 @@ function MentionList({
     <div
       id="session-mention-list"
       role="listbox"
-      aria-label="Repository files"
+      aria-label="repository files"
       className="absolute bottom-full left-0 z-20 mb-1 max-h-56 w-full overflow-y-auto border bg-popover shadow-md ring-1 ring-foreground/10"
     >
       {matches.length === 0 ? (
@@ -1170,7 +1170,7 @@ function SlashList({
     <div
       id="session-slash-list"
       role="listbox"
-      aria-label="Slash commands"
+      aria-label="slash commands"
       className="absolute bottom-full left-0 z-20 mb-1 max-h-56 w-full overflow-y-auto border bg-popover shadow-md ring-1 ring-foreground/10"
     >
       {matches.length === 0 ? (
@@ -1224,7 +1224,7 @@ function SlashList({
               {badge && (
                 <span
                   className={cn(
-                    "ml-auto shrink-0 text-[10px] uppercase tracking-wide",
+                    "ml-auto shrink-0 text-[10px] lowercase tracking-wide",
                     c.kind === "skill"
                       ? "text-primary/80"
                       : "text-muted-foreground/70",

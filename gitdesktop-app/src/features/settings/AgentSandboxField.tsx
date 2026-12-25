@@ -144,7 +144,7 @@ export function AgentSandboxField({
               >
                 <SelectTrigger
                   size="sm"
-                  aria-label="Node version"
+                  aria-label="node version"
                   className="w-auto"
                 >
                   <SelectValue />

@@ -242,7 +242,7 @@ export function McpServerDialog({
               id={`${idBase}-desc`}
               value={draft.description}
               onChange={(e) => set("description", e.target.value)}
-              placeholder="Local file operations"
+              placeholder="local file operations"
             />
           </div>
 

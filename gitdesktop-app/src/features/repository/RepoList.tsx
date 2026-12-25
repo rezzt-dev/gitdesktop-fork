@@ -41,6 +41,11 @@ import { useRepoOwners } from "@/lib/git/queries";
 import { type ForgeProvider, providerLabel } from "@/lib/git/types";
 import { dispatchAction, useHotkeyAction } from "@/lib/hotkeys/hotkeys";
 import {
+  type CachedRepoMeta,
+  getRepoMetaCache,
+  setRepoMetaCache,
+} from "@/lib/repo-meta-cache";
+import {
   persistRepoVisibility,
   type RecentRepo,
   repoDisplayName,
@@ -72,6 +77,8 @@ const repoOptionId = (path: string) =>
 // happy. Best-effort by design; cleared on reload.
 const visibilityAttempted = new Set<string>();
 const VISIBILITY_BACKFILL_CONCURRENCY = 3;
+const PROBE_OK_TTL_MS = 24 * 60 * 60 * 1000;
+const PROBE_FAIL_TTL_MS = 60 * 60 * 1000;
 
 /**
  * The full forge-provider fallback chain for a repo, in ONE place so the rows,
@@ -143,8 +150,30 @@ function RecentRepoListView({
   const [frozenOrder, setFrozenOrder] = useState<string[] | null>(null);
   // The repo the one shared context menu acts on, set on right-click.
   const [menuRepo, setMenuRepo] = useState<RecentRepo | null>(null);
+  const [cachedMeta, setCachedMeta] = useState<Map<string, CachedRepoMeta>>(
+    () => new Map(),
+  );
+  const [cacheLoaded, setCacheLoaded] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const filterInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void getRepoMetaCache()
+      .then((entries) => {
+        if (cancelled) return;
+        const next = new Map<string, CachedRepoMeta>();
+        for (const entry of entries) next.set(entry.path, entry);
+        setCachedMeta(next);
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) setCacheLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // On the welcome screen "show repositories" means "jump to the filter";
   // inside the switcher popover this list is only mounted while open, so
@@ -197,7 +226,18 @@ function RecentRepoListView({
         (o.repoName || undefined) !== r?.repoName
       );
     });
-    if (stale) void persistOwners.mutateAsync(resolved).catch(() => undefined);
+    if (stale) {
+      void persistOwners.mutateAsync(resolved).catch(() => undefined);
+      void setRepoMetaCache(
+        resolved.map((o) => ({
+          path: o.path,
+          owner: o.owner || undefined,
+          host: o.host || undefined,
+          provider: o.provider || undefined,
+          repoName: o.repoName || undefined,
+        })),
+      ).catch(() => undefined);
+    }
   }, [owners.data, recents]);
 
   // Backfill visibility + fork provenance for rows whose provider resolves but
@@ -211,16 +251,26 @@ function RecentRepoListView({
   // tried at most once per app session.
   // biome-ignore lint/correctness/useExhaustiveDependencies: queryClient is stable; rerun only on the resolved rows / records
   useEffect(() => {
-    if (!owners.data) return;
+    if (!owners.data || !cacheLoaded) return;
+    const now = Date.now();
     // Resolve via the shared module-level fn (not `providerOf`, which isn't a
     // dependency) so the backfill probes exactly the repo set the badges show.
     const pending = recents
-      .filter(
-        (r) =>
-          (r.visibility === undefined || r.isFork === undefined) &&
-          resolveProvider(r, providerByPath, hostByPath) !== null &&
-          !visibilityAttempted.has(r.path),
-      )
+      .filter((r) => {
+        if (
+          (r.visibility !== undefined && r.isFork !== undefined) ||
+          resolveProvider(r, providerByPath, hostByPath) === null ||
+          visibilityAttempted.has(r.path)
+        ) {
+          return false;
+        }
+        const cached = cachedMeta.get(r.path);
+        if (cached?.probedAtMs) {
+          const ttl = cached.probeFailed ? PROBE_FAIL_TTL_MS : PROBE_OK_TTL_MS;
+          if (now - cached.probedAtMs < ttl) return false;
+        }
+        return true;
+      })
       .map((r) => r.path);
     if (pending.length === 0) return;
 
@@ -241,9 +291,23 @@ function RecentRepoListView({
           await persistRepoVisibility([
             { path, visibility, isFork, forkParent: parent ?? undefined },
           ]);
+          void setRepoMetaCache([
+            {
+              path,
+              visibility,
+              isFork,
+              forkParent: parent ?? undefined,
+              probedAtMs: Date.now(),
+              probeFailed: false,
+            },
+          ]).catch(() => undefined);
           queryClient.invalidateQueries({ queryKey: settingsKeys.settings });
         } catch {
-          // Signed out / API failure — leave the persisted value alone.
+          // Record the failure cooldown in the Rust JSON cache so restarts do
+          // not re-fire the same failing probe storm.
+          void setRepoMetaCache([
+            { path, probedAtMs: Date.now(), probeFailed: true },
+          ]).catch(() => undefined);
         }
       }
     };
@@ -255,7 +319,7 @@ function RecentRepoListView({
     return () => {
       cancelled = true;
     };
-  }, [owners.data, recents]);
+  }, [owners.data, recents, cacheLoaded, cachedMeta]);
 
   const q = filter.trim().toLowerCase();
   // Frozen BEFORE the Recent slice and the owner grouping, so section membership
@@ -380,8 +444,8 @@ function RecentRepoListView({
             setHighlight(-1);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Filter repositories"
-          aria-label="Filter repositories"
+          placeholder="filter repositories"
+          aria-label="filter repositories"
           role="combobox"
           // The listbox is always rendered (the empty state lives inside it), and
           // aria-expanded reflects popup visibility, not result count.
@@ -408,19 +472,19 @@ function RecentRepoListView({
                 onContextMenuCapture={handleContextMenu}
                 role="listbox"
                 id={REPO_LISTBOX_ID}
-                aria-label="Repositories"
+                aria-label="repositories"
               />
             }
           >
             {filtered.length === 0 ? (
               <p className="px-3 py-6 text-center text-xs text-muted-foreground">
                 {recents.length === 0
-                  ? "No repositories yet."
+                  ? "No repositories yet. Open, clone, or create one and it shows up here."
                   : "No repositories match."}
               </p>
             ) : (
               <>
-                <RepoSection title="Recent" repos={recent} {...sectionProps} />
+                <RepoSection title="recent" repos={recent} {...sectionProps} />
                 {groupNames.map((name) => (
                   <RepoSection
                     key={name}
@@ -475,7 +539,7 @@ function RepoSection({
     // Presentation wrapper so this section div (and its header <p>) doesn't sit
     // as a non-option node between the listbox and its options in the a11y tree.
     <div role="presentation">
-      <p className="px-3 pt-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+      <p className="px-3 pt-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground lowercase">
         {title}
       </p>
       {repos.map((r) => (
@@ -545,7 +609,11 @@ function RepoRow({
         <LeadingGlyph opening={opening} provider={provider} host={host} />
         <span className="min-w-0 flex-1">
           <span
-            className={cn("block truncate text-xs", repo.alias && "italic")}
+            className={cn(
+              "verbatim",
+              "block truncate text-xs",
+              repo.alias && "italic",
+            )}
             title={repo.alias ? repo.name : undefined}
           >
             {repoDisplayName(repo)}
@@ -767,8 +835,8 @@ export function RepoList(props: Parameters<typeof RecentRepoListView>[0]) {
           wrapperClassName="ml-auto"
           disabled={!hasRepos}
           reason={NO_REPOS_REASON}
-          title="Fetch all managed repositories"
-          aria-label="Fetch all managed repositories"
+          title="fetch all managed repositories"
+          aria-label="fetch all managed repositories"
           onClick={() => showBatch({ mode: "fetch" })}
         >
           <ArrowsClockwiseIcon />
@@ -778,8 +846,8 @@ export function RepoList(props: Parameters<typeof RecentRepoListView>[0]) {
           variant="ghost"
           disabled={!hasRepos}
           reason={NO_REPOS_REASON}
-          title="Pull all managed repositories"
-          aria-label="Pull all managed repositories"
+          title="pull all managed repositories"
+          aria-label="pull all managed repositories"
           onClick={() => showBatch({ mode: "pull" })}
         >
           <ArrowDownIcon />

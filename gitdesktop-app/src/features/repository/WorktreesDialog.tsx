@@ -206,7 +206,7 @@ function WorktreeList({
       <div className="min-w-0 border">
         <div
           role="listbox"
-          aria-label="Worktrees"
+          aria-label="worktrees"
           onKeyDown={onKeyDown}
           className="max-h-80 overflow-y-auto"
         >
@@ -248,7 +248,7 @@ function WorktreeList({
             size="sm"
             className="text-muted-foreground sm:mr-auto"
             disabled={repair.isPending}
-            title="Re-link worktrees after moving or renaming the repository folder"
+            title="re-link worktrees after moving or renaming the repository folder"
             onClick={handleRepair}
           >
             {repair.isPending ? (
@@ -764,7 +764,7 @@ export function LockWorktreeDialog({
             autoComplete="off"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            placeholder="Optional — e.g. on a USB drive"
+            placeholder="optional — e.g. on a usb drive"
             className="h-7"
           />
         </form>
@@ -878,7 +878,7 @@ function CreateWorktree({
             variant="ghost"
             size="icon-sm"
             onClick={onCancel}
-            aria-label="Back to worktrees"
+            aria-label="back to worktrees"
           >
             <CaretLeftIcon />
           </Button>
@@ -931,12 +931,12 @@ function CreateWorktree({
               <SelectContent>
                 {currentBranch &&
                   !branches.some((b) => b.name === currentBranch) && (
-                    <SelectItem value={currentBranch}>
+                    <SelectItem value={currentBranch} className="verbatim">
                       <SelectClipText>{currentBranch}</SelectClipText>
                     </SelectItem>
                   )}
                 {branches.map((b) => (
-                  <SelectItem key={b.name} value={b.name}>
+                  <SelectItem key={b.name} value={b.name} className="verbatim">
                     <SelectClipText>{b.name}</SelectClipText>
                   </SelectItem>
                 ))}
@@ -959,7 +959,7 @@ function CreateWorktree({
               >
                 <SelectTrigger id="wt-existing" size="sm" className="font-mono">
                   <SelectValue
-                    placeholder="Select a branch"
+                    placeholder="select a branch"
                     onMouseEnter={clipTitleFromText}
                   />
                 </SelectTrigger>
@@ -988,7 +988,7 @@ function CreateWorktree({
               setPath(e.target.value);
               setPathEdited(true);
             }}
-            placeholder="Path for the new worktree"
+            placeholder="path for the new worktree"
             className="h-7 font-mono"
           />
         </div>

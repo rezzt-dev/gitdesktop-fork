@@ -544,7 +544,7 @@ export function PushedCommitsRow({
                     className="group flex w-full cursor-pointer items-baseline gap-2 text-left"
                   >
                     <span
-                      className="min-w-0 flex-1 truncate"
+                      className="verbatim min-w-0 flex-1 truncate"
                       onMouseEnter={clipTitle(c.subject)}
                     >
                       {c.subject}
@@ -563,7 +563,7 @@ export function PushedCommitsRow({
                 <li key={c.id}>
                   <div className="flex items-baseline gap-2">
                     <span
-                      className="min-w-0 flex-1 truncate"
+                      className="verbatim min-w-0 flex-1 truncate"
                       onMouseEnter={clipTitle(c.subject)}
                     >
                       {c.subject}

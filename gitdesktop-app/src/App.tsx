@@ -1,31 +1,30 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { toast } from "sonner";
 import { ConfirmDialogHost } from "@/components/confirm-dialog-host";
+import { LazyDialogFallback } from "@/components/lazy-dialog-fallback";
+import { LazyPanelFallback } from "@/components/lazy-panel-fallback";
 import { Spinner } from "@/components/ui/spinner";
-import { ReconnectDialog } from "@/features/accounts/ReconnectDialog";
 import { ActivityStrip } from "@/features/activity/ActivityDock";
 import { useMacAppMenu } from "@/features/app-menu/useMacAppMenu";
-import { ExploreScreen } from "@/features/explore/ExploreScreen";
-import { HelpScreen } from "@/features/help/HelpScreen";
-import { MyWorkScreen } from "@/features/mywork/MyWorkScreen";
 import { RepoNotificationsDialogHost } from "@/features/notifications/RepoNotificationsDialog";
-import { BatchSyncDialog } from "@/features/repository/BatchSyncDialog";
-import { RepositoryView } from "@/features/repository/RepositoryView";
+import { useBatchSync } from "@/features/repository/batch-sync-store";
+import { RepositoryView } from "@/features/repository/repository-view-loader";
 import { usePickAndOpenRepo } from "@/features/repository/useOpenRepoByPath";
-import { FolderManager } from "@/features/repository-folders/FolderManager";
-import { SettingsScreen } from "@/features/settings/SettingsScreen";
-import { CommandPalette } from "@/features/shortcuts/CommandPalette";
-import { ShortcutsDialog } from "@/features/shortcuts/ShortcutsDialog";
 import { UpdateChecker } from "@/features/updates/UpdateChecker";
 import { WhatsNew } from "@/features/updates/WhatsNew";
-import { CloneRepoDialog } from "@/features/welcome/CloneRepoDialog";
-import { CreateRepoDialog } from "@/features/welcome/CreateRepoDialog";
 import { GitMissingScreen } from "@/features/welcome/GitMissingScreen";
 import { useRepoDrop } from "@/features/welcome/useRepoDrop";
 import { WelcomeScreen } from "@/features/welcome/WelcomeScreen";
-import { syncAnalytics, track } from "@/lib/analytics";
+import { analyticsConfigured, syncAnalytics, track } from "@/lib/analytics";
 import {
   invalidateRepoOnFocus,
   useGitInstalled,
@@ -52,6 +51,82 @@ import { nextTheme, THEME_LABELS } from "@/lib/theme";
 import { toastError } from "@/lib/toast";
 import { useLatestRef } from "@/lib/use-latest-ref";
 
+// Overlay screens and secondary dialogs load on demand: the welcome screen and
+// the always-mounted hosts stay in the boot chunk, everything else splits out.
+const SettingsScreen = lazy(() =>
+  import("@/features/settings/SettingsScreen").then((m) => ({
+    default: m.SettingsScreen,
+  })),
+);
+const HelpScreen = lazy(() =>
+  import("@/features/help/HelpScreen").then((m) => ({
+    default: m.HelpScreen,
+  })),
+);
+const ExploreScreen = lazy(() =>
+  import("@/features/explore/ExploreScreen").then((m) => ({
+    default: m.ExploreScreen,
+  })),
+);
+const MyWorkScreen = lazy(() =>
+  import("@/features/mywork/MyWorkScreen").then((m) => ({
+    default: m.MyWorkScreen,
+  })),
+);
+const FolderManager = lazy(() =>
+  import("@/features/repository-folders/FolderManager").then((m) => ({
+    default: m.FolderManager,
+  })),
+);
+const BatchSyncDialog = lazy(() =>
+  import("@/features/repository/BatchSyncDialog").then((m) => ({
+    default: m.BatchSyncDialog,
+  })),
+);
+const CloneRepoDialog = lazy(() =>
+  import("@/features/welcome/CloneRepoDialog").then((m) => ({
+    default: m.CloneRepoDialog,
+  })),
+);
+const CreateRepoDialog = lazy(() =>
+  import("@/features/welcome/CreateRepoDialog").then((m) => ({
+    default: m.CreateRepoDialog,
+  })),
+);
+const ReconnectDialog = lazy(() =>
+  import("@/features/accounts/ReconnectDialog").then((m) => ({
+    default: m.ReconnectDialog,
+  })),
+);
+const CommandPalette = lazy(() =>
+  import("@/features/shortcuts/CommandPalette").then((m) => ({
+    default: m.CommandPalette,
+  })),
+);
+const ShortcutsDialog = lazy(() =>
+  import("@/features/shortcuts/ShortcutsDialog").then((m) => ({
+    default: m.ShortcutsDialog,
+  })),
+);
+
+const SCREEN_NAMES = {
+  settings: "settings",
+  help: "the guide",
+  explore: "explore",
+  mywork: "my work",
+} as const;
+
+/**
+ * Keeps a lazy dialog in the tree once it has been opened at least once, so
+ * its open/close animations and internal state survive while its chunk stays
+ * off the boot path.
+ */
+function MountOnce({ when, children }: { when: boolean; children: ReactNode }) {
+  const [seen, setSeen] = useState(when);
+  if (when && !seen) setSeen(true);
+  return seen ? children : null;
+}
+
 function App() {
   const view = useUiStore((s) => s.view);
   const openSettings = useUiStore((s) => s.openSettings);
@@ -61,6 +136,8 @@ function App() {
   const openMyWork = useUiStore((s) => s.openMyWork);
   const toggleActivity = useUiStore((s) => s.toggleActivity);
   const repoPath = useUiStore((s) => s.repoPath);
+  const reconnectOpen = useUiStore((s) => s.reconnectTarget !== null);
+  const batchSyncSequence = useBatchSync((s) => s.sequence);
   const openRepoNotifications = useRepoNotificationsDialog((s) => s.open);
   const publishedNotificationsDraft = useNotificationsDraft((s) => s.signature);
   const clearNotificationsDraft = useNotificationsDraft((s) => s.clear);
@@ -122,6 +199,7 @@ function App() {
       !settings.data ||
       noticeShown.current ||
       settings.data.seenAnalyticsNotice ||
+      !analyticsConfigured() ||
       COLD_START
     )
       return;
@@ -314,26 +392,117 @@ function App() {
           or scrollIntoView could shift with no scrollbar to undo it. */}
       <div className="flex h-screen flex-col overflow-clip">
         {view === "welcome" && <WelcomeScreen />}
-        {view === "repo" && <RepositoryView />}
-        {view === "settings" && <SettingsScreen />}
-        {view === "help" && <HelpScreen />}
-        {view === "explore" && <ExploreScreen />}
-        {view === "mywork" && <MyWorkScreen />}
+        {view === "repo" && (
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                aria-busy
+                className="flex min-h-0 flex-1 items-center justify-center"
+              >
+                <Spinner className="size-6" />
+                <span className="sr-only">Loading repository…</span>
+              </div>
+            }
+          >
+            <RepositoryView />
+          </Suspense>
+        )}
+        {view !== "welcome" && view !== "repo" && (
+          <Suspense
+            fallback={
+              <LazyPanelFallback
+                name={SCREEN_NAMES[view]}
+                className="min-h-0 flex-1 p-4"
+              />
+            }
+          >
+            {view === "settings" && <SettingsScreen />}
+            {view === "help" && <HelpScreen />}
+            {view === "explore" && <ExploreScreen />}
+            {view === "mywork" && <MyWorkScreen />}
+          </Suspense>
+        )}
         {/* A thin activity strip for the headerless screens (the repo view uses
             its in-header dock instead); only present while a review runs. */}
         <ActivityStrip />
       </div>
       <RepoNotificationsDialogHost />
-      <FolderManager open={foldersOpen} onOpenChange={setFoldersOpen} />
-      <BatchSyncDialog />
-      <CloneRepoDialog open={cloneOpen} onOpenChange={setCloneOpen} />
-      <CreateRepoDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <MountOnce when={foldersOpen}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback
+              name="repository folders"
+              title="repository folders"
+            />
+          }
+        >
+          <FolderManager open={foldersOpen} onOpenChange={setFoldersOpen} />
+        </Suspense>
+      </MountOnce>
+      <MountOnce when={batchSyncSequence > 0}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="batch sync" title="sync repositories" />
+          }
+        >
+          <BatchSyncDialog />
+        </Suspense>
+      </MountOnce>
+      <MountOnce when={cloneOpen}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="clone" title="clone a repository" />
+          }
+        >
+          <CloneRepoDialog open={cloneOpen} onOpenChange={setCloneOpen} />
+        </Suspense>
+      </MountOnce>
+      <MountOnce when={createOpen}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="create" title="create a repository" />
+          }
+        >
+          <CreateRepoDialog open={createOpen} onOpenChange={setCreateOpen} />
+        </Suspense>
+      </MountOnce>
       <ConfirmDialogHost />
-      <ReconnectDialog />
+      <MountOnce when={reconnectOpen}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="reconnect" title="reconnect account" />
+          }
+        >
+          <ReconnectDialog />
+        </Suspense>
+      </MountOnce>
       <UpdateChecker />
       <WhatsNew />
-      <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      <MountOnce when={shortcutsOpen}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="shortcuts" title="keyboard shortcuts" />
+          }
+        >
+          <ShortcutsDialog
+            open={shortcutsOpen}
+            onOpenChange={setShortcutsOpen}
+          />
+        </Suspense>
+      </MountOnce>
+      <MountOnce when={paletteOpen}>
+        <Suspense
+          fallback={
+            <LazyDialogFallback
+              name="command palette"
+              title="command palette"
+            />
+          }
+        >
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Suspense>
+      </MountOnce>
       {COLD_START && (
         <div className="pointer-events-none fixed right-2 bottom-2 z-50 flex items-center gap-1.5 border border-warning/40 bg-warning/10 px-2 py-1 text-[11px] font-medium text-warning">
           <span className="size-1.5 rounded-full bg-warning" />

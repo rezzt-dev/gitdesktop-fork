@@ -118,7 +118,7 @@ export function RepoSwitcher() {
                   and long names paint past the button (measured). */}
               <span className="flex min-w-0 flex-col">
                 <span
-                  className="min-w-0 truncate text-sm font-medium leading-tight"
+                  className="verbatim min-w-0 truncate text-sm font-medium leading-tight"
                   onMouseEnter={clipTitle(repoLabel)}
                 >
                   {repoLabel}
@@ -132,7 +132,7 @@ export function RepoSwitcher() {
                     />
                     <span className="sr-only">worktree </span>
                     <span
-                      className="min-w-0 truncate"
+                      className="verbatim min-w-0 truncate"
                       onMouseEnter={clipTitle(worktreeName)}
                     >
                       {worktreeName}

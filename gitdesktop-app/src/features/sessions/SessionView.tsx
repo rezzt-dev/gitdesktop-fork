@@ -331,7 +331,7 @@ function SessionCanvas({
                     variant={launchPopoverOpen ? "secondary" : "ghost"}
                   />
                 }
-                title="Open a terminal in the session's container"
+                title="open a terminal in the session's container"
               >
                 <TerminalWindowIcon className="size-3.5" />
                 Terminal
@@ -377,7 +377,7 @@ function SessionCanvas({
               size="xs"
               variant={terminalOpen ? "secondary" : "ghost"}
               onClick={toggleTerminal}
-              title="Toggle the terminal"
+              title="toggle the terminal"
             >
               <TerminalWindowIcon className="size-3.5" />
               Terminal
@@ -406,7 +406,7 @@ function SessionCanvas({
       <ConfirmDialog
         open={confirmDiscard}
         onCancel={() => setConfirmDiscard(false)}
-        title="Discard this session?"
+        title="discard this session?"
         body={
           <>
             The agent's work on{" "}
@@ -426,7 +426,7 @@ function SessionCanvas({
       <ConfirmDialog
         open={confirmDelete}
         onCancel={() => setConfirmDelete(false)}
-        title="Delete this session?"
+        title="delete this session?"
         body={
           <>
             This removes the session and its conversation from the app. The work

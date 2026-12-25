@@ -492,7 +492,7 @@ function RepoOverridesBlock({ reason }: { reason: string | null }) {
               ref={listRef}
               role="group"
               tabIndex={0}
-              aria-label="Repositories with notification overrides"
+              aria-label="repositories with notification overrides"
               className="border-t outline-none"
               onKeyDown={onListKeyDown}
             >

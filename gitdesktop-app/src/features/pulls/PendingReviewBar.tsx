@@ -130,7 +130,7 @@ export function DraftCommentCard({
       <ConfirmDialog
         open={confirmDelete}
         onCancel={() => setConfirmDelete(false)}
-        title="Delete pending comment?"
+        title="delete pending comment?"
         body="This removes the draft comment from your pending review. It hasn't been posted yet."
         confirmLabel="Delete"
         confirmVariant="destructive"
@@ -208,7 +208,7 @@ export function PendingReviewBar({
       <ConfirmDialog
         open={confirmDiscard}
         onCancel={() => setConfirmDiscard(false)}
-        title="Discard pending review?"
+        title="discard pending review?"
         body={`This deletes all ${count} pending comment${count === 1 ? "" : "s"}. They haven't been posted yet and can't be recovered.`}
         confirmLabel="Discard review"
         confirmVariant="destructive"

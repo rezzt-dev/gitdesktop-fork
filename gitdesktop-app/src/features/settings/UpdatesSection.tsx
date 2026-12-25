@@ -64,8 +64,9 @@ export const UpdatesSection = withForm({
           <h2 className="screen-title pb-1">Updates</h2>
           <p className="text-xs text-muted-foreground">
             GitDesktop updates itself from GitHub Releases — signed and
-            verified, installed only with your consent. Current version:{" "}
-            <span className="font-mono">v{version || "…"}</span>.
+            verified, installed only with your consent. Those releases belong to
+            the original project, so installing one replaces this fork. Current
+            version: <span className="font-mono">v{version || "…"}</span>.
           </p>
         </div>
 
@@ -88,7 +89,7 @@ export const UpdatesSection = withForm({
           </div>
         )}
 
-        <form.AppField name="autoCheckUpdates">
+        <form.AppField name="autoCheckUpstreamUpdates">
           {(field) => (
             <field.CheckboxField
               label="Check for updates automatically"

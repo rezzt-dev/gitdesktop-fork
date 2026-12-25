@@ -37,6 +37,7 @@ import {
 } from "@/lib/jira/queries";
 import type { JiraLink } from "@/lib/jira/store";
 import type { JiraAccountInfo, JiraProject } from "@/lib/jira/types";
+import { toDisplayLowerCase } from "@/lib/text-case";
 import { toastError } from "@/lib/toast";
 import { useSeedOnOpen } from "@/lib/use-seed-on-open";
 import { cn } from "@/lib/utils";
@@ -299,9 +300,9 @@ export function RepoJiraDialog({
                     />
                   )}
                   <AvatarFallback>
-                    {(summaryAccount.displayName || "?")
-                      .charAt(0)
-                      .toUpperCase()}
+                    {toDisplayLowerCase(
+                      (summaryAccount.displayName || "?").charAt(0),
+                    )}
                   </AvatarFallback>
                 </Avatar>
               ) : (
@@ -360,7 +361,7 @@ export function RepoJiraDialog({
                     type="password"
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
-                    placeholder="Paste your Atlassian API token"
+                    placeholder="paste your atlassian api token"
                     autoComplete="off"
                   />
                 </div>
@@ -461,7 +462,7 @@ export function RepoJiraDialog({
               className="mr-auto text-destructive"
               disabled={clear.isPending}
               onClick={() => void doUnlink()}
-              title="Remove this repository's Jira link (keeps your saved credential)"
+              title="remove this repository's jira link (keeps your saved credential)"
             >
               <LinkBreakIcon data-icon="inline-start" />
               Unlink project

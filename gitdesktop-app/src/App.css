@@ -112,9 +112,9 @@
   --faint-foreground: #8a8a8a;
   --accent: #dcdcdc;
   --accent-foreground: var(--foreground);
-  --destructive: #c42b2b;
-  --success: #23764a;
-  --warning: #8a5a0b;
+  --destructive: #ad2222;
+  --success: #1d6a41;
+  --warning: #7e5208;
   --info: #2b5c9c;
   --merged: #6d3fa6;
   --border: color-mix(in srgb, var(--ink) 12%, transparent);
@@ -190,6 +190,8 @@
   --muted-foreground: #a3a9b3;
   --faint-foreground: #6e747d;
   --accent: #333841;
+  --success: #62ba8a;
+  --destructive: #ff8585;
   --input: #6c727c;
   --overlay: rgb(5 7 10 / 0.5);
 }
@@ -280,7 +282,7 @@
     background-color: var(--accent);
     color: var(--accent-foreground);
   }
-  /* Menu labels read as micro-labels: mono, small, spaced, uppercase. */
+  /* Menu labels read as micro-labels: mono, small, spaced, lowercase. */
   :is(
     [data-slot="dropdown-menu-label"],
     [data-slot="context-menu-label"],
@@ -292,9 +294,65 @@
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
+    text-transform: lowercase;
     color: var(--muted-foreground);
   }
+}
+
+/* Brand baseline (unlayered so it beats both WebKitGTK's UA reset on
+   button/input/select/textarea and unlayered vendor rules like @git-diff-view). */
+*,
+*::before,
+*::after,
+::placeholder {
+  text-transform: lowercase !important;
+}
+
+/* Content keeps its own casing: the lowercase baseline is for interface chrome
+   only. Code, diffs, identifiers, typed text and anything written by a person
+   or returned by git must read exactly as it is stored — `.verbatim` marks the
+   elements that carry it, and `.font-mono` is reserved for data. */
+:is(
+  input,
+  textarea,
+  [contenteditable="true"],
+  pre,
+  code,
+  .font-mono,
+  .verbatim,
+  .cm-editor,
+  .xterm,
+  .diff-line-content,
+  [data-sonner-toast] [data-description]
+),
+:is(
+    input,
+    textarea,
+    [contenteditable="true"],
+    pre,
+    code,
+    .font-mono,
+    .verbatim,
+    .cm-editor,
+    .xterm,
+    .diff-line-content,
+    [data-sonner-toast] [data-description]
+  )
+  * {
+  text-transform: none !important;
+}
+
+/* Key hints are chrome even though they are set in mono. */
+:root :is(kbd, [data-slot="kbd"], .keycap) {
+  text-transform: lowercase !important;
+}
+
+/* Sonner rounds its action and close buttons; the theme is square everywhere. */
+:root
+  [data-sonner-toaster]
+  [data-sonner-toast]
+  :is([data-button], [data-close-button]) {
+  border-radius: 0;
 }
 
 /* Vendored primitives (src/components/ui/, never edited) are re-skinned here
@@ -472,7 +530,7 @@
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: 0.24em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: var(--muted-foreground);
 }
 
@@ -482,7 +540,7 @@
   line-height: 1.3;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 @utility micro-label {
@@ -491,7 +549,7 @@
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: var(--muted-foreground);
 }
 

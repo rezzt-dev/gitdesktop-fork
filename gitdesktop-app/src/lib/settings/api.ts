@@ -397,8 +397,11 @@ export interface AppSettings {
   showBoardSelectionHint: boolean;
   /** Show the "drag to stage individual lines" hint in the working-tree diff. */
   showLineStageHint: boolean;
-  /** Check GitHub Releases for a new version on launch (install stays opt-in). */
-  autoCheckUpdates: boolean;
+  /** Check GitHub Releases for a new version on launch (install stays opt-in).
+   *  Off by default: the releases are the upstream project's, so installing one
+   *  replaces this fork. The key differs from upstream's `autoCheckUpdates` so
+   *  a stored `true` from an earlier build does not carry over. */
+  autoCheckUpstreamUpdates: boolean;
   /** Periodically run a background `git fetch` for the open repo so the
    *  behind-count and incoming commits stay current. Fetch only — never pulls,
    *  merges, or touches the working tree. */
@@ -519,7 +522,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   showSelectionHint: true,
   showBoardSelectionHint: true,
   showLineStageHint: true,
-  autoCheckUpdates: true,
+  autoCheckUpstreamUpdates: false,
   autoFetch: true,
   autoFetchInterval: "10",
   reviewDraftPrs: false,

@@ -286,7 +286,7 @@ function RunSteps({ job }: { job: RunJob }) {
               />
             </span>
             <span
-              className="min-w-0 flex-1 truncate"
+              className="verbatim min-w-0 flex-1 truncate"
               onMouseEnter={clipTitle(step.name)}
             >
               {step.name}
@@ -402,7 +402,7 @@ function CheckRow({
         <Icon className={cn("size-3.5", tone)} weight="fill" aria-hidden />
       </span>
       <span
-        className="min-w-0 flex-1 truncate font-medium"
+        className="verbatim min-w-0 flex-1 truncate font-medium"
         onMouseEnter={clipTitle(check.name)}
       >
         {check.name}
@@ -452,7 +452,7 @@ function CheckRow({
             type="button"
             data-row={rowId}
             onClick={() => check.detailsUrl && openUrl(check.detailsUrl)}
-            title="Open this check"
+            title="open this check"
             className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-xs"
           >
             {inner}
@@ -496,7 +496,7 @@ function CheckRow({
           <button
             type="button"
             onClick={() => check.detailsUrl && openUrl(check.detailsUrl)}
-            title="Open the full run"
+            title="open the full run"
             className="mr-2 inline-flex shrink-0 cursor-pointer items-center gap-1 text-[11px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
           >
             <ArrowSquareOutIcon className="size-3" />

@@ -155,7 +155,7 @@ export function AssigneesPopover({
           <DisabledReasonButton
             variant="ghost"
             size="xs"
-            aria-label="Edit assignees"
+            aria-label="edit assignees"
             disabled={!!disabledReason}
             reason={disabledReason}
           />
@@ -291,7 +291,7 @@ export function MilestoneMenu({
             <DisabledReasonButton
               variant="ghost"
               size="xs"
-              aria-label="Set milestone"
+              aria-label="set milestone"
               disabled={!!disabledReason}
               reason={disabledReason}
             />
@@ -313,6 +313,7 @@ export function MilestoneMenu({
               key={m.number}
               onClick={() => onChange(m.number, m.title)}
               className={cn(
+                "verbatim",
                 value === m.number && "bg-accent text-accent-foreground",
               )}
             >
@@ -372,7 +373,7 @@ export function IssueTypeMenu({
             <DisabledReasonButton
               variant="ghost"
               size="xs"
-              aria-label="Set issue type"
+              aria-label="set issue type"
               disabled={!!disabledReason}
               reason={disabledReason}
             />
@@ -398,6 +399,7 @@ export function IssueTypeMenu({
               key={t.id}
               onClick={() => onChange(t)}
               className={cn(
+                "verbatim",
                 value?.name === t.name && "bg-accent text-accent-foreground",
               )}
             >

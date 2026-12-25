@@ -375,7 +375,7 @@ function ScheduleForm({
           >
             <SelectTrigger id="bb-schedule-branch" className="w-full">
               <SelectValue
-                placeholder="Select a branch"
+                placeholder="select a branch"
                 onMouseEnter={clipTitleFromText}
               />
             </SelectTrigger>

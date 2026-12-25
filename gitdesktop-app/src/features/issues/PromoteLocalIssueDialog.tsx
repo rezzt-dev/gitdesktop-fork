@@ -410,7 +410,7 @@ export function PromoteLocalIssueDialog({
             {/* Segmented toggle: two Tab-focusable buttons with aria-pressed,
                 matching the app's existing segmented-tab idiom (each is its own
                 tab stop; Enter/Space toggles). */}
-            <div className="flex gap-2" aria-label="Publish destination">
+            <div className="flex gap-2" aria-label="publish destination">
               <DisabledReasonButton
                 variant={destination === "forge" ? "secondary" : "outline"}
                 wrapperClassName="flex-1"

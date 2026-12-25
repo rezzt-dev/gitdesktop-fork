@@ -350,7 +350,7 @@ function SubmoduleList({
       <div className="min-w-0 border">
         <div
           role="listbox"
-          aria-label="Submodules"
+          aria-label="submodules"
           onKeyDown={onKeyDown}
           className="max-h-96 overflow-y-auto"
         >
@@ -379,11 +379,13 @@ function SubmoduleList({
         </div>
         {/* No border-t: with no rows above it there is nothing to separate, and
             the container's own border would double up against it. */}
-        {!subs.isPending && list.length === 0 && (
-          <div className="space-y-2 p-3">
-            <p className="text-[11px] text-muted-foreground">
-              This repository has no submodules.
-            </p>
+        {!subs.isPending && (
+          <div className={cn("space-y-2 p-3", list.length > 0 && "border-t")}>
+            {list.length === 0 && (
+              <p className="text-[11px] text-muted-foreground">
+                This repository has no submodules.
+              </p>
+            )}
             <Button variant="outline" size="xs" onClick={onAdd}>
               <PlusIcon data-icon="inline-start" />
               Add submodule
@@ -393,15 +395,6 @@ function SubmoduleList({
       </div>
 
       <DialogFooter className="items-center">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-muted-foreground sm:mr-auto"
-          onClick={onAdd}
-        >
-          <PlusIcon data-icon="inline-start" />
-          Add submodule…
-        </Button>
         <Button variant="outline" onClick={onClose}>
           Close
         </Button>
@@ -426,7 +419,7 @@ function SubmoduleList({
                   size="icon-sm"
                   disabled={busy}
                   reason={BUSY_REASON}
-                  aria-label="More submodule actions"
+                  aria-label="more submodule actions"
                 />
               }
             >
@@ -667,7 +660,7 @@ function AddSubmodule({
             disabled={add.isPending}
             reason={ADDING_REASON}
             onClick={onCancel}
-            aria-label="Back to submodules"
+            aria-label="back to submodules"
           >
             <CaretLeftIcon />
           </DisabledReasonButton>
@@ -720,7 +713,7 @@ function AddSubmodule({
           spellCheck={false}
           value={branch}
           onChange={(e) => setBranch(e.target.value)}
-          placeholder="Optional — tracks the remote's default"
+          placeholder="optional — tracks the remote's default"
           className="h-7 font-mono"
         />
       </form>
@@ -905,7 +898,7 @@ function SetSubmoduleBranchDialog({
             spellCheck={false}
             value={branch}
             onChange={(e) => setBranchValue(e.target.value)}
-            placeholder="Empty — the remote's default"
+            placeholder="empty — the remote's default"
             className="h-7 font-mono"
           />
         </form>

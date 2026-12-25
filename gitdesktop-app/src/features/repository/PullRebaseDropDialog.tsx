@@ -124,7 +124,10 @@ export function PullRebaseDropDialog({
                   <span className="shrink-0 font-mono text-muted-foreground">
                     {c.sha.slice(0, 7)}
                   </span>
-                  <span className="min-w-0 flex-1 truncate" title={c.subject}>
+                  <span
+                    className="verbatim min-w-0 flex-1 truncate"
+                    title={c.subject}
+                  >
                     {c.subject}
                   </span>
                   {date !== "" && (

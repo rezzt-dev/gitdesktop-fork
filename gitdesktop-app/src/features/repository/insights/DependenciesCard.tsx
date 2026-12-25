@@ -260,7 +260,7 @@ function DependencyRow({ p }: { p: DependencyPackage }) {
         {url ? (
           <button
             type="button"
-            className="min-w-0 flex-1 cursor-pointer truncate text-left font-mono hover:underline focus-visible:underline focus-visible:outline-none"
+            className="verbatim min-w-0 flex-1 cursor-pointer truncate text-left font-mono hover:underline focus-visible:underline focus-visible:outline-none"
             aria-describedby={open ? cardId : undefined}
             onFocus={onNameFocus}
             onBlur={onNameBlur}
@@ -350,7 +350,7 @@ function DependencyRow({ p }: { p: DependencyPackage }) {
             }}
           >
             <div className="flex items-baseline gap-2">
-              <span className="min-w-0 flex-1 truncate font-mono text-xs font-medium">
+              <span className="verbatim min-w-0 flex-1 truncate font-mono text-xs font-medium">
                 {p.name}
               </span>
               <span className="shrink-0 text-[10px] text-muted-foreground">
@@ -469,8 +469,8 @@ export function DependenciesCard({ data }: { data: RepoDependencies }) {
       <Input
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
-        placeholder="Filter dependencies"
-        aria-label="Filter dependencies"
+        placeholder="filter dependencies"
+        aria-label="filter dependencies"
         className="h-7"
         autoComplete="off"
       />

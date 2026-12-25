@@ -29,6 +29,7 @@ import {
   useState,
   useTransition,
 } from "react";
+import { LazyDialogFallback } from "@/components/lazy-dialog-fallback";
 import { LazyPanelFallback } from "@/components/lazy-panel-fallback";
 import {
   PanelActivityBoundary,
@@ -41,43 +42,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ActionsPanel } from "@/features/actions/ActionsPanel";
-import { RunDetailView } from "@/features/actions/RunDetailView";
 import { RunSlots } from "@/features/actions/run-slots";
 import { useRunNotifications } from "@/features/actions/useRunNotifications";
-import { CodeTodoDetailView } from "@/features/code-todos/CodeTodoDetailView";
-import { CodeTodosPanel } from "@/features/code-todos/CodeTodosPanel";
 import { CommitBox } from "@/features/commit/CommitBox";
 import { CommitDialog } from "@/features/commit/CommitDialog";
-import { BranchDiffView } from "@/features/compare/BranchDiffView";
-import { ComparePanel } from "@/features/compare/ComparePanel";
 import { DiffPlaceholder } from "@/features/diff/DiffPlaceholder";
 import { DiffRestingFallback } from "@/features/diff/DiffRestingFallback";
-import { DiscussionsPanel } from "@/features/discussions/DiscussionsPanel";
-import { DiscussionView } from "@/features/discussions/DiscussionView";
 import { BlameDialog } from "@/features/history/BlameDialog";
-import { BlameFilePickerDialog } from "@/features/history/BlameFilePickerDialog";
-import { CommitDetailView } from "@/features/history/CommitDetailView";
-import { HistoryPanel } from "@/features/history/HistoryPanel";
-import { IssuesPanel } from "@/features/issues/IssuesPanel";
-import { JiraIssueView } from "@/features/issues/JiraIssueView";
-import { LocalIssueView } from "@/features/issues/LocalIssueView";
-import { RemoteIssueView } from "@/features/issues/RemoteIssueView";
-import { ProjectsBoardPanel } from "@/features/projects/ProjectsBoardPanel";
-import { CreateLocalPrDialog } from "@/features/pulls/CreateLocalPrDialog";
-import { LocalPrView } from "@/features/pulls/LocalPrView";
-import { PullRequestsPanel } from "@/features/pulls/PullRequestsPanel";
-import { RemotePrView } from "@/features/pulls/RemotePrView";
 import { useCleanupResolveWorktrees } from "@/features/pulls/useCleanupResolveWorktrees";
 import { useWatchPrHeads } from "@/features/pulls/useWatchPrHeads";
-import { RunTaskPicker } from "@/features/scripts/RunTaskPicker";
 import { TaskRunConfirm } from "@/features/scripts/TaskRunConfirm";
-import { TaskRunView } from "@/features/scripts/TaskRunView";
-import { TasksPanel } from "@/features/scripts/TasksPanel";
-import { FindingDetailView } from "@/features/security-findings/FindingDetailView";
-import { FindingsPanel } from "@/features/security-findings/FindingsPanel";
-import { TagDetailView } from "@/features/tags/TagDetailView";
-import { TagsPanel } from "@/features/tags/TagsPanel";
 import {
   forgeFeatureReady,
   useForgeSessionHealth,
@@ -108,9 +82,9 @@ import {
   type SelectedFinding,
   useUiStore,
 } from "@/lib/stores/ui";
+import { toDisplayLowerCase } from "@/lib/text-case";
 import { cn } from "@/lib/utils";
 import { ChangesPanel } from "./ChangesPanel";
-import { InsightsPanel } from "./insights/InsightsPanel";
 import { OpRecoveryBanner } from "./OpRecoveryBanner";
 import { PrCreateBanner } from "./PrCreateBanner";
 import { RepoHeader } from "./RepoHeader";
@@ -121,7 +95,7 @@ import { WorktreeRemovalBanner } from "./WorktreeRemovalBanner";
 // Base OS window title. In a `tauri dev` session (Vite serving) it gets a
 // "(Dev)" suffix so the dev instance is tellable apart in the taskbar / Alt-Tab
 // from an installed release — matching the tray tooltip set in `tray.rs`.
-const APP_TITLE = import.meta.env.DEV ? "GitDesktop (Dev)" : "GitDesktop";
+const APP_TITLE = import.meta.env.DEV ? "gitdesktop (dev)" : "gitdesktop";
 
 // The Insights board pulls in Recharts; lazy-load it so that chunk stays off
 // the boot path and only loads once the user first opens the Insights tab.
@@ -151,6 +125,151 @@ const SessionView = lazy(() =>
 const DiffViewer = lazy(() =>
   import("@/features/diff/DiffViewer").then((m) => ({
     default: m.DiffViewer,
+  })),
+);
+
+// Tab panels and detail views are code-split and mounted only after their tab
+// is first opened (see TabPanel's latch), so opening a repository pays for the
+// Changes tab and nothing else. Each lazy import carries its own module graph
+// off the initial chunk.
+const ActionsPanel = lazy(() =>
+  import("@/features/actions/ActionsPanel").then((m) => ({
+    default: m.ActionsPanel,
+  })),
+);
+const RunDetailView = lazy(() =>
+  import("@/features/actions/RunDetailView").then((m) => ({
+    default: m.RunDetailView,
+  })),
+);
+const CodeTodoDetailView = lazy(() =>
+  import("@/features/code-todos/CodeTodoDetailView").then((m) => ({
+    default: m.CodeTodoDetailView,
+  })),
+);
+const CodeTodosPanel = lazy(() =>
+  import("@/features/code-todos/CodeTodosPanel").then((m) => ({
+    default: m.CodeTodosPanel,
+  })),
+);
+const BranchDiffView = lazy(() =>
+  import("@/features/compare/BranchDiffView").then((m) => ({
+    default: m.BranchDiffView,
+  })),
+);
+const ComparePanel = lazy(() =>
+  import("@/features/compare/ComparePanel").then((m) => ({
+    default: m.ComparePanel,
+  })),
+);
+const DiscussionsPanel = lazy(() =>
+  import("@/features/discussions/DiscussionsPanel").then((m) => ({
+    default: m.DiscussionsPanel,
+  })),
+);
+const DiscussionView = lazy(() =>
+  import("@/features/discussions/DiscussionView").then((m) => ({
+    default: m.DiscussionView,
+  })),
+);
+const BlameFilePickerDialog = lazy(() =>
+  import("@/features/history/BlameFilePickerDialog").then((m) => ({
+    default: m.BlameFilePickerDialog,
+  })),
+);
+const CommitDetailView = lazy(() =>
+  import("@/features/history/CommitDetailView").then((m) => ({
+    default: m.CommitDetailView,
+  })),
+);
+const HistoryPanel = lazy(() =>
+  import("@/features/history/HistoryPanel").then((m) => ({
+    default: m.HistoryPanel,
+  })),
+);
+const IssuesPanel = lazy(() =>
+  import("@/features/issues/IssuesPanel").then((m) => ({
+    default: m.IssuesPanel,
+  })),
+);
+const JiraIssueView = lazy(() =>
+  import("@/features/issues/JiraIssueView").then((m) => ({
+    default: m.JiraIssueView,
+  })),
+);
+const LocalIssueView = lazy(() =>
+  import("@/features/issues/LocalIssueView").then((m) => ({
+    default: m.LocalIssueView,
+  })),
+);
+const RemoteIssueView = lazy(() =>
+  import("@/features/issues/RemoteIssueView").then((m) => ({
+    default: m.RemoteIssueView,
+  })),
+);
+const ProjectsBoardPanel = lazy(() =>
+  import("@/features/projects/ProjectsBoardPanel").then((m) => ({
+    default: m.ProjectsBoardPanel,
+  })),
+);
+const CreateLocalPrDialog = lazy(() =>
+  import("@/features/pulls/CreateLocalPrDialog").then((m) => ({
+    default: m.CreateLocalPrDialog,
+  })),
+);
+const LocalPrView = lazy(() =>
+  import("@/features/pulls/LocalPrView").then((m) => ({
+    default: m.LocalPrView,
+  })),
+);
+const PullRequestsPanel = lazy(() =>
+  import("@/features/pulls/PullRequestsPanel").then((m) => ({
+    default: m.PullRequestsPanel,
+  })),
+);
+const RemotePrView = lazy(() =>
+  import("@/features/pulls/RemotePrView").then((m) => ({
+    default: m.RemotePrView,
+  })),
+);
+const RunTaskPicker = lazy(() =>
+  import("@/features/scripts/RunTaskPicker").then((m) => ({
+    default: m.RunTaskPicker,
+  })),
+);
+const TaskRunView = lazy(() =>
+  import("@/features/scripts/TaskRunView").then((m) => ({
+    default: m.TaskRunView,
+  })),
+);
+const TasksPanel = lazy(() =>
+  import("@/features/scripts/TasksPanel").then((m) => ({
+    default: m.TasksPanel,
+  })),
+);
+const FindingDetailView = lazy(() =>
+  import("@/features/security-findings/FindingDetailView").then((m) => ({
+    default: m.FindingDetailView,
+  })),
+);
+const FindingsPanel = lazy(() =>
+  import("@/features/security-findings/FindingsPanel").then((m) => ({
+    default: m.FindingsPanel,
+  })),
+);
+const TagDetailView = lazy(() =>
+  import("@/features/tags/TagDetailView").then((m) => ({
+    default: m.TagDetailView,
+  })),
+);
+const TagsPanel = lazy(() =>
+  import("@/features/tags/TagsPanel").then((m) => ({
+    default: m.TagsPanel,
+  })),
+);
+const InsightsPanel = lazy(() =>
+  import("./insights/InsightsPanel").then((m) => ({
+    default: m.InsightsPanel,
   })),
 );
 
@@ -205,15 +324,30 @@ function findingKey(f: SelectedFinding): string {
 // like Insights gates its queries on the panel's own `active`-style props.
 function TabPanel({
   active,
+  fallback,
   children,
 }: {
   active: boolean;
+  fallback?: ReactNode;
   children: ReactNode;
 }) {
+  // Mount a panel only once its tab has actually been visible: the old shape
+  // rendered every hidden panel eagerly under <Activity>, which still runs each
+  // panel's render work on every repo open. After that first activation the
+  // Activity keeps the panel alive, state included.
+  const [seen, setSeen] = useState(active);
+  if (active && !seen) setSeen(true);
+  if (!seen) return null;
+  const content =
+    fallback === undefined ? (
+      children
+    ) : (
+      <Suspense fallback={fallback}>{children}</Suspense>
+    );
   return (
     <Activity mode={active ? "visible" : "hidden"}>
       <PanelActivityBoundary active={active}>
-        <PanelPortalBoundary>{children}</PanelPortalBoundary>
+        <PanelPortalBoundary>{content}</PanelPortalBoundary>
       </PanelActivityBoundary>
     </Activity>
   );
@@ -309,7 +443,7 @@ function SidebarRail({
 
   return (
     <nav
-      aria-label="Repository tabs"
+      aria-label="repository tabs"
       className="flex min-h-0 flex-1 flex-col overflow-y-auto"
       onKeyDownCapture={onKeyDownCapture}
     >
@@ -481,9 +615,16 @@ export function RepositoryView() {
   // the palette can reach it from any tab.
   const [blamePickerOpen, setBlamePickerOpen] = useState(false);
   const [blamePath, setBlamePath] = useState<string | null>(null);
+  const [blamePickerSeen, setBlamePickerSeen] = useState(false);
+  if (blamePickerOpen && !blamePickerSeen) setBlamePickerSeen(true);
   // Palette "Run a task…": the picker's open state, kept here (always mounted) so
   // the palette can reach it from any tab. Gated on tasks being enabled + present.
   const [runTaskPickerOpen, setRunTaskPickerOpen] = useState(false);
+  const [runTaskSeen, setRunTaskSeen] = useState(false);
+  if (runTaskPickerOpen && !runTaskSeen) setRunTaskSeen(true);
+  const localPrOpen = localPrCreate !== null;
+  const [localPrSeen, setLocalPrSeen] = useState(false);
+  if (localPrOpen && !localPrSeen) setLocalPrSeen(true);
   const scripts = useScripts();
   const { keys: taskRepoKeys, settled: taskKeysSettled } =
     useTaskRepoKeys(repoPath);
@@ -717,7 +858,7 @@ export function RepositoryView() {
     if (!display) return;
     const title = headLabel ? `${display} • ${headLabel}` : display;
     getCurrentWindow()
-      .setTitle(`${title} — ${APP_TITLE}`)
+      .setTitle(toDisplayLowerCase(`${title} — ${APP_TITLE}`))
       .catch(() => undefined);
   }, [repoName, alias, headLabel]);
   useLayoutEffect(() => {
@@ -860,7 +1001,7 @@ export function RepositoryView() {
                     render={
                       <button
                         type="button"
-                        aria-label="More tabs"
+                        aria-label="more tabs"
                         className={cn(
                           "relative inline-flex h-[calc(100%-1px)] shrink-0 items-center justify-center gap-1 rounded-none border border-transparent px-2 text-xs font-medium whitespace-nowrap text-foreground/60 transition-all hover:text-foreground data-popup-open:text-foreground dark:text-muted-foreground dark:hover:text-foreground [&_svg]:size-4 [&_svg]:shrink-0",
                           activeSecondary &&
@@ -907,16 +1048,75 @@ export function RepositoryView() {
               <ChangesPanel repoPath={repoPath} active={changesActive} />
               <CommitBox repoPath={repoPath} />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("history")}>
+            <TabPanel
+              active={sidebarTabActive("history")}
+              fallback={
+                <LazyPanelFallback
+                  name="history"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <HistoryPanel repoPath={repoPath} />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("compare")}>
+            <TabPanel
+              active={sidebarTabActive("compare")}
+              fallback={
+                <LazyPanelFallback
+                  name="branches"
+                  className="min-h-0 flex-1 gap-2 p-2"
+                  rows={["h-8 w-full", "h-14 w-full", "h-14 w-full"]}
+                />
+              }
+            >
               <ComparePanel repoPath={repoPath} />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("pulls")}>
+            <TabPanel
+              active={sidebarTabActive("pulls")}
+              fallback={
+                <LazyPanelFallback
+                  name="pull requests"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <PullRequestsPanel repoPath={repoPath} />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("issues")}>
+            <TabPanel
+              active={sidebarTabActive("issues")}
+              fallback={
+                <LazyPanelFallback
+                  name="issues"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <IssuesPanel repoPath={repoPath} />
             </TabPanel>
             <TabPanel active={sidebarTabActive("projects")}>
@@ -931,37 +1131,140 @@ export function RepositoryView() {
                 it this width too.
               </p>
             </TabPanel>
-            <TabPanel active={sidebarTabActive("discussions")}>
+            <TabPanel
+              active={sidebarTabActive("discussions")}
+              fallback={
+                <LazyPanelFallback
+                  name="discussions"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <DiscussionsPanel repoPath={repoPath} />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("actions")}>
+            <TabPanel
+              active={sidebarTabActive("actions")}
+              fallback={
+                <LazyPanelFallback
+                  name="workflow runs"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <ActionsPanel
                 repoPath={repoPath}
                 active={sidebarTabActive("actions")}
               />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("findings")}>
+            <TabPanel
+              active={sidebarTabActive("findings")}
+              fallback={
+                <LazyPanelFallback
+                  name="security findings"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <FindingsPanel
                 repoPath={repoPath}
                 active={sidebarTabActive("findings")}
               />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("tags")}>
+            <TabPanel
+              active={sidebarTabActive("tags")}
+              fallback={
+                <LazyPanelFallback
+                  name="tags"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <TagsPanel repoPath={repoPath} />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("insights")}>
+            <TabPanel
+              active={sidebarTabActive("insights")}
+              fallback={
+                <LazyPanelFallback
+                  name="insights"
+                  className="min-h-0 flex-1 gap-2 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-14 w-full",
+                    "h-14 w-full",
+                    "h-14 w-full",
+                  ]}
+                />
+              }
+            >
               <InsightsPanel
                 repoPath={repoPath}
                 active={sidebarTabActive("insights")}
               />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("code-todos")}>
+            <TabPanel
+              active={sidebarTabActive("code-todos")}
+              fallback={
+                <LazyPanelFallback
+                  name="code todos"
+                  className="min-h-0 flex-1 gap-1.5 p-2"
+                  rows={[
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                    "h-8 w-full",
+                  ]}
+                />
+              }
+            >
               <CodeTodosPanel
                 repoPath={repoPath}
                 active={sidebarTabActive("code-todos")}
               />
             </TabPanel>
-            <TabPanel active={sidebarTabActive("tasks")}>
+            <TabPanel
+              active={sidebarTabActive("tasks")}
+              fallback={
+                <LazyPanelFallback
+                  name="tasks"
+                  className="min-h-0 flex-1 gap-2 p-2"
+                  rows={["h-8 w-full", "h-14 w-full", "h-14 w-full"]}
+                />
+              }
+            >
               <TasksPanel />
             </TabPanel>
             {aiEnabled && (
@@ -998,7 +1301,16 @@ export function RepositoryView() {
               <DiffViewer repoPath={repoPath} />
             </Suspense>
           </TabPanel>
-          <TabPanel active={repoTab === "history"}>
+          <TabPanel
+            active={repoTab === "history"}
+            fallback={
+              <LazyPanelFallback
+                name="commit details"
+                className="gap-3 p-4"
+                rows={["h-8 w-48", "h-40 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredCommitHash ? (
               <CommitDetailView repoPath={repoPath} hash={deferredCommitHash} />
             ) : (
@@ -1008,7 +1320,16 @@ export function RepositoryView() {
               />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "compare"}>
+          <TabPanel
+            active={repoTab === "compare"}
+            fallback={
+              <LazyPanelFallback
+                name="branch comparison"
+                className="gap-3 p-4"
+                rows={["h-8 w-48", "h-40 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredCompareCommitHash ? (
               <CommitDetailView
                 repoPath={repoPath}
@@ -1029,7 +1350,16 @@ export function RepositoryView() {
               />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "pulls"}>
+          <TabPanel
+            active={repoTab === "pulls"}
+            fallback={
+              <LazyPanelFallback
+                name="pull request"
+                className="gap-3 p-4"
+                rows={["h-8 w-64", "h-36 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredPr?.kind === "remote" ? (
               <RemotePrView
                 repoPath={repoPath}
@@ -1044,7 +1374,16 @@ export function RepositoryView() {
               />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "issues"}>
+          <TabPanel
+            active={repoTab === "issues"}
+            fallback={
+              <LazyPanelFallback
+                name="issue"
+                className="gap-3 p-4"
+                rows={["h-8 w-64", "h-36 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredIssue?.kind === "remote" ? (
               <RemoteIssueView
                 repoPath={repoPath}
@@ -1066,13 +1405,31 @@ export function RepositoryView() {
               sidebar half (the aside says so). Gated on the tab being the
               visible one: <Activity> defers a hidden panel's effects but NOT its
               React Query fetches, and these are owner-wide reads. */}
-          <TabPanel active={repoTab === "projects"}>
+          <TabPanel
+            active={repoTab === "projects"}
+            fallback={
+              <LazyPanelFallback
+                name="project board"
+                className="grid auto-rows-min grid-cols-3 gap-3 p-4"
+                rows={["h-56 w-full", "h-56 w-full", "h-56 w-full"]}
+              />
+            }
+          >
             <ProjectsBoardPanel
               repoPath={repoPath}
               active={repoTab === "projects"}
             />
           </TabPanel>
-          <TabPanel active={repoTab === "discussions"}>
+          <TabPanel
+            active={repoTab === "discussions"}
+            fallback={
+              <LazyPanelFallback
+                name="discussion"
+                className="gap-3 p-4"
+                rows={["h-8 w-64", "h-36 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredDiscussion ? (
               <DiscussionView
                 repoPath={repoPath}
@@ -1085,7 +1442,16 @@ export function RepositoryView() {
               />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "actions"}>
+          <TabPanel
+            active={repoTab === "actions"}
+            fallback={
+              <LazyPanelFallback
+                name="workflow run"
+                className="gap-3 p-4"
+                rows={["h-8 w-64", "h-36 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {runId !== null ? (
               <RunSlots
                 key={repoPath}
@@ -1107,7 +1473,16 @@ export function RepositoryView() {
               />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "findings"}>
+          <TabPanel
+            active={repoTab === "findings"}
+            fallback={
+              <LazyPanelFallback
+                name="finding"
+                className="gap-3 p-4"
+                rows={["h-8 w-64", "h-36 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {selectedFinding ? (
               <FindingDetailView
                 key={findingKey(selectedFinding)}
@@ -1121,14 +1496,32 @@ export function RepositoryView() {
               />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "tags"}>
+          <TabPanel
+            active={repoTab === "tags"}
+            fallback={
+              <LazyPanelFallback
+                name="tag"
+                className="gap-3 p-4"
+                rows={["h-8 w-48", "h-40 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredTag ? (
               <TagDetailView repoPath={repoPath} tag={deferredTag.tag} />
             ) : (
               <DiffPlaceholder icon={TagIcon} message="Select a tag" />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "code-todos"}>
+          <TabPanel
+            active={repoTab === "code-todos"}
+            fallback={
+              <LazyPanelFallback
+                name="code todo"
+                className="gap-3 p-4"
+                rows={["h-8 w-48", "h-40 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             {deferredTodo ? (
               <CodeTodoDetailView
                 repoPath={repoPath}
@@ -1141,7 +1534,16 @@ export function RepositoryView() {
               <DiffPlaceholder icon={ListChecksIcon} message="Select a TODO" />
             )}
           </TabPanel>
-          <TabPanel active={repoTab === "tasks"}>
+          <TabPanel
+            active={repoTab === "tasks"}
+            fallback={
+              <LazyPanelFallback
+                name="task run"
+                className="gap-3 p-4"
+                rows={["h-8 w-48", "h-40 w-full", "h-24 w-full"]}
+              />
+            }
+          >
             <TaskRunView />
           </TabPanel>
           <TabPanel active={repoTab === "insights"}>
@@ -1189,12 +1591,20 @@ export function RepositoryView() {
 
       {/* Palette "Blame file…": pick a tracked file, then blame its worktree
           contents (no rev — "blame this file as it is now"). */}
-      <BlameFilePickerDialog
-        repoPath={repoPath}
-        open={blamePickerOpen}
-        onOpenChange={setBlamePickerOpen}
-        onPick={setBlamePath}
-      />
+      {blamePickerSeen && (
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="blame file picker" title="blame file" />
+          }
+        >
+          <BlameFilePickerDialog
+            repoPath={repoPath}
+            open={blamePickerOpen}
+            onOpenChange={setBlamePickerOpen}
+            onPick={setBlamePath}
+          />
+        </Suspense>
+      )}
       {blamePath && (
         <BlameDialog
           repoPath={repoPath}
@@ -1209,25 +1619,44 @@ export function RepositoryView() {
           panel-hosted instance would conceal with the tab that launched it
           mid-close and not finish closing until that tab is next shown. One
           instance here serves every opener. */}
-      <CreateLocalPrDialog
-        repoPath={repoPath}
-        defaultHead={localPrCreate?.defaultHead}
-        defaultBase={localPrCreate?.defaultBase}
-        open={localPrCreate !== null}
-        onOpenChange={(o) => {
-          if (!o) closeLocalPrCreate();
-        }}
-      />
+      {localPrSeen && (
+        <Suspense
+          fallback={
+            <LazyDialogFallback
+              name="local pull request"
+              title="create pull request"
+            />
+          }
+        >
+          <CreateLocalPrDialog
+            repoPath={repoPath}
+            defaultHead={localPrCreate?.defaultHead}
+            defaultBase={localPrCreate?.defaultBase}
+            open={localPrOpen}
+            onOpenChange={(o) => {
+              if (!o) closeLocalPrCreate();
+            }}
+          />
+        </Suspense>
+      )}
       {/* Hoisted: the commit path that outlives the inline box. A collapsed
           sidebar hides the aside's panels, so CommitBox's <Activity> tears down
           its effects and its `commit` hotkey with them. */}
       <CommitDialog repoPath={repoPath} />
       {/* Palette "Run a task…" picker + the shared run-confirmation dialog.
           Hoisted here so both are reachable from any tab. */}
-      <RunTaskPicker
-        open={runTaskPickerOpen}
-        onOpenChange={setRunTaskPickerOpen}
-      />
+      {runTaskSeen && (
+        <Suspense
+          fallback={
+            <LazyDialogFallback name="task picker" title="run a task" />
+          }
+        >
+          <RunTaskPicker
+            open={runTaskPickerOpen}
+            onOpenChange={setRunTaskPickerOpen}
+          />
+        </Suspense>
+      )}
       <TaskRunConfirm />
     </div>
   );

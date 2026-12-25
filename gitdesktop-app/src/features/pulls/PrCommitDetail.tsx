@@ -190,22 +190,22 @@ export function PrCommitDetail({
           variant="ghost"
           size="sm"
           onClick={onBack}
-          aria-label="Back to commits"
+          aria-label="back to commits"
           className="-ml-2 h-7 text-muted-foreground hover:text-foreground"
         >
           ‹ Commits
         </Button>
         <h2 className="text-sm font-medium">{commit.headline}</h2>
         {commit.messageBody && (
-          <pre className="max-h-24 overflow-y-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
+          <pre className="verbatim max-h-24 overflow-y-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
             {commit.messageBody}
           </pre>
         )}
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="flex size-4 items-center justify-center rounded-full bg-muted text-[9px] uppercase">
+          <span className="flex size-4 items-center justify-center rounded-full bg-muted text-[9px] lowercase">
             {commit.author.slice(0, 1)}
           </span>
-          <span>{commit.author}</span>
+          <span className="verbatim">{commit.author}</span>
           {/* Separator and date are one unit: an unparseable date renders
               nothing, and a lone bullet would dangle beside it. */}
           {parseableDate(commit.date) && (
@@ -221,7 +221,7 @@ export function PrCommitDetail({
             type="button"
             className="inline-flex items-center gap-1 font-mono hover:text-foreground"
             onClick={() => copyText(commit.oid, "SHA copied")}
-            title="Copy full SHA"
+            title="copy full sha"
           >
             {commit.oid.slice(0, 7)}
             <CopyIcon className="size-3" />

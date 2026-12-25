@@ -569,7 +569,7 @@ export function PublishDialog({
               {(field) => (
                 <field.TextField
                   label="Description (optional)"
-                  placeholder="What is this project?"
+                  placeholder="what is this project?"
                 />
               )}
             </form.AppField>

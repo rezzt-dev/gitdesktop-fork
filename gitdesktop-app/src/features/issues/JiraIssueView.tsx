@@ -100,6 +100,7 @@ import {
   useOfflineHold,
 } from "@/lib/offline-writes";
 import { useUiStore } from "@/lib/stores/ui";
+import { toDisplayLowerCase } from "@/lib/text-case";
 import { parseableDate } from "@/lib/time";
 import { toastError } from "@/lib/toast";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
@@ -130,7 +131,7 @@ function StatusChip({
 }) {
   const { Icon, tone } = statusPresentation(category);
   return (
-    <span className="inline-flex items-center gap-1 border px-1.5 py-0.5 text-[11px]">
+    <span className="verbatim inline-flex items-center gap-1 border px-1.5 py-0.5 text-[11px]">
       <Icon className={`size-3.5 shrink-0 ${tone}`} />
       {name}
       {interactive && <CaretDownIcon className="size-3 shrink-0 opacity-60" />}
@@ -268,11 +269,11 @@ export function IssueTypeMeta({
 }) {
   if (!name) return null;
   return (
-    <span className="inline-flex items-center gap-1">
+    <span className="verbatim inline-flex items-center gap-1">
       <Avatar size="sm" className="size-3.5 shrink-0 rounded-none">
         {iconUrl && <AvatarImage src={iconUrl} alt="" />}
         <AvatarFallback className="rounded-none text-[8px]">
-          {name.charAt(0).toUpperCase()}
+          {toDisplayLowerCase(name.charAt(0))}
         </AvatarFallback>
       </Avatar>
       {name}
@@ -471,6 +472,7 @@ export function JiraPriorityMenu({
         ) : (
           priorities.data.map((p) => (
             <DropdownMenuCheckboxItem
+              className="verbatim"
               key={p.id}
               checked={p.name === priorityName}
               // Base UI checkbox item: onClick drives the mutation (onSelect never
@@ -482,7 +484,7 @@ export function JiraPriorityMenu({
               <Avatar size="sm" className="size-3.5 shrink-0 rounded-none">
                 {p.iconUrl && <AvatarImage src={p.iconUrl} alt="" />}
                 <AvatarFallback className="rounded-none text-[8px]">
-                  {p.name.charAt(0).toUpperCase()}
+                  {toDisplayLowerCase(p.name.charAt(0))}
                 </AvatarFallback>
               </Avatar>
               {p.name}
@@ -633,7 +635,7 @@ export function JiraLabelsPopover({
     <div className="flex flex-wrap items-center gap-1.5">
       <Popover.Root open={open} onOpenChange={handleOpenChange}>
         <Popover.Trigger
-          render={<Button variant="ghost" size="xs" aria-label="Edit labels" />}
+          render={<Button variant="ghost" size="xs" aria-label="edit labels" />}
         >
           <TagIcon data-icon="inline-start" />
           Labels
@@ -664,8 +666,8 @@ export function JiraLabelsPopover({
                     focusRow(0);
                   }
                 }}
-                placeholder="Filter or add a label…"
-                aria-label="Filter or add a label"
+                placeholder="filter or add a label…"
+                aria-label="filter or add a label"
                 aria-invalid={hasWhitespace}
                 className="h-7"
               />
@@ -732,7 +734,7 @@ export function JiraLabelsPopover({
                         className="flex cursor-pointer items-center gap-2 px-1 py-1.5 text-xs outline-none hover:bg-muted/60 focus-visible:bg-muted/60"
                       >
                         <Checkbox checked={checked} tabIndex={-1} aria-hidden />
-                        <span className="flex-1 truncate" title={name}>
+                        <span className="verbatim flex-1 truncate" title={name}>
                           {name}
                         </span>
                       </div>
@@ -891,7 +893,7 @@ function JiraCommentItem({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label="Comment actions"
+                    aria-label="comment actions"
                     className="text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                   />
                 }
@@ -938,7 +940,7 @@ function JiraCommentItem({
       <ConfirmDialog
         open={confirmDelete}
         onCancel={() => setConfirmDelete(false)}
-        title="Delete comment?"
+        title="delete comment?"
         body={
           isOwn
             ? "This permanently deletes your comment on this Jira issue. This cannot be undone."
@@ -1087,7 +1089,7 @@ function JiraWorklogItem({
                 variant="ghost"
                 size="xs"
                 className="text-muted-foreground hover:text-foreground"
-                aria-label="Edit worklog"
+                aria-label="edit worklog"
                 onClick={beginEdit}
               >
                 Edit
@@ -1098,7 +1100,7 @@ function JiraWorklogItem({
                 variant="ghost"
                 size="xs"
                 className="text-muted-foreground hover:text-destructive"
-                aria-label="Delete worklog"
+                aria-label="delete worklog"
                 onClick={() => setConfirmDelete(true)}
               >
                 Delete
@@ -1124,8 +1126,8 @@ function JiraWorklogItem({
                 void saveEdit();
               }
             }}
-            placeholder="Time spent (e.g. 3h 30m)"
-            aria-label="Edit time spent"
+            placeholder="time spent (e.g. 3h 30m)"
+            aria-label="edit time spent"
             aria-invalid={durationTrimmed.length > 0 && !durationValid}
             disabled={update.isPending}
           />
@@ -1144,8 +1146,8 @@ function JiraWorklogItem({
                 void saveEdit();
               }
             }}
-            placeholder="Note (optional)"
-            aria-label="Edit worklog note"
+            placeholder="note (optional)"
+            aria-label="edit worklog note"
             disabled={update.isPending}
           />
           {durationTrimmed.length > 0 && !durationValid && (
@@ -1184,7 +1186,7 @@ function JiraWorklogItem({
       <ConfirmDialog
         open={confirmDelete}
         onCancel={() => setConfirmDelete(false)}
-        title="Delete worklog?"
+        title="delete worklog?"
         body={
           isOwn
             ? "This permanently deletes your logged work on this Jira issue and restores the remaining estimate. This cannot be undone."
@@ -1294,7 +1296,7 @@ export function JiraTimeTrackingSection({
   }
 
   return (
-    <section className="space-y-2" aria-label="Time tracking">
+    <section className="space-y-2" aria-label="time tracking">
       <p className="text-[11px] font-medium text-muted-foreground">
         Time tracking
       </p>
@@ -1352,8 +1354,8 @@ export function JiraTimeTrackingSection({
                 void submitLog();
               }
             }}
-            placeholder="Log work (e.g. 3h 30m)"
-            aria-label="Log work"
+            placeholder="log work (e.g. 3h 30m)"
+            aria-label="log work"
             aria-invalid={logTrimmed.length > 0 && !logValid}
             disabled={logWork.isPending}
           />
@@ -1367,8 +1369,8 @@ export function JiraTimeTrackingSection({
                 void submitLog();
               }
             }}
-            placeholder="Note (optional)"
-            aria-label="Worklog note"
+            placeholder="note (optional)"
+            aria-label="worklog note"
             disabled={logWork.isPending}
           />
           {logTrimmed.length > 0 && !logValid && (
@@ -1393,7 +1395,7 @@ export function JiraTimeTrackingSection({
         <div className="space-y-1.5 pt-0.5">
           <JiraEstimateInput
             label="Set original estimate"
-            placeholder="Original estimate (e.g. 2d)"
+            placeholder="original estimate (e.g. 2d)"
             currentDisplay={tracking.originalEstimate ?? ""}
             hasValue={originalSeconds > 0}
             pending={setOriginal.isPending}
@@ -1405,7 +1407,7 @@ export function JiraTimeTrackingSection({
           />
           <JiraEstimateInput
             label="Set remaining estimate"
-            placeholder="Remaining estimate (e.g. 1d)"
+            placeholder="remaining estimate (e.g. 1d)"
             currentDisplay={tracking.remainingEstimate ?? ""}
             hasValue={(tracking.remainingEstimateSeconds ?? 0) > 0}
             pending={setRemaining.isPending}
@@ -1788,7 +1790,7 @@ export function JiraIssueView({
                 disabled={transitionReason !== undefined}
                 reason={transitionReason}
                 onClick={() => void doTransition("reopen")}
-                title="Reopen this issue"
+                title="reopen this issue"
               >
                 <ArrowCounterClockwiseIcon data-icon="inline-start" />
                 Reopen
@@ -1800,7 +1802,7 @@ export function JiraIssueView({
                 disabled={transitionReason !== undefined}
                 reason={transitionReason}
                 onClick={() => void doTransition("close")}
-                title="Close this issue"
+                title="close this issue"
               >
                 <CheckCircleIcon data-icon="inline-start" />
                 Close
@@ -1811,7 +1813,7 @@ export function JiraIssueView({
             size="xs"
             className="cursor-pointer"
             onClick={() => openUrl(browseUrl)}
-            title="Open this issue in Jira"
+            title="open this issue in jira"
           >
             <ArrowSquareOutIcon data-icon="inline-start" />
             Jira
@@ -1932,7 +1934,7 @@ export function JiraIssueView({
         <CommentComposer
           ref={composerRef}
           ariaLabel="Leave a comment"
-          placeholder="Leave a comment…"
+          placeholder="leave a comment…"
           value={compose.value}
           onChange={compose.set}
           onSubmit={submitComment}

@@ -215,7 +215,7 @@ export function DiffModeToggle({
     // DisabledReasonButton's wrapper span has no `data-slot`, so it opts out of
     // ButtonGroup's border-collapse/rounding child selectors — this call site
     // owns the seam on the Button instead (same arrangement as SyncControls).
-    <ButtonGroup aria-label="Diff view mode">
+    <ButtonGroup aria-label="diff view mode">
       <Button
         variant={effectiveViewMode === "unified" ? "secondary" : "ghost"}
         size="xs"

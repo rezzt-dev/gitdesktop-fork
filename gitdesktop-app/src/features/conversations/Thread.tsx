@@ -191,7 +191,7 @@ export function Thread({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label="Comment actions"
+                    aria-label="comment actions"
                     className="text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                   />
                 }
@@ -338,7 +338,7 @@ export function LabelChip({ label }: { label: RepoLabel }) {
         className="size-2 shrink-0 rounded-full"
         style={{ backgroundColor: `#${label.color}` }}
       />
-      <span className="truncate" onMouseEnter={clipTitleFromText}>
+      <span className="verbatim truncate" onMouseEnter={clipTitleFromText}>
         {label.name}
       </span>
     </span>

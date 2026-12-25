@@ -82,7 +82,7 @@ export function CreateRepoDialog({
   async function pickParentDir() {
     const path = await openDialog({
       directory: true,
-      title: "Create repository in folder",
+      title: "create repository in folder",
     });
     if (path) form.setFieldValue("parentDir", path);
   }
@@ -124,7 +124,7 @@ export function CreateRepoDialog({
                 <div className="flex-1">
                   <field.TextField
                     label="Local path"
-                    placeholder="Type, paste, or choose a folder…"
+                    placeholder="type, paste, or choose a folder…"
                   />
                 </div>
                 <Button type="button" variant="outline" onClick={pickParentDir}>

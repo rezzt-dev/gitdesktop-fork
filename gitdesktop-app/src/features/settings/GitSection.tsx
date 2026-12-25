@@ -101,7 +101,7 @@ export function GitIdentitySection() {
             validators={{ onChange: ({ value }) => required(value) }}
           >
             {(field) => (
-              <field.TextField label="Name" placeholder="Your name" />
+              <field.TextField label="Name" placeholder="your name" />
             )}
           </form.AppField>
           <form.AppField
@@ -325,7 +325,7 @@ export function RepoIdentitySection({ repoPath }: { repoPath: string }) {
         <div className="grid max-w-xl grid-cols-2 gap-3">
           <form.AppField name="name">
             {(field) => (
-              <field.TextField label="Name" placeholder="Your name" />
+              <field.TextField label="Name" placeholder="your name" />
             )}
           </form.AppField>
           <form.AppField name="email">

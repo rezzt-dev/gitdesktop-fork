@@ -529,8 +529,8 @@ export function IssuesPanel({ repoPath }: { repoPath: string }) {
           <Button
             variant="outline"
             size="icon-sm"
-            aria-label="Refresh issues"
-            title="Refresh issues"
+            aria-label="refresh issues"
+            title="refresh issues"
             aria-busy={refreshing}
             onClick={refreshIssueList}
           >
@@ -552,7 +552,7 @@ export function IssuesPanel({ repoPath }: { repoPath: string }) {
           <>
             <p className="flex items-center gap-1.5 text-xs font-medium">
               <RowIcon className="size-3 shrink-0 text-muted-foreground" />
-              <span className="truncate" title={issue.title}>
+              <span className="verbatim truncate" title={issue.title}>
                 {issue.title}
               </span>
             </p>
@@ -664,7 +664,7 @@ export function IssuesPanel({ repoPath }: { repoPath: string }) {
           <>
             <p className="flex items-center gap-1.5 text-xs font-medium">
               <RowIcon className="size-3 shrink-0 text-muted-foreground" />
-              <span className="truncate" title={issue.title}>
+              <span className="verbatim truncate" title={issue.title}>
                 {issue.title}
               </span>
             </p>
@@ -743,7 +743,7 @@ export function IssuesPanel({ repoPath }: { repoPath: string }) {
                       {issue.storyPoints != null && (
                         <span
                           className="w-fit whitespace-nowrap border px-1 py-px text-[10px] text-muted-foreground"
-                          title="Story points"
+                          title="story points"
                           aria-label={`${formatStoryPoints(issue.storyPoints)} story points`}
                         >
                           {formatStoryPoints(issue.storyPoints)}

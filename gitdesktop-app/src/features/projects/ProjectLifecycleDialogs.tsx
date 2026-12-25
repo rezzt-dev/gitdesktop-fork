@@ -206,7 +206,7 @@ export function NewProjectDialog({
             {(field) => (
               <field.TextField
                 label="Title"
-                placeholder="Name the project"
+                placeholder="name the project"
                 autoFocus
               />
             )}
@@ -316,7 +316,7 @@ export function EditProjectDialog({
             {(field) => (
               <field.TextField
                 label="Short description"
-                placeholder="What the project is for, in a line"
+                placeholder="what the project is for, in a line"
               />
             )}
           </form.AppField>
@@ -413,7 +413,7 @@ export function ViewNameDialog({
             {(field) => (
               <field.TextField
                 label="Name"
-                placeholder="Name the view"
+                placeholder="name the view"
                 autoFocus
               />
             )}

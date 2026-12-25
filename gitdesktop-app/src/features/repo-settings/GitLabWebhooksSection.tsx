@@ -232,7 +232,7 @@ export function GitLabWebhooksSection({
                   <DisabledReasonButton
                     size="sm"
                     variant="ghost"
-                    title="Send a test push event"
+                    title="send a test push event"
                     disabled={testHeld(h.id) !== undefined}
                     reason={testHeld(h.id)}
                     onClick={() => handleTest(h.id)}
@@ -243,7 +243,7 @@ export function GitLabWebhooksSection({
                     ref={swapFocus(rowFormSwapKey("deliveries", h.id))}
                     size="sm"
                     variant="ghost"
-                    title="Recent deliveries"
+                    title="recent deliveries"
                     onClick={() => setViewingEvents(h)}
                   >
                     <ClockCounterClockwiseIcon />
@@ -252,7 +252,7 @@ export function GitLabWebhooksSection({
                     ref={swapFocus(rowFormSwapKey("edit", h.id))}
                     size="sm"
                     variant="ghost"
-                    title="Edit"
+                    title="edit"
                     onClick={() => setEditing(h)}
                   >
                     <PencilSimpleIcon />
@@ -262,7 +262,7 @@ export function GitLabWebhooksSection({
                     size="sm"
                     variant="ghost"
                     className="text-muted-foreground hover:text-destructive"
-                    title="Delete"
+                    title="delete"
                     aria-label={`Delete webhook ${h.url}`}
                     onClick={() => setConfirming(h.id)}
                   >
@@ -561,7 +561,7 @@ function DeliveryRow({
         <DisabledReasonButton
           size="sm"
           variant="ghost"
-          title="Re-send this delivery"
+          title="re-send this delivery"
           disabled={resendHeld !== undefined}
           reason={resendHeld}
           onClick={onResend}

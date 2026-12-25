@@ -141,7 +141,7 @@ export function ContainerLaunchPanel({
           variant="outline"
           className="mt-1.5 w-full"
           onClick={() => onOpenExternal(parsePorts(ports))}
-          title="Open the container shell in an external terminal window"
+          title="open the container shell in an external terminal window"
         >
           Open in external terminal
         </Button>

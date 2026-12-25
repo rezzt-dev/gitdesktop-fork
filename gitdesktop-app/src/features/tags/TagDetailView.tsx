@@ -624,7 +624,7 @@ export function TagDetailView({
             {isLatest && <Badge variant="default">Latest</Badge>}
             {rel.isPrerelease && <Badge variant="secondary">Pre-release</Badge>}
             {rel.isDraft && <Badge variant="secondary">Draft</Badge>}
-            {rel.author && <span>• {rel.author}</span>}
+            {rel.author && <span className="verbatim">• {rel.author}</span>}
             {parseableDate(rel.publishedAt) && (
               <span>
                 • released <RelativeTime date={rel.publishedAt} />
@@ -801,14 +801,14 @@ export function TagDetailView({
                 <Input
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
-                  placeholder="Title"
+                  placeholder="title"
                 />
                 <div className="flex flex-1 flex-col">
                   <MarkdownEditor
-                    aria-label="Release notes"
+                    aria-label="release notes"
                     value={editNotes}
                     onChange={setEditNotes}
-                    placeholder="Notes…"
+                    placeholder="notes…"
                     fill
                     // No `rows`/`resize-y` in fill mode: the explicit floor plus
                     // `flex-1` set the height, and a manual drag fights the flex
@@ -978,7 +978,7 @@ export function TagDetailView({
       </header>
       <div className="min-h-0 flex-1 space-y-4 p-4">
         {tagInfo?.subject ? (
-          <p className="text-sm">{tagInfo.subject}</p>
+          <p className="verbatim text-sm">{tagInfo.subject}</p>
         ) : (
           <p className="text-xs text-muted-foreground italic">
             No description for this tag.

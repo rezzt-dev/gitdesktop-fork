@@ -10,11 +10,55 @@ readonly CACHE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/gitdesktop-fork"
 # El empaquetado del AppImage crea enlaces simbólicos y cambia permisos, algo que
 # los discos externos (ntfs/exfat/fuseblk) no permiten: target vive en el disco nativo.
 readonly CARGO_TARGET="${CACHE_DIR}/target"
-readonly APPIMAGE_SOURCE="${CARGO_TARGET}/release/bundle/appimage/GitDesktop_${APP_VERSION}_amd64.AppImage"
+readonly DEPS_STAMP="${CACHE_DIR}/deps.sha256"
+readonly APPIMAGE_SOURCE="${CARGO_TARGET}/release/bundle/appimage/gitdesktop_${APP_VERSION}_amd64.AppImage"
 readonly INSTALL_DIR="${HOME}/Applications"
-readonly INSTALL_PATH="${INSTALL_DIR}/GitDesktop_${APP_VERSION}_amd64_localbuild.AppImage"
+readonly INSTALL_PATH="${INSTALL_DIR}/gitdesktop_${APP_VERSION}_amd64_localbuild.AppImage"
 readonly COMMAND_PATH="${HOME}/.local/bin/gitdesktop"
 readonly TOTAL_STEPS=5
+
+FAST_MODE=1
+FORCE_INSTALL=0
+RUN_TYPECHECK=0
+
+while (( $# > 0 )); do
+  case "$1" in
+    --full)
+      FAST_MODE=0
+      FORCE_INSTALL=1
+      RUN_TYPECHECK=1
+      ;;
+    --install)
+      FORCE_INSTALL=1
+      ;;
+    --typecheck)
+      RUN_TYPECHECK=1
+      ;;
+    -h|--help)
+      cat <<'EOF'
+Uso: build-and-install-gitdesktop.sh [opciones]
+
+Por defecto aplica el perfil rápido para compilación local:
+  - omite pnpm install si el lockfile y package.json no han cambiado
+  - omite tsc -b antes de vite build
+  - usa lld (si está disponible), compilación incremental, lto=off y codegen-units=16
+
+Opciones:
+  --install     fuerza pnpm install --frozen-lockfile
+  --typecheck   ejecuta tsc -b antes de vite build
+  --full        compilación completa de release (sin atajos locales)
+  -h, --help    muestra esta ayuda
+EOF
+      exit 0
+      ;;
+    *)
+      printf 'Opción desconocida: %s\n' "$1" >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+readonly FAST_MODE FORCE_INSTALL RUN_TYPECHECK
 
 WORK_DIR="$(mktemp -d)"
 readonly WORK_DIR
@@ -69,8 +113,10 @@ format_time() {
 }
 
 banner() {
-  printf '\n  %s%s◆ GitDesktop%s %s· compilar e instalar v%s%s\n' \
-    "${BOLD}" "${CYAN}" "${RESET}" "${DIM}" "${APP_VERSION}" "${RESET}"
+  local mode_label="rápida"
+  (( ! FAST_MODE )) && mode_label="completa"
+  printf '\n  %s%s◆ gitdesktop%s %s· compilar e instalar v%s (%s)%s\n' \
+    "${BOLD}" "${CYAN}" "${RESET}" "${DIM}" "${APP_VERSION}" "${mode_label}" "${RESET}"
   printf '  %s──────────────────────────────────────────%s\n\n' "${DIM}" "${RESET}"
   (( INTERACTIVE )) && printf '\033[?25l'
   return 0
@@ -83,6 +129,10 @@ next_step() {
 
 show_ok() {
   printf '%s  %s✔%s %s %s(%s)%s\n' "${CLEAR_LINE}" "${GREEN}" "${RESET}" "$1" "${DIM}" "$(format_time "$2")" "${RESET}"
+}
+
+show_skip() {
+  printf '%s  %s✔%s %s %s(sin cambios)%s\n' "${CLEAR_LINE}" "${GREEN}" "${RESET}" "$1" "${DIM}" "${RESET}"
 }
 
 show_warn() {
@@ -174,6 +224,13 @@ ensure_symlink_support() {
   printf '    %s✔ node_modules montado en un disco compatible%s\n' "${GREEN}" "${RESET}"
 }
 
+compute_deps_hash() {
+  local -a files=("package.json" "pnpm-lock.yaml")
+  [[ -f "pnpm-workspace.yaml" ]] && files+=("pnpm-workspace.yaml")
+  [[ -d "patches" ]] && files+=("patches")
+  find "${files[@]}" -type f 2>/dev/null | sort | xargs sha256sum | sha256sum | awk '{print $1}'
+}
+
 banner
 
 next_step 'Comprobando requisitos'
@@ -186,18 +243,56 @@ ensure_symlink_support
 cd "${APP_DIR}"
 
 next_step 'Instalando dependencias'
-run_step "${LABEL}" env CI=true pnpm install --frozen-lockfile
-if (( STEP_STATUS != 0 )); then
-  show_fail "${LABEL}"
-  die "No se pudieron instalar las dependencias."
+mkdir -p "${CACHE_DIR}"
+deps_hash="$(compute_deps_hash)"
+if (( ! FORCE_INSTALL )) && [[ -d "${APP_DIR}/node_modules/.pnpm" ]] && [[ -f "${DEPS_STAMP}" ]] && [[ "$(cat "${DEPS_STAMP}")" == "${deps_hash}" ]]; then
+  show_skip "${LABEL}"
+else
+  run_step "${LABEL}" env CI=true pnpm install --frozen-lockfile --prefer-offline
+  if (( STEP_STATUS != 0 )); then
+    show_fail "${LABEL}"
+    die "No se pudieron instalar las dependencias."
+  fi
+  printf '%s\n' "${deps_hash}" >"${DEPS_STAMP}"
+  show_ok "${LABEL}" "${STEP_ELAPSED}"
 fi
-show_ok "${LABEL}" "${STEP_ELAPSED}"
 
-next_step 'Compilando GitDesktop'
+next_step 'compilando gitdesktop'
 mkdir -p "${CARGO_TARGET}"
+
 # createUpdaterArtifacts exige la clave privada del actualizador; no hace falta en local.
-run_step "${LABEL}" env CARGO_TARGET_DIR="${CARGO_TARGET}" NO_STRIP=true \
-  pnpm tauri build --bundles appimage --config '{"bundle":{"createUpdaterArtifacts":false}}'
+if (( RUN_TYPECHECK )); then
+  TAURI_CONFIG='{"bundle":{"createUpdaterArtifacts":false}}'
+else
+  TAURI_CONFIG='{"bundle":{"createUpdaterArtifacts":false},"build":{"beforeBuildCommand":"pnpm exec vite build"}}'
+fi
+
+build_env=(
+  "CARGO_TARGET_DIR=${CARGO_TARGET}"
+  "NO_STRIP=true"
+)
+
+if (( FAST_MODE )); then
+  # Sobrescribe [profile.release] solo en compilación local para evitar LTO y
+  # codegen-units=1 (que serializan la fase de LLVM en un único hilo).
+  build_env+=(
+    "CARGO_PROFILE_RELEASE_LTO=off"
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16"
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL=2"
+    "CARGO_INCREMENTAL=1"
+  )
+fi
+
+if command -v lld >/dev/null 2>&1; then
+  rustflags="${RUSTFLAGS:-}"
+  if [[ "${rustflags}" != *"-fuse-ld=lld"* ]]; then
+    rustflags="${rustflags:+${rustflags} }-C link-arg=-fuse-ld=lld"
+  fi
+  build_env+=("RUSTFLAGS=${rustflags}")
+fi
+
+run_step "${LABEL}" env "${build_env[@]}" \
+  pnpm tauri build --bundles appimage --config "${TAURI_CONFIG}"
 if (( STEP_STATUS != 0 )); then
   show_fail "${LABEL}"
   die "La compilación falló."

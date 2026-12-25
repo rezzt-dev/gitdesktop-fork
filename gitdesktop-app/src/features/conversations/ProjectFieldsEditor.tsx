@@ -548,7 +548,7 @@ export function ProjectFieldsEditor({
           <DisabledReasonButton
             variant="ghost"
             size="xs"
-            aria-label="Edit project fields"
+            aria-label="edit project fields"
             disabled={!!heldReason}
             reason={heldReason}
           />
@@ -684,7 +684,7 @@ function BoardSection({
     >
       {showTitle && (
         <p
-          className="truncate text-[11px] font-medium"
+          className="verbatim truncate text-[11px] font-medium"
           title={board.project.title}
         >
           {board.project.title}

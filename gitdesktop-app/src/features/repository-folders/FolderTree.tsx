@@ -23,7 +23,12 @@ import { useRovingRows } from "@/lib/list-keyboard-nav";
 import { toastError } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { type FolderEntry, folderRows } from "./model";
-import { changeLibrary, foldersKey, useFolderLibrary } from "./store";
+import {
+  changeLibrary,
+  foldersKey,
+  useFolderLibrary,
+  writeFolderSnapshot,
+} from "./store";
 
 export function FolderTree({
   onSelect,
@@ -66,9 +71,12 @@ export function FolderTree({
         else closed.add(entry.path);
         return { ...value, collapsed: [...closed] };
       });
-      client.setQueryData(foldersKey, (previous: typeof library.data) =>
-        previous ? { ...previous, collapsed: saved.collapsed } : previous,
-      );
+      client.setQueryData(foldersKey, (previous: typeof library.data) => {
+        if (!previous) return previous;
+        const next = { ...previous, collapsed: saved.collapsed };
+        writeFolderSnapshot(next);
+        return next;
+      });
     } catch (error) {
       toastError(error);
     }
@@ -95,8 +103,8 @@ export function FolderTree({
     <div className={cn("flex min-h-0 flex-col", fill && "flex-1")}>
       <div className="shrink-0 p-2">
         <Input
-          aria-label="Filter folders and repositories"
-          placeholder="Filter folders and repositories"
+          aria-label="filter folders and repositories"
+          placeholder="filter folders and repositories"
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
           aria-controls={id}
@@ -117,7 +125,7 @@ export function FolderTree({
             <div
               id={id}
               role="tree"
-              aria-label="Repository folders"
+              aria-label="repository folders"
               aria-busy={library.isFetching || opening}
               className={cn(
                 "min-h-0 flex-1 overflow-auto overscroll-contain",
@@ -213,7 +221,7 @@ export function FolderTree({
                     className="size-3.5 shrink-0 text-muted-foreground"
                   />
                 )}
-                <span className="min-w-0 truncate">{entry.name}</span>
+                <span className="verbatim min-w-0 truncate">{entry.name}</span>
               </button>
             );
           })}

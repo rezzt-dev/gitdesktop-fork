@@ -95,7 +95,7 @@ function ContributorsList({ data }: { data: ContributorChurn[] }) {
       {top.map((c) => (
         <li key={c.name} className="space-y-1">
           <div className="flex items-baseline justify-between gap-2 text-xs">
-            <span className="truncate font-medium" title={c.name}>
+            <span className="verbatim truncate font-medium" title={c.name}>
               {c.name}
             </span>
             <span className="shrink-0 tabular-nums text-muted-foreground">
@@ -208,7 +208,7 @@ export function InsightsBoard({
         <div
           className="flex items-center gap-0.5"
           role="group"
-          aria-label="Time window"
+          aria-label="time window"
         >
           <Button
             type="button"
@@ -234,7 +234,7 @@ export function InsightsBoard({
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <InsightCard
-            title="Commit activity"
+            title="commit activity"
             bodyClassName={CARD_BODY.chart}
             stale={commitActivity.isPlaceholderData}
           >
@@ -248,7 +248,7 @@ export function InsightsBoard({
           </InsightCard>
 
           <InsightCard
-            title="Code frequency"
+            title="code frequency"
             bodyClassName={CARD_BODY.chart}
             stale={codeFreq.isPlaceholderData}
           >
@@ -262,7 +262,7 @@ export function InsightsBoard({
           </InsightCard>
 
           <InsightCard
-            title="Contributors"
+            title="contributors"
             className="xl:col-span-2"
             bodyClassName={CARD_BODY.contributors}
             stale={contributors.isPlaceholderData}
@@ -277,7 +277,7 @@ export function InsightsBoard({
           </InsightCard>
 
           <InsightCard
-            title="Commits by day & hour"
+            title="commits by day & hour"
             className="xl:col-span-2"
             stale={punchCard.isPlaceholderData}
           >
@@ -317,7 +317,7 @@ export function InsightsBoard({
 
           {((canForks && forkProvider) || forgeDetecting) && (
             <InsightCard
-              title="Fork activity"
+              title="fork activity"
               bodyClassName={CARD_BODY.chart}
               action={
                 forkActivity.data?.totalCount != null && (
@@ -344,7 +344,7 @@ export function InsightsBoard({
           )}
 
           {(canGhOnly || forgeDetecting) && (
-            <InsightCard title="Community" bodyClassName={CARD_BODY.community}>
+            <InsightCard title="community" bodyClassName={CARD_BODY.community}>
               {community.isPending ? (
                 <ChartSkeleton />
               ) : community.data ? (
@@ -357,7 +357,7 @@ export function InsightsBoard({
 
           {(canGhOnly || forgeDetecting) && (
             <InsightCard
-              title="Traffic"
+              title="traffic"
               className="xl:col-span-2"
               bodyClassName={CARD_BODY.traffic}
             >
@@ -373,7 +373,7 @@ export function InsightsBoard({
 
           {(canGhOnly || forgeDetecting) && (
             <InsightCard
-              title="Dependencies"
+              title="dependencies"
               bodyClassName={CARD_BODY.dependencies}
             >
               {dependencies.isPending ? (
@@ -387,7 +387,7 @@ export function InsightsBoard({
           )}
 
           {(canGhOnly || forgeDetecting) && (
-            <InsightCard title="More on GitHub">
+            <InsightCard title="more on github">
               {forgeDetecting ? (
                 <LinkOutsSkeleton />
               ) : (
@@ -412,7 +412,7 @@ export function InsightsBoard({
           {canGh && isGitLab && (
             // GitLab analytics that only render on the web (no usable API) —
             // link out rather than pretend they don't exist.
-            <InsightCard title="More on GitLab">
+            <InsightCard title="more on gitlab">
               <GitLabLinkOutsCard repoPath={repoPath} />
             </InsightCard>
           )}
@@ -420,7 +420,7 @@ export function InsightsBoard({
           {canGh && isBitbucket && (
             // Bitbucket views that only render on the web (no usable API) —
             // link out rather than pretend they don't exist.
-            <InsightCard title="More on Bitbucket">
+            <InsightCard title="more on bitbucket">
               <BitbucketLinkOutsCard repoPath={repoPath} />
             </InsightCard>
           )}

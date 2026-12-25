@@ -2,61 +2,84 @@
 
 ## RESUMEN
 
-- **última revisión:** 2026-11-18 (sesión 1 de esta auditoría).
-- **estado general:** la interfaz es sólida. el upstream trae contratos de accesibilidad, carga y error muy cuidados (guardas en `pnpm run checks`), y el tema enki del fork (`gitdesktop-app/src/App.css`) está bien tokenizado: no hay colores codificados en los componentes salvo los intencionados (estados de archivo, colores de lenguajes, terminal). los defectos encontrados se concentran en las costuras entre el reskin enki y el código existente: foco invisible, especificidad perdida frente a librerías y medidas espejo desactualizadas.
-- **documento anterior:** la versión de este fichero introducida en `1e7487a` describía otro proyecto (vue, scss, `CoreTabs`, `ResultsGraph`) y no correspondía a esta app. se ha sustituido; sigue disponible en el historial de git.
-- **referencias de diseño:** `.docs/tema-diseno-estilo-enki.md` (lenguaje visual), `gitdesktop-app/src/App.css` (tokens y utilidades `page-title`, `screen-title`, `eyebrow`, `section-title`, `micro-label`, `interactive-row`), `gitdesktop-app/.claude/rules/frontend.md` y la skill `gd-conventions`. la carpeta `.docs/agent-skills/` no existe; las skills de apoyo están en `.docs/skills/` y `gitdesktop-app/.claude/skills/`.
+- **última revisión:** 2026-12-25 (sesión 2).
+- **estado general:** el tema enki está aplicado y la interfaz es coherente. la sesión 2 ha corregido sobre todo un defecto transversal (la regla de minúsculas alteraba el contenido de la persona usuaria y de git), el contraste de los colores de estado y varios acabados. quedan pantallas que solo se han visto en parte y decisiones tuyas en «en duda».
+- **referencias de diseño:** `.docs/tema-diseno-estilo-enki.md` (lenguaje visual), `gitdesktop-app/src/App.css` (tokens y utilidades), `gitdesktop-app/.claude/rules/frontend.md` y la skill `gd-conventions`. la carpeta `.docs/agent-skills/` no existe; las skills están en `.docs/skills/` y `gitdesktop-app/.claude/skills/`.
+- **regla de mayúsculas vigente:** la interfaz propia va en minúsculas; el contenido (rutas, diffs, ramas, repositorios, títulos, comentarios, texto escrito y errores) se muestra tal cual. se marca con la clase `verbatim` o con `font-mono`.
 
-### ALCANCE CUBIERTO EN LA SESION 1
+### SKILLS DE LA SESION 2
 
-- bienvenida (vacía, con 15 repositorios, desplazada al final), en los temas oscuro, claro y slate y con zoom 100 %, 110 % y 120 %.
-- ajustes de la app: las 11 secciones en tema oscuro.
-- diálogos de clonar, crear repositorio y carpetas; paleta de comandos; hoja de atajos.
-- guía de usuario, explorar repositorios y my work (estados vacíos).
-- vista de repositorio: cambios, diff de un archivo (oscuro y claro), historial y popover de notificaciones.
-- pantalla global de error (`ErrorBoundary`), vista de forma incidental.
-- foco de teclado en la bienvenida y en el raíl de ajustes.
+| skill | uso | motivo |
+| --- | --- | --- |
+| `gd-conventions` | aplicada | invariantes de frontend, changelog y verificación |
+| `impeccable` (registro *product* y *polish*) | aplicada | criterios de acabado; su script `context.mjs` no se ejecutó |
+| `web-design-guidelines` | aplicada | accesibilidad, foco, texto largo; su *title case* cede ante la convención del proyecto |
+| `frontend-design` | aplicada en parte | subordinada a enki (tipografía y estética ya fijadas) |
+| `vercel-react-best-practices` | aplicada en parte | sin cambios de rendimiento de calado |
+| `shadcn` | no aplica | no se añaden primitivas y las de `src/components/ui/` no se editan |
+| `vercel-composition-patterns` | no aplica | no se refactorizan api de componentes |
+| `vercel-react-view-transitions` | no aplica | no se añaden transiciones; se conserva la existente de 180 ms |
+| `writing-guidelines` | aplicada en parte | solo microcopy y documentación; lo específico de vercel no aplica |
 
 ### METODO DE VERIFICACION
 
-la ventana nativa de tauri no se puede manejar desde la sesión (kde wayland ignora la entrada sintética en webkitgtk), así que la verificación visual usa la app real de vite (`http://localhost:1420`) con un sustituto de la ipc de tauri:
-
-- **firefox headless + webdriver bidi** para navegar con ratón y teclado reales.
-- **webkitgtk 2.54 fuera de pantalla** (python + `gi`) para comprobar el motor que usa tauri en linux, incluido el zoom nativo con `set_zoom_level`.
-- el sustituto de la ipc responde con fixtures (ajustes, repositorios recientes, estado git, diff, historial). los comandos sin fixture devuelven `null`; los estados que dependen de ellos (cuentas, componentes de *about*, lista de explorar) **no** se han evaluado y figuran en «pendiente».
-- el arnés vive en el scratchpad de la sesión, no en el repositorio.
+la ventana nativa de tauri no se puede manejar desde la sesión, así que la revisión visual usa la app de vite con la ipc de tauri simulada, en **firefox headless + webdriver bidi**. en la sesión 1 se usó además webkitgtk fuera de pantalla; en la sesión 2 no. los comandos sin fixture devuelven `null` o una lista vacía. el arnés vive en el scratchpad de la sesión, no en el repositorio.
 
 ## PENDIENTE
 
-### TRANSVERSAL
+### SIN VERIFICAR
 
-- **alta — barras de desplazamiento espurias con zoom fraccionario (webkitgtk).** con el zoom por defecto del fork (110 %) o a 120 %, webkit redondea `scrollWidth`/`scrollHeight` 1 px por encima de `clientWidth`/`clientHeight` y base ui (`getHiddenState`, sin tolerancia) muestra barras horizontal y vertical con el *thumb* a ancho completo. reproducido: lista vacía de repositorios a 120 %, `clientWidth` 373 / `scrollWidth` 374. no tiene arreglo solo con css (las variables de desbordamiento viven en el viewport, hermano de la barra). ver «en duda».
-- **media — pantalla global de error.** «something went wrong» muestra el mensaje técnico en bruto y solo ofrece *try again* y *reload*; falta una salida a la bienvenida y un texto orientado a la persona usuaria. es código del upstream.
-- **media — test de contraste roto por los tokens hex.** `scripts/theme-contrast.test.mjs` falla en 6 casos con «unsupported color --ink: #111111»: el parser no admite hex y los tokens enki lo usan desde `1e7487a`. hoy no protege nada; hay que enseñarle hex al parser y volver a pasarlo.
-- **baja — microcopy «could not» frente a «couldn't».** quedan 16 «could not» del upstream frente a 166 «couldn't» (p. ej. `DiffPlaceholder` de stash, discusión, commit). se dejan para no ampliar la divergencia con el upstream; ver «en duda».
-- **baja — anchura de los selectores en ajustes.** tema e intervalo de *fetch* usan `max-w-xs`, mientras editor externo y terminal ocupan todo el ancho de la columna.
-- **baja — consultas de ia que siguen activas.** `forge_gitlab_review_token_status` se consulta aunque el bloque del bot de ia ya no se muestra; no tiene efecto visual.
+- **ventana real de tauri (webkitgtk) y zoom fraccionario:** no comprobados en la sesión 2.
+- **foco visible en la vista de repositorio:** firefox sin ventana no entrega el foco al documento, así que `:focus-visible` no se pinta. el orden de tabulación sí se comprobó (cabecera, pestañas, filtro, filas y acciones) y en el código no se ha visto ningún control sin estilo de foco.
+- **terminal integrado:** necesita un pty real.
+- **ajustes de repositorio, conflictos y rebase interactivo:** no se han abierto.
+- **discussions, projects y findings con datos:** solo se han visto vacíos, desactivados o plegados.
+- **cuentas, explorar y *about* con datos reales del forge.**
+- **tema claro y slate:** comprobados en una muestra de pantallas, no en todas.
+- **pruebas de rust:** no se han ejecutado; la sesión 2 no toca rust.
 
-### POR PANTALLA
+### DEFECTOS ABIERTOS
 
-- **media — vista de repositorio, raíl de iconos plegado.** recibe la misma corrección de foco que `NavRail` (`focus-visible:outline-solid` en `RepositoryView.tsx`), comprobada en el código pero sin captura del raíl plegado.
-- **media — cuentas, explorar y *about* con datos reales.** sus estados (cuentas conectadas, lista de repositorios del forge, componentes del sistema) dependen de comandos sin fixture.
-- **media — vistas sin recorrer.** pull requests, issues, discussions, actions, tags, insights, projects, code todos, findings, ajustes de repositorio, conflictos, rebase interactivo, stash, worktrees, terminal integrado y diálogos de commit. no se han inspeccionado en esta sesión.
-- **baja — my work.** el estado vacío escribe `gh auth login` y `glab auth login` en tipografía de texto; ajustes → accounts los muestra en monoespaciada.
-- **baja — bienvenida.** el encabezado «repositories» (sans, `text-sm`) no comparte la jerarquía de microetiqueta del «get started» de la columna izquierda; cambiarlo exige actualizar `recent-repo-list-sizes.ts` y su test espejo.
-- **baja — terminal.** su paleta oscura es fija (`Terminal.tsx`) por decisión documentada; en slate no sigue el fondo azulado del tema.
+- **baja — nombres dentro de frases de la app.** los avisos de éxito y algunos textos que intercalan una rama o un fichero en una frase propia los muestran en minúsculas. el cuerpo de las confirmaciones y el titular de los errores sí conservan el original.
+- **baja — microcopy «could not» frente a «couldn't».** quedan textos del upstream con «could not». ver «en duda».
+- **baja — orden de imports.** `biome check` señala `organizeImports` en `src/features/repository-folders/store.ts`, archivo no tocado en la sesión 2.
+- **baja — consultas de ia que siguen activas.** `forge_gitlab_review_token_status` se consulta aunque el bloque no se muestra.
+- **baja — terminal.** su paleta oscura es fija por decisión documentada; en slate no sigue el fondo azulado.
 
 ## EN DUDA
 
-- **arreglo de las barras espurias (requiere decisión).** opciones:
-  1. **recomendada:** un delta sancionado en `src/components/ui/scroll-area.tsx`, inventariado en su `README.md`, en el que el propio `ScrollArea` mida su viewport y no pinte la barra de un eje cuando ese eje desborda 1 px o menos. corrige toda la app de una vez.
-  2. bajar el zoom por defecto de 110 % a 100 % (`DEFAULT_SETTINGS.interfaceZoom`). evita el caso por defecto, pero no a quien elija 110 % o 120 %.
-  la regla del repo es no editar `src/components/ui/`, así que la opción 1 necesita tu visto bueno.
-- **actualizador apuntando al upstream (riesgo de producto).** ajustes → updates promete que la app «se actualiza desde github releases», y en la ventana nativa apareció el punto de actualización disponible en el engranaje. el actualizador apunta a las releases de `theBGuy/GitDesktop` (ver `agents.md`): aceptar la actualización sustituiría el fork por el upstream. recomendación: desactivar la comprobación automática o apuntarla al fork antes de distribuir binarios.
-- **unificar microcopy en archivos del upstream.** recomendación: no hacerlo de forma masiva; corregir solo al tocar cada archivo por otro motivo, para no encarecer las sincronizaciones.
-- **logotipo con esquinas redondeadas.** el icono de la app conserva su radio mientras toda la interfaz es recta. es un activo de marca y se mantiene; cambiarlo sería una decisión de identidad.
+- **comprobación manual de actualizaciones.** *check for updates now* sigue consultando las releases de `theBGuy/GitDesktop` y ofrece instalarlas; ajustes lo advierte. recomendación: apuntar el actualizador al fork antes de distribuir binarios.
+- **microcopy del upstream.** «could not» convive con «couldn't». recomendación ya adoptada: corregir solo al tocar cada archivo por otro motivo.
+- **logotipo con esquinas redondeadas.** activo de marca; se mantiene salvo que quieras cambiar la identidad.
 
 ## HECHO
+
+### SESION 2 — 2026-12-25, DECISIONES APROBADAS
+
+- **barras espurias con zoom (alta).** `ScrollBar` oculta la barra de un eje que desborda 1 px o menos; delta anotado en `src/components/ui/README.md`. reproducido y verificado en webkitgtk fuera de pantalla al 120 %: las de 1 px quedan ocultas y las de desbordamiento real (74-75 px) siguen visibles.
+- **actualizador.** la comprobación automática queda apagada. la clave pasa a `autoCheckUpstreamUpdates` para que un `true` guardado por una compilación anterior no se arrastre. guía de usuario y ajustes actualizados.
+- **analítica sin clave.** sin `VITE_POSTHOG_KEY` y `VITE_POSTHOG_HOST` no aparecen el aviso ni los ajustes. verificado.
+- **minúsculas.** la guía enki recoge la decisión (secciones 2 y 4.3).
+- **submódulos.** se quita el botón del pie; el del cuerpo se muestra siempre, también con submódulos en la lista, para no perder la acción. verificado con lista vacía y con una entrada.
+- **fallo de la primera lectura del estado.** el panel del diff dice «couldn't read the changes»; prueba actualizada. verificado con un fallo simulado.
+- **comprobaciones:** `tsc -b --noEmit` sin errores y `node --test scripts/*.test.mjs` 1745 de 1745.
+
+### SESION 2 — 2026-12-25
+
+- **contenido con sus mayúsculas originales (transversal, alta).** la regla `text-transform: lowercase` alcanzaba rutas, diffs, ramas, títulos, comentarios y texto escrito, y falseaba datos de git. `App.css` exime editores, código, `.font-mono` y `.verbatim`; se han marcado los elementos de contenido. verificado en diff, rutas, título de commit, listas y detalles.
+- **titular de errores sin alterar (alta).** los avisos de error y su diálogo mostraban en minúsculas las rutas de git. verificado con un fallo simulado de `git_stage`: `/home/dev/Projects/App/.git/index.lock` se ve tal cual.
+- **contraste de colores de estado.** `--success`, `--warning` y `--destructive` se oscurecen en claro, y slate recibe `--success` y `--destructive` propios. `theme-contrast.test.mjs` pasa 6/6.
+- **rutas truncadas.** `PathText` mantiene los puntos suspensivos del directorio.
+- **atajos.** las etiquetas de teclas siguen en minúsculas aunque usen monoespaciada.
+- **pantalla global de error.** añade explicación y el botón *back to repositories*, con el mensaje técnico aparte. verificado que vuelve a la bienvenida.
+- **ajustes.** editor externo y terminal usan el mismo ancho de selector que el resto. sin captura posterior al cambio.
+- **bienvenida y my work.** el encabezado «repositories» usa `section-title`; los comandos `gh auth login` y `glab auth login` van en monoespaciada; el vacío de la lista menciona abrir, clonar o crear. captura del encabezado en oscuro y claro a 980×620.
+- **avisos rectos.** los botones de sonner pierden el redondeo.
+- **html no válido en insights.** dos esqueletos metían un `div` dentro de un `p`; la advertencia de react ha desaparecido.
+- **raíl de iconos plegado:** capturado.
+- **nombres accesibles.** sin controles sin nombre en cambios, historial, pull requests e insights.
+- **recorrido visual:** bienvenida, cambios, diff, historial, detalle de commit, selector de rama, menú de repositorio, notificaciones, paleta, diálogo de commit, stashes, pull requests e issues (lista y detalle), actions, tags, insights, projects, code todos, findings, tasks, compare, las 11 secciones de ajustes, diálogos de clonar, crear, carpetas, publicar, reglas de rama, hooks, submódulos, worktrees, remoto, alias, archivos, fork y limpieza de ramas, guía, explorar, my work, errores y confirmación de descarte.
+- **comprobaciones:** `tsc -b --noEmit` sin errores; `node --test scripts/*.test.mjs` 1744 de 1744; `changelog-draft.mjs --check` con 14 fragmentos válidos; `vite build` completado; `git diff --check` limpio. de las guardas, `check-rule-mirrors` falla sobre `agents.md` (previo), y `check-built-whitespace` y `check-changelog-fragment` son de ci y no se aplican a una ejecución local sin argumentos.
 
 ### SESION 1 — 2026-11-18
 
@@ -87,18 +110,17 @@ la ventana nativa de tauri no se puede manejar desde la sesión (kde wayland ign
 
 | pantalla o componente | estado | nota |
 | --- | --- | --- |
-| bienvenida | pulido | lista, iconos, atajos y logotipo corregidos; queda el encabezado de la lista (baja) |
-| lista de repositorios (`RepoList`) | pulido | recorte y botones deshabilitados corregidos; barras espurias en duda |
-| árbol de carpetas (`FolderTree`) | pulido | alineación y error con reintento |
-| diálogo de carpetas (`FolderManager`) | revisado | coherente con los demás diálogos |
-| clonar / crear repositorio | revisado | sin defectos visibles con fixtures vacíos |
-| paleta de comandos y hoja de atajos | revisado | etiqueta de carpetas unificada |
-| ajustes (11 secciones) | revisado | bot de ia oculto y foco del raíl corregido; anchura de selectores pendiente |
-| guía de usuario | revisado | raíl compartido, foco corregido |
-| explorar / my work | en duda | solo estados vacíos; datos reales pendientes |
-| vista de repositorio: cambios y diff | pulido | canal oscuro del diff corregido |
-| vista de repositorio: historial | revisado | sin defectos visibles |
-| raíl de iconos plegado | pendiente | foco corregido en código, sin captura |
-| pantalla global de error | pendiente | copy técnico y sin salida a la bienvenida |
-| pull requests, issues, discussions, actions, tags, insights, projects, todos, findings | pendiente | sin recorrer |
-| ajustes de repositorio, conflictos, rebase, stash, worktrees, terminal, commit | pendiente | sin recorrer |
+| bienvenida, lista y árbol de carpetas | pulido | barras espurias en duda |
+| diálogos de carpetas, clonar y crear | revisado | fixtures vacíos |
+| paleta de comandos y hoja de atajos | revisado | |
+| ajustes (11 secciones) | pulido | selectores sin captura final |
+| guía de usuario | revisado | |
+| explorar y my work | en parte | falta datos reales |
+| cambios, diff e historial | pulido | mayúsculas originales |
+| selector de rama, menú de repositorio y raíl plegado | pulido | |
+| pull requests, issues, actions, tags, code todos | pulido | contenido sin transformar |
+| insights | pulido | html corregido; solo estado vacío |
+| discussions, projects, findings | en parte | sin datos |
+| diálogos de commit, stashes, worktrees, submódulos, hooks y reglas de rama | revisado | botón duplicado de submódulos en duda |
+| avisos, confirmaciones y pantalla de error | pulido | |
+| ajustes de repositorio, conflictos, rebase interactivo, terminal | pendiente | sin abrir |

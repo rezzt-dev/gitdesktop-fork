@@ -120,7 +120,7 @@ export function CompareBranchCombobox({
       onOpenChange={setOpen}
     >
       <ComboboxTrigger
-        aria-label="Compare with branch"
+        aria-label="compare with branch"
         className="flex w-full items-center justify-between gap-1.5 rounded-none border border-input bg-transparent py-2 pr-2 pl-2.5 text-xs whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 data-placeholder:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50"
       >
         {/* Clamp the selected branch name (the vendored SelectTrigger's
@@ -131,7 +131,7 @@ export function CompareBranchCombobox({
         </span>
       </ComboboxTrigger>
       <ComboboxContent>
-        <ComboboxInput showTrigger={false} placeholder="Filter branches…" />
+        <ComboboxInput showTrigger={false} placeholder="filter branches…" />
         <ComboboxEmpty>No branches match</ComboboxEmpty>
         <ComboboxList>
           {(name: string) => (
@@ -179,7 +179,10 @@ function BranchRow({
   const copy = rowCheckoutCopy(worktree?.isMain);
   return (
     <ComboboxItem value={name}>
-      <span className="min-w-0 flex-1 truncate" onMouseEnter={clipTitle(name)}>
+      <span
+        className="verbatim min-w-0 flex-1 truncate"
+        onMouseEnter={clipTitle(name)}
+      >
         {name}
         {name === defaultName && (
           <span className="ml-1.5 text-[10px] text-muted-foreground">

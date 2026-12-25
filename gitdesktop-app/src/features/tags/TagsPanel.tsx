@@ -211,7 +211,7 @@ export function TagsPanel({ repoPath }: { repoPath: string }) {
           ref={filterRef}
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
-          placeholder="Filter tags"
+          placeholder="filter tags"
           className="h-7"
           autoComplete="off"
         />
@@ -250,7 +250,7 @@ export function TagsPanel({ repoPath }: { repoPath: string }) {
                 >
                   <p className="flex items-center gap-1.5 text-xs font-medium">
                     <TagIcon className="size-3 shrink-0 text-muted-foreground" />
-                    <span className="truncate" title={row.name}>
+                    <span className="verbatim truncate" title={row.name}>
                       {row.name}
                     </span>
                     {row.release && <ReleaseBadges release={row.release} />}

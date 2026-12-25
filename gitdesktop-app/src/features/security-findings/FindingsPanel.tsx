@@ -436,7 +436,7 @@ const matchesGlQuality = (f: GlCodeQualityFindingOut, q: string) =>
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <h3 className="border-b bg-muted/40 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
+    <h3 className="border-b bg-muted/40 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground lowercase">
       {title}
     </h3>
   );
@@ -1550,7 +1550,9 @@ function BbDataStrip({ data }: { data: BbReportDataOut[] }) {
           {item.title ? (
             <span className="shrink-0 text-foreground">{item.title}</span>
           ) : null}
-          <span className="min-w-0 truncate tabular-nums">{item.text}</span>
+          <span className="verbatim min-w-0 truncate tabular-nums">
+            {item.text}
+          </span>
         </span>
       ))}
     </p>
@@ -1809,11 +1811,11 @@ function BbReportSectionView({
         <BbResultChip className="shrink-0" result={report.result} />
         {/* What the report covers — a COVERAGE section reads as one rather than
             as a security report that found nothing. Wears SectionHeader's quiet
-            uppercase so it reads as a category, not as another name field
+            lowercase so it reads as a category, not as another name field
             running on from the reporter beside it. */}
         {typeLabel ? (
           <span
-            className="min-w-0 max-w-[20%] shrink truncate text-[10px] tracking-wide text-muted-foreground uppercase"
+            className="min-w-0 max-w-[20%] shrink truncate text-[10px] tracking-wide text-muted-foreground lowercase"
             title={typeLabel}
           >
             {typeLabel}
@@ -2217,7 +2219,7 @@ export function FindingsPanel({
           <DisabledReasonButton
             variant="outline"
             size="icon-sm"
-            aria-label="Refresh findings"
+            aria-label="refresh findings"
             disabled={!enabled || refreshing}
             // `refreshReason` doubles as the enabled-state hint ("Refresh findings").
             reason={enabled ? null : refreshReason}
@@ -2376,7 +2378,7 @@ export function FindingsPanel({
                     ) : (
                       <>
                         <GlFindingsSection
-                          title="SAST"
+                          title="sast"
                           availability={glOut.sast.availability}
                           detail={glOut.sast.detail}
                           category="SAST"
@@ -2403,7 +2405,7 @@ export function FindingsPanel({
                         </GlFindingsSection>
 
                         <GlFindingsSection
-                          title="Secret detection"
+                          title="secret detection"
                           availability={glOut.secretDetection.availability}
                           detail={glOut.secretDetection.detail}
                           category="secret detection"
@@ -2430,7 +2432,7 @@ export function FindingsPanel({
                         </GlFindingsSection>
 
                         <GlFindingsSection
-                          title="Code quality"
+                          title="code quality"
                           availability={glOut.codeQuality.availability}
                           detail={glOut.codeQuality.detail}
                           category="code quality"
@@ -2462,7 +2464,7 @@ export function FindingsPanel({
           </div>
         ) : (
           <div onKeyDown={onListKeyDown}>
-            <SectionHeader title="Dependency alerts" />
+            <SectionHeader title="dependency alerts" />
             <FindingsNotice
               noun="dependency alerts"
               pane={alertsPane}
@@ -2581,7 +2583,7 @@ export function FindingsPanel({
                 ))}
             </FindingsLoadGate>
 
-            <SectionHeader title="Code scanning" />
+            <SectionHeader title="code scanning" />
             <FindingsNotice
               noun="code scanning alerts"
               pane={codeScanningPane}
@@ -2692,7 +2694,7 @@ export function FindingsPanel({
                               </p>
                               {/* Full-width message line, matching the alert rows. */}
                               <p
-                                className="mt-1 truncate text-xs font-medium"
+                                className="verbatim mt-1 truncate text-xs font-medium"
                                 title={a.message}
                               >
                                 {a.message}
@@ -2717,7 +2719,7 @@ export function FindingsPanel({
                 ))}
             </FindingsLoadGate>
 
-            <SectionHeader title="Secret scanning" />
+            <SectionHeader title="secret scanning" />
             <FindingsNotice
               noun="secret scanning alerts"
               pane={secretsPane}
@@ -2856,7 +2858,7 @@ export function FindingsPanel({
                 ))}
             </FindingsLoadGate>
 
-            <SectionHeader title="Advisories" />
+            <SectionHeader title="advisories" />
             <FindingsNotice
               noun="security advisories"
               pane={advisoriesPane}

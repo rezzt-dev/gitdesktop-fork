@@ -180,7 +180,7 @@ export function BitbucketVariablesSection({
               data-confirm-fallback
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              placeholder="VARIABLE_KEY"
+              placeholder="variable_key"
               autoComplete="off"
               spellCheck={false}
               className="font-mono"
@@ -371,7 +371,7 @@ function VariableRow({
             className="text-muted-foreground hover:text-destructive"
             onClick={onConfirm}
             aria-label={`Delete ${variable.key}`}
-            title="Delete"
+            title="delete"
           >
             <XIcon />
           </Button>
@@ -437,7 +437,7 @@ export function PipelinesConfigGate({
     <div ref={hostRef} tabIndex={-1} className="min-w-0 outline-none">
       {failed ? (
         <AsyncErrorCard
-          title="Couldn't check whether Pipelines are enabled."
+          title="couldn't check whether pipelines are enabled."
           error={config.error}
           onRetry={retryable ? () => void config.refetch() : undefined}
           retryLabel="Retry checking whether Pipelines are enabled"

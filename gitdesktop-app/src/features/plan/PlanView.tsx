@@ -74,7 +74,7 @@ function PlanHeader({ run }: { run: PlanRun }) {
         size="sm"
         className="shrink-0 gap-1.5 text-muted-foreground"
         onClick={() => setActivePlan(null)}
-        title="Back to the agent surface (keeps this plan)"
+        title="back to the agent surface (keeps this plan)"
       >
         <ArrowLeftIcon className="size-3.5" />
         Back
@@ -83,8 +83,8 @@ function PlanHeader({ run }: { run: PlanRun }) {
         variant="ghost"
         size="icon-xs"
         className="shrink-0 text-muted-foreground"
-        aria-label="Dismiss this plan"
-        title="Dismiss this plan"
+        aria-label="dismiss this plan"
+        title="dismiss this plan"
         onClick={() => remove(run.id)}
       >
         <TrashIcon className="size-4" />
@@ -185,7 +185,7 @@ export function PlanComposer({
                 ? "Optional: extra guidance for the plan…"
                 : "Describe the task to plan (e.g. “add rate limiting to the API client”)…"
             }
-            aria-label="Describe a task to plan"
+            aria-label="describe a task to plan"
             className="max-h-48 min-h-16 w-full resize-none bg-transparent text-xs leading-relaxed outline-none placeholder:text-muted-foreground"
           />
           <div className="flex items-center gap-2 border-t pt-2">
@@ -404,7 +404,7 @@ function PlanResult({ run, repoPath }: { run: PlanRun; repoPath: string }) {
               {costUsd != null && (
                 <span
                   className="text-[11px] text-muted-foreground tabular-nums"
-                  title="Estimated cost of this planning run"
+                  title="estimated cost of this planning run"
                 >
                   {formatUsd(costUsd)}
                 </span>
@@ -490,8 +490,8 @@ function PlanFollowUp({ run }: { run: PlanRun }) {
         }}
         rows={1}
         disabled={run.generating}
-        placeholder="Refine the plan, or ask for a change…"
-        aria-label="Refine the plan"
+        placeholder="refine the plan, or ask for a change…"
+        aria-label="refine the plan"
         className="max-h-32 min-h-9 w-full resize-none overflow-y-auto bg-transparent text-xs leading-relaxed outline-none placeholder:text-muted-foreground disabled:opacity-60"
       />
       <div className="flex items-center gap-2 border-t pt-2">

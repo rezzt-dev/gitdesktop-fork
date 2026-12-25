@@ -623,7 +623,7 @@ export function PrMergeabilityBanner({
                   <DisabledReasonButton
                     variant="ghost"
                     size="icon-xs"
-                    aria-label="Update branch options"
+                    aria-label="update branch options"
                     disabled={updateDisabled}
                     reason={updateDisabledReason}
                     title={updateOptionsLabel}

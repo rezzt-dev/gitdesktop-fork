@@ -97,7 +97,7 @@ export function HelpScreen() {
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label="Back"
+          aria-label="back"
           onClick={closeHelp}
         >
           <ArrowLeftIcon />

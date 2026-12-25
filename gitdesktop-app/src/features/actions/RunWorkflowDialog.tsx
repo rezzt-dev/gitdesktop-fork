@@ -438,7 +438,7 @@ export function RunWorkflowDialog({
                   <button
                     ref={workflowsRescue.retryRef}
                     type="button"
-                    aria-label="Retry loading workflows"
+                    aria-label="retry loading workflows"
                     onClick={() => void workflows.refetch()}
                     className={DEGRADED_ACTION_CLASS}
                   >

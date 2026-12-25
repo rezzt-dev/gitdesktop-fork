@@ -105,8 +105,10 @@ export function FileHistoryDialog({
                         className="mt-0.5"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium">{c.subject}</p>
-                        <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                        <p className="verbatim truncate font-medium">
+                          {c.subject}
+                        </p>
+                        <p className="verbatim mt-0.5 truncate text-[11px] text-muted-foreground">
                           {c.author} · <RelativeTime date={c.date} />
                         </p>
                       </div>

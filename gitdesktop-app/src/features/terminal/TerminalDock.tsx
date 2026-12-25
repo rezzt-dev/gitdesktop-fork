@@ -101,7 +101,7 @@ export function TerminalDock({
         {isContainer && launch.ports.length > 0 && (
           <span
             className="font-mono text-muted-foreground"
-            title="Published ports"
+            title="published ports"
           >
             {launch.ports.join(" ")}
           </span>
@@ -125,7 +125,7 @@ export function TerminalDock({
             size="xs"
             variant="ghost"
             onClick={onStop}
-            title="Stop the container (frees its ports)"
+            title="stop the container (frees its ports)"
           >
             Stop
           </Button>
@@ -135,8 +135,8 @@ export function TerminalDock({
           variant="ghost"
           className="ml-auto text-muted-foreground"
           onClick={() => onOpenChange(false)}
-          title="Hide the terminal (toggle with the terminal hotkey)"
-          aria-label="Hide terminal"
+          title="hide the terminal (toggle with the terminal hotkey)"
+          aria-label="hide terminal"
         >
           <XIcon />
         </Button>

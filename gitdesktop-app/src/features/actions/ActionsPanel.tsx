@@ -329,10 +329,10 @@ export function ActionsPanel({
           <DisabledReasonButton
             variant="outline"
             size="icon-sm"
-            aria-label="Refresh runs"
+            aria-label="refresh runs"
             disabled={!ghReady || runs.isFetching}
             reason={refreshReason}
-            title="Refresh runs"
+            title="refresh runs"
             // The whole Actions subtree, as the run-detail repair pass does: the
             // open run's detail is its own read, and a refresh that skipped it
             // would leave a failed detail failed beside a recovered list.
@@ -353,7 +353,7 @@ export function ActionsPanel({
           ref={filterRef}
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
-          placeholder="Filter by title, workflow, or branch"
+          placeholder="filter by title, workflow, or branch"
           className="h-7"
           autoComplete="off"
         />
@@ -491,12 +491,15 @@ export function ActionsPanel({
                         conclusion={run.conclusion}
                         className="size-3.5"
                       />
-                      <span className="truncate" title={run.displayTitle}>
+                      <span
+                        className="verbatim truncate"
+                        title={run.displayTitle}
+                      >
                         {run.displayTitle}
                       </span>
                     </p>
                     <p
-                      className="mt-0.5 truncate pl-5 text-[11px] text-muted-foreground"
+                      className="verbatim mt-0.5 truncate pl-5 text-[11px] text-muted-foreground"
                       onMouseEnter={clipTitleFromText}
                     >
                       {run.workflowName} ·{" "}

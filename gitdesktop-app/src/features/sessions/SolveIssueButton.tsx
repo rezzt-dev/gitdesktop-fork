@@ -34,7 +34,7 @@ export function SolveIssueButton({
       size="xs"
       disabled={!!disabledReason}
       reason={disabledReason}
-      title="Hand this issue to a write-capable agent to investigate and fix"
+      title="hand this issue to a write-capable agent to investigate and fix"
       onClick={() =>
         handoffToAgent(repoPath, buildSolveIssuePrompt({ title, body }))
       }

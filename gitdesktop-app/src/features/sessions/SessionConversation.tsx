@@ -276,7 +276,7 @@ function TurnStatus({
         <button
           type="button"
           onClick={onEditResend}
-          title="Edit & resend"
+          title="edit & resend"
           className="ml-1 inline-flex items-center gap-1 font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none"
         >
           <ArrowCounterClockwiseIcon className="size-3" />

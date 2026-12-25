@@ -44,57 +44,105 @@ fn scan(root: &Path) -> AppResult<FolderScan> {
                 .push("Scan stopped at 50,000 folders. Import smaller folders separately.".into());
             break;
         }
-        let bare = !path.join(".git").exists()
-            && path.join("HEAD").is_file()
-            && path.join("objects").is_dir()
-            && path.join("refs").is_dir();
-        if bare {
+        let path_text = path.to_string_lossy().into_owned();
+        let name = path
+            .file_name()
+            .unwrap_or(path.as_os_str())
+            .to_string_lossy()
+            .into_owned();
+
+        // At depth limit we only classify the node without descending further.
+        if depth >= 64 {
+            let repository = path.join(".git").exists();
+            result.entries.push(FolderEntry {
+                name,
+                path: path_text.clone(),
+                parent,
+                repository,
+            });
+            if !repository {
+                result
+                    .warnings
+                    .push(format!("Depth limit reached: {path_text}"));
+            }
+            continue;
+        }
+
+        let children = match std::fs::read_dir(&path) {
+            Ok(children) => children,
+            Err(e) => {
+                result.entries.push(FolderEntry {
+                    name,
+                    path: path_text.clone(),
+                    parent,
+                    repository: false,
+                });
+                result.warnings.push(format!("{path_text}: {e}"));
+                continue;
+            }
+        };
+
+        // Single directory pass: detect `.git` and bare repos from entries we
+        // already read instead of issuing 5 extra stat() calls per folder.
+        let mut repository = false;
+        let mut has_head = false;
+        let mut has_objects = false;
+        let mut has_refs = false;
+        let mut dirs = vec![];
+        let mut warnings = vec![];
+        for child in children {
+            let entry = match child {
+                Ok(entry) => entry,
+                Err(e) => {
+                    warnings.push(format!("{path_text}: {e}"));
+                    continue;
+                }
+            };
+            let file_name = entry.file_name();
+            if file_name == ".git" {
+                repository = true;
+                // Repository contents belong to Git; stop reading siblings immediately.
+                break;
+            }
+            let kind = match entry.file_type() {
+                Ok(kind) => kind,
+                Err(e) => {
+                    warnings.push(format!("{path_text}: {e}"));
+                    continue;
+                }
+            };
+            if file_name == "HEAD" && kind.is_file() {
+                has_head = true;
+            } else if file_name == "objects" && kind.is_dir() {
+                has_objects = true;
+            } else if file_name == "refs" && kind.is_dir() {
+                has_refs = true;
+            }
+            if kind.is_dir() {
+                dirs.push(entry.path());
+            } else if kind.is_symlink() {
+                warnings.push(format!("Symbolic link skipped: {}", entry.path().display()));
+            }
+        }
+
+        if !repository && has_head && has_objects && has_refs {
             result.warnings.push(format!(
                 "Bare repository skipped (no working directory): {}",
                 path.display()
             ));
             continue;
         }
-        let repository = path.join(".git").exists();
-        let path_text = path.to_string_lossy().into_owned();
+
         result.entries.push(FolderEntry {
-            name: path
-                .file_name()
-                .unwrap_or(path.as_os_str())
-                .to_string_lossy()
-                .into_owned(),
+            name,
             path: path_text.clone(),
             parent,
             repository,
         });
-        // Repository contents belong to Git; dependencies and submodules are not library folders.
         if repository {
             continue;
         }
-        if depth >= 64 {
-            result
-                .warnings
-                .push(format!("Depth limit reached: {path_text}"));
-            continue;
-        }
-        let children = match std::fs::read_dir(&path) {
-            Ok(children) => children,
-            Err(e) => {
-                result.warnings.push(format!("{path_text}: {e}"));
-                continue;
-            }
-        };
-        let mut dirs = vec![];
-        for child in children {
-            match child.and_then(|entry| Ok((entry.file_type()?, entry.path()))) {
-                Ok((kind, child)) if kind.is_dir() => dirs.push(child),
-                Ok((kind, child)) if kind.is_symlink() => result
-                    .warnings
-                    .push(format!("Symbolic link skipped: {}", child.display())),
-                Ok(_) => {}
-                Err(e) => result.warnings.push(format!("{path_text}: {e}")),
-            }
-        }
+        result.warnings.extend(warnings);
         dirs.sort();
         for child in dirs.into_iter().rev() {
             pending.push((child, Some(path_text.clone()), depth + 1));
@@ -197,6 +245,75 @@ pub async fn repository_folder_scan(path: String) -> AppResult<FolderScan> {
     tauri::async_runtime::spawn_blocking(move || scan(&directory(&path)?))
         .await
         .map_err(|e| AppError::Command(e.to_string()))?
+}
+
+/// Scans multiple folder roots concurrently in a single IPC call, capping
+/// simultaneous blocking walks so external drives are not thrashed.
+/// Per-root errors are returned inline as warnings instead of failing the batch.
+#[tauri::command]
+pub async fn repository_folders_scan_many(paths: Vec<String>) -> AppResult<Vec<FolderScan>> {
+    use std::sync::Arc;
+    use tokio::sync::Semaphore;
+    use tokio::task::JoinSet;
+
+    if paths.is_empty() {
+        return Ok(vec![]);
+    }
+    let semaphore = Arc::new(Semaphore::new(6));
+    let mut set = JoinSet::new();
+    for (index, path) in paths.into_iter().enumerate() {
+        let pool = Arc::clone(&semaphore);
+        set.spawn(async move {
+            let Ok(_permit) = pool.acquire_owned().await else {
+                return (
+                    index,
+                    FolderScan {
+                        root: path.clone(),
+                        entries: vec![],
+                        warnings: vec![format!("{path}: scan cancelled")],
+                    },
+                );
+            };
+            let fallback_root = path.clone();
+            let scanned = tauri::async_runtime::spawn_blocking(move || {
+                match directory(&path).and_then(|dir| scan(&dir)) {
+                    Ok(result) => result,
+                    Err(err) => {
+                        let name = Path::new(&path)
+                            .file_name()
+                            .unwrap_or_else(|| path.as_ref())
+                            .to_string_lossy()
+                            .into_owned();
+                        FolderScan {
+                            root: path.clone(),
+                            entries: vec![FolderEntry {
+                                path: path.clone(),
+                                parent: None,
+                                name,
+                                repository: false,
+                            }],
+                            warnings: vec![format!("{path}: {err}")],
+                        }
+                    }
+                }
+            })
+            .await
+            .unwrap_or_else(|err| FolderScan {
+                root: fallback_root.clone(),
+                entries: vec![],
+                warnings: vec![format!("{fallback_root}: {err}")],
+            });
+            (index, scanned)
+        });
+    }
+    let mut ordered = vec![];
+    while let Some(joined) = set.join_next().await {
+        if let Ok(item) = joined {
+            ordered.push(item);
+        }
+    }
+    ordered.sort_by_key(|(index, _)| *index);
+    Ok(ordered.into_iter().map(|(_, scan)| scan).collect())
 }
 
 #[tauri::command]
@@ -379,6 +496,27 @@ mod tests {
             "keep"
         );
     }
+    #[tokio::test]
+    async fn scan_many_preserves_order_and_isolates_missing_roots() {
+        let temp = tempfile::tempdir().unwrap();
+        let a = temp.path().join("a");
+        let b = temp.path().join("b");
+        std::fs::create_dir_all(a.join(".git")).unwrap();
+        std::fs::create_dir_all(&b).unwrap();
+        let missing = temp.path().join("does-not-exist");
+        let results = repository_folders_scan_many(vec![
+            a.to_string_lossy().into_owned(),
+            missing.to_string_lossy().into_owned(),
+            b.to_string_lossy().into_owned(),
+        ])
+        .await
+        .unwrap();
+        assert_eq!(results.len(), 3);
+        assert!(results[0].entries[0].repository);
+        assert!(!results[1].warnings.is_empty());
+        assert_eq!(results[2].entries.len(), 1);
+    }
+
     #[test]
     fn organizational_parent_rejects_repository_and_its_descendants() {
         let temp = tempfile::tempdir().unwrap();

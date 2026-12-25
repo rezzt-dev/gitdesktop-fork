@@ -144,8 +144,8 @@ export function ForkPrPublishGuard({
                 DialogDescription applies to its own links. */}
             <button
               type="button"
-              title="Open the pull request in your browser"
-              className="cursor-pointer underline underline-offset-3 hover:text-foreground"
+              title="open the pull request in your browser"
+              className="verbatim cursor-pointer underline underline-offset-3 hover:text-foreground"
               onClick={() => match && openUrl(match.url).catch(toastError)}
             >
               PR #{match?.number} — {match?.title}

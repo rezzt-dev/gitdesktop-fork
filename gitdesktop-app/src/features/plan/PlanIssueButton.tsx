@@ -32,7 +32,7 @@ export function PlanIssueButton({
       size="xs"
       disabled={!!disabledReason}
       reason={disabledReason}
-      title="Plan an implementation for this issue with a read-only agent"
+      title="plan an implementation for this issue with a read-only agent"
       onClick={() => {
         // The seed is keyed to the repo it was raised in, so read the live one
         // rather than take it as a prop (this button renders deep inside issue

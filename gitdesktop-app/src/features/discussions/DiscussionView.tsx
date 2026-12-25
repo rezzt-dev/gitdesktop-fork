@@ -728,7 +728,7 @@ export function DiscussionView({
     <div className="flex h-full flex-col">
       <header className="space-y-2 border-b px-4 py-3">
         <div className="flex items-start gap-2">
-          <h2 className="text-sm font-medium">
+          <h2 className="verbatim text-sm font-medium">
             {d.title}{" "}
             <span className="font-normal text-muted-foreground">
               #{d.number}
@@ -739,7 +739,7 @@ export function DiscussionView({
             variant="outline"
             size="xs"
             onClick={() => openUrl(d.url)}
-            title="Open this discussion on GitHub"
+            title="open this discussion on github"
             className="cursor-pointer"
           >
             <ArrowSquareOutIcon data-icon="inline-start" />
@@ -748,7 +748,7 @@ export function DiscussionView({
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
-                <Button variant="outline" size="xs" aria-label="More actions" />
+                <Button variant="outline" size="xs" aria-label="more actions" />
               }
             >
               <DotsThreeIcon className="size-4" weight="bold" />
@@ -919,7 +919,7 @@ export function DiscussionView({
                     <Button
                       variant="ghost"
                       size="icon-xs"
-                      aria-label="Description actions"
+                      aria-label="description actions"
                       className="text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                     />
                   }
@@ -1100,8 +1100,8 @@ export function DiscussionView({
                     <div className="space-y-2">
                       <MarkdownEditor
                         autoFocus
-                        aria-label="Write a reply"
-                        placeholder="Write a reply…"
+                        aria-label="write a reply"
+                        placeholder="write a reply…"
                         value={reply.value.body}
                         onChange={(v) =>
                           reply.set((prev) => ({ ...prev, body: v }))
@@ -1173,7 +1173,7 @@ export function DiscussionView({
         onClear={() => compose.set("")}
         submitLabel="Comment"
         ariaLabel="Add to the discussion"
-        placeholder="Add to the discussion…"
+        placeholder="add to the discussion…"
         mentions={mentions}
         busy={busy}
         reason={busyReason}

@@ -3641,9 +3641,10 @@ Open **Settings** from the header gear (or {{kbd:open-settings}}). Sections:
 
 ## Staying up to date
 
-GitDesktop updates itself from GitHub Releases. It checks for a newer version on launch
-and roughly every six hours in the background while the app stays open (you can turn these
-automatic checks off in **Settings → Updates**). When an update is waiting it shows a
+GitDesktop updates itself from GitHub Releases. Those releases belong to the original
+project, so installing one replaces this fork. Automatic checks are off by default; turn
+them on in **Settings → Updates** to check on launch and roughly every six hours while the
+app stays open. When an update is waiting it shows a
 toast, a dot on the **Settings** gear, and an **Install & restart** banner in
 **Settings → Updates** — but it only ever installs **on your consent**, never silently.
 If changes made offline are still waiting to send, GitDesktop asks before the restart

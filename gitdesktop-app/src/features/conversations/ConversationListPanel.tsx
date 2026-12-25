@@ -772,7 +772,7 @@ export function ConversationListPanel<L, R, J = never, P = never>(props: {
           ref={filterRef}
           value={filterText}
           onChange={(e) => onFilterText(e.target.value)}
-          placeholder="Search by title, #, author, or label"
+          placeholder="search by title, #, author, or label"
           className="h-7 min-w-0 flex-1"
           autoComplete="off"
         />

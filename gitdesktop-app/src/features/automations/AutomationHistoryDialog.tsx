@@ -732,7 +732,7 @@ function HistoryList({
       // arrival; `group` is the generic role that can hold one.
       role="group"
       tabIndex={0}
-      aria-label="Recorded automation decisions"
+      aria-label="recorded automation decisions"
       className="outline-none"
       onKeyDown={onListKeyDown}
     >

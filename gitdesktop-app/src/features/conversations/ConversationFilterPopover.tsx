@@ -359,7 +359,7 @@ export function ConversationFilterPopover({
         <ComboboxInput
           className="shrink-0"
           showTrigger={false}
-          placeholder="Filter authors and labels…"
+          placeholder="filter authors and labels…"
         />
         {groups.length === 0 ? (
           // Rendered via Combobox.Status so it lands in a polite live region.

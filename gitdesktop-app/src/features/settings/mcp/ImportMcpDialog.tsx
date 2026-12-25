@@ -202,7 +202,7 @@ export function ImportMcpDialog({
                         <span className="truncate font-mono font-medium">
                           {c.server.name}
                         </span>
-                        <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-[10px] text-muted-foreground uppercase">
+                        <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-[10px] text-muted-foreground lowercase">
                           {c.server.transport}
                         </span>
                         <span className="shrink-0 text-[10px] text-muted-foreground">

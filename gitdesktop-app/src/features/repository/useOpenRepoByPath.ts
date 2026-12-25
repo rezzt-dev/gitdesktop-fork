@@ -22,6 +22,7 @@ import { isAppError } from "@/lib/tauri/invoke";
 import { toastError } from "@/lib/toast";
 import { createOpenClaims } from "./open-claims";
 import { warmRepoShell } from "./repo-shell-prefetch";
+import { preloadRepositoryView } from "./repository-view-loader";
 
 /** Every open this module makes, recorded or worktree, numbered against the
  *  store's `interactionEpoch` (its settle-late contract). Direct `openRepo`
@@ -69,6 +70,7 @@ export function useOpenRecordedRepo() {
       info: RepoInfo,
       stillCurrent: () => boolean = claimRepoOpen(),
     ): Promise<boolean> => {
+      preloadRepositoryView();
       const warmed = warmRepoShell(queryClient, info.root);
       await addRecent({ path: info.root, name: info.name }).catch(
         () => undefined,
@@ -121,9 +123,10 @@ export function useOpenRepoByPath() {
     async (oldPath: string) => {
       const picked = await openDialog({
         directory: true,
-        title: "Locate repository",
+        title: "locate repository",
       });
       if (typeof picked !== "string") return;
+      preloadRepositoryView();
       try {
         const info = await validateRepo(picked);
         // Any git repo validates, but the OLD folder is gone so we can't verify
@@ -192,6 +195,7 @@ export function useOpenRepoByPath() {
       // claims before them and passes the claim.
       stillCurrent: () => boolean = claimRepoOpen(),
     ): Promise<boolean> => {
+      preloadRepositoryView();
       try {
         const info = await validateRepo(path);
         return await recordOpenAndTrack(info, source, stillCurrent);
@@ -250,6 +254,7 @@ export function useOpenWorktree() {
   const queryClient = useQueryClient();
   return useCallback(
     async (path: string, stillWanted?: () => boolean) => {
+      preloadRepositoryView();
       // `openRepo` writes GLOBAL navigation state, so it may only fire while the
       // app is still where this call started — the user can switch repositories,
       // open Settings, or start another open while the awaits below run, and an
@@ -290,7 +295,7 @@ export function usePickAndOpenRepo() {
   return useCallback(async () => {
     const path = await openDialog({
       directory: true,
-      title: "Open repository",
+      title: "open repository",
     });
     if (typeof path === "string") await openByPath(path, "picker");
   }, [openByPath]);

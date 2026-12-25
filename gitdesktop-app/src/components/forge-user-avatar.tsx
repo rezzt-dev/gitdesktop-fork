@@ -2,6 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { botLoginName } from "@/lib/git/bot-login";
 import { useBotAvatarUrl } from "@/lib/git/queries";
 import type { ForgeUserRef } from "@/lib/git/types";
+import { toDisplayLowerCase } from "@/lib/text-case";
 import { cn } from "@/lib/utils";
 
 /**
@@ -70,7 +71,9 @@ export function ForgeUserAvatar({
       className={cn("shrink-0", className)}
     >
       {src && <AvatarImage src={src} alt={decorative ? "" : label} />}
-      <AvatarFallback>{(label || "?").charAt(0).toUpperCase()}</AvatarFallback>
+      <AvatarFallback>
+        {toDisplayLowerCase((label || "?").charAt(0))}
+      </AvatarFallback>
     </Avatar>
   );
 }

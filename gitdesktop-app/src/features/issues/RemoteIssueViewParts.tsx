@@ -187,7 +187,7 @@ function milestoneValueRow(issue: IssueDetails, when: boolean): IssueRailRow {
     key: "milestone-value",
     when: when && issue.milestone !== null,
     heading: "Milestone",
-    render: () => <p className="text-xs">{issue.milestone?.title}</p>,
+    render: () => <p className="verbatim text-xs">{issue.milestone?.title}</p>,
   };
 }
 
@@ -756,8 +756,8 @@ export function TimeTrackingControls({
               key={humanEstimate}
               defaultValue={humanEstimate}
               className="h-7"
-              placeholder="Estimate (e.g. 3h)"
-              aria-label="Set time estimate"
+              placeholder="estimate (e.g. 3h)"
+              aria-label="set time estimate"
               disabled={pending || !!disabledReason}
               onBlur={(e) => {
                 const next = e.target.value.trim();
@@ -784,8 +784,8 @@ export function TimeTrackingControls({
             <Input
               id={`${idPrefix}-time-spent`}
               className="h-7"
-              placeholder="Add spent (e.g. 45m, -15m)"
-              aria-label="Add spent time"
+              placeholder="add spent (e.g. 45m, -15m)"
+              aria-label="add spent time"
               disabled={pending || !!disabledReason}
               onKeyDown={(e) => {
                 if (e.key !== "Enter") return;
@@ -959,7 +959,7 @@ function IssueLinksSection({
           <DisabledReasonButton
             variant="ghost"
             size="xs"
-            aria-label="Link a related issue"
+            aria-label="link a related issue"
             disabled={addReason !== undefined}
             reason={addReason}
             onClick={() => setAdding(true)}
@@ -1291,7 +1291,7 @@ export function TransferIssueDialog({
                   <button
                     key={name}
                     type="button"
-                    className="block w-full truncate px-2 py-1.5 text-left text-xs hover:bg-muted/60"
+                    className="verbatim block w-full truncate px-2 py-1.5 text-left text-xs hover:bg-muted/60"
                     onClick={() => onDestChange(name)}
                   >
                     {name}

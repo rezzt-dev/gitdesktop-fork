@@ -760,8 +760,8 @@ export function ReviewThreadCard({
             (replying ? (
               <div className="space-y-2">
                 <MarkdownEditor
-                  aria-label="Reply to review thread"
-                  placeholder="Reply…"
+                  aria-label="reply to review thread"
+                  placeholder="reply…"
                   value={replyBody}
                   onChange={setReplyBody}
                   onKeyDown={(e) => {

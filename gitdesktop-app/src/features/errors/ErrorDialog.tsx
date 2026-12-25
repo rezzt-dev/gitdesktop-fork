@@ -87,7 +87,7 @@ export function ErrorDialog() {
       >
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <DialogTitle className="min-w-0 wrap-break-word">
+            <DialogTitle className="verbatim min-w-0 wrap-break-word">
               {shownPresentation?.summary}
             </DialogTitle>
             {shownPresentation?.label && (

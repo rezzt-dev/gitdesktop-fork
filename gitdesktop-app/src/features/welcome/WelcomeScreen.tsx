@@ -112,7 +112,7 @@ export function WelcomeScreen() {
       <header className="flex h-11 shrink-0 items-center justify-between border-b px-4">
         <div className="flex items-center gap-2.5">
           <BrandMark className="size-5" />
-          <span className="text-[13px] font-bold tracking-[0.16em] uppercase">
+          <span className="text-[13px] font-bold tracking-[0.16em] lowercase">
             GitDesktop
           </span>
         </div>
@@ -120,7 +120,7 @@ export function WelcomeScreen() {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="User guide"
+            aria-label="user guide"
             title={withBinding("User guide", "show-help")}
             onClick={openHelp}
           >
@@ -212,7 +212,7 @@ export function WelcomeScreen() {
                                   {label}
                                 </span>
                                 {binding && (
-                                  <span className="font-mono text-[10.5px] tabular-nums opacity-70">
+                                  <span className="keycap font-mono text-[10.5px] tabular-nums opacity-70">
                                     {formatBinding(binding)}
                                   </span>
                                 )}

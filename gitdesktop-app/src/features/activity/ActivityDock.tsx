@@ -742,7 +742,10 @@ function StoppedTaskRow({
       <div className="flex items-start gap-2 px-3 py-2">
         <ModeIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-medium" title={task.title}>
+          <p
+            className="verbatim truncate text-xs font-medium"
+            title={task.title}
+          >
             {title}
           </p>
           <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
@@ -905,7 +908,10 @@ function NotificationRow({
                   repoName (flex-1) shrinks first, the author name keeps a capped
                   share so both stay visible when the row is tight. `title` keeps a
                   clipped value readable on hover. */}
-              <span className="min-w-0 flex-1 truncate" title={n.repoName}>
+              <span
+                className="verbatim min-w-0 flex-1 truncate"
+                title={n.repoName}
+              >
                 {n.repoName}
               </span>
               {n.authorLogin && (

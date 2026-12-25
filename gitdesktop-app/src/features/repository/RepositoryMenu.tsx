@@ -606,7 +606,7 @@ export function RepositoryMenu({ repoPath }: { repoPath: string }) {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="Repository actions"
+            aria-label="repository actions"
           />
         }
       >

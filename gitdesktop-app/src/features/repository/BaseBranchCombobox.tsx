@@ -196,7 +196,7 @@ export function BaseBranchCombobox({
         </span>
       </ComboboxTrigger>
       <ComboboxContent>
-        <ComboboxInput showTrigger={false} placeholder="Filter branches…" />
+        <ComboboxInput showTrigger={false} placeholder="filter branches…" />
         <ComboboxEmpty>No branches match</ComboboxEmpty>
         <ComboboxList>
           {(group: { value: string; items: string[] }) => (
@@ -294,7 +294,10 @@ function BaseBranchRow({
   const copy = rowCheckoutCopy(meta?.worktree?.isMain);
   return (
     <ComboboxItem value={name}>
-      <span className="min-w-0 flex-1 truncate" onMouseEnter={clipTitle(name)}>
+      <span
+        className="verbatim min-w-0 flex-1 truncate"
+        onMouseEnter={clipTitle(name)}
+      >
         {name}
         {name === currentName && (
           <span className="ml-1.5 text-[10px] text-muted-foreground">

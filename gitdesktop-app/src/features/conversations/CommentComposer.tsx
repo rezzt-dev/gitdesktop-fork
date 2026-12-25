@@ -299,8 +299,8 @@ export function CommentComposer({
             className="flex shrink-0 items-center text-muted-foreground hover:text-foreground"
             aria-expanded
             aria-controls={editorId}
-            aria-label="Collapse the comment box"
-            title="Collapse the comment box"
+            aria-label="collapse the comment box"
+            title="collapse the comment box"
             onClick={collapse}
           >
             <CaretDownIcon className="size-3" />
@@ -328,7 +328,7 @@ export function CommentComposer({
             disabled={busy}
             reason={blockedReason}
             onClick={onClear}
-            title="Discard this draft (e.g. a quote reply)"
+            title="discard this draft (e.g. a quote reply)"
           >
             Clear
           </DisabledReasonButton>

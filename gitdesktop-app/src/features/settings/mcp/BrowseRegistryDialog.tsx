@@ -405,11 +405,11 @@ export function BrowseRegistryDialog({
                         >
                           {c.title}
                         </span>
-                        <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-[10px] text-muted-foreground uppercase">
+                        <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-[10px] text-muted-foreground lowercase">
                           {c.server.transport}
                         </span>
                         {deprecated && (
-                          <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-[10px] font-medium text-warning uppercase">
+                          <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-[10px] font-medium text-warning lowercase">
                             {c.status}
                           </span>
                         )}

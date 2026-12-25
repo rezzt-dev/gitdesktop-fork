@@ -24,8 +24,8 @@ export function RepoHeader({ repoPath }: { repoPath: string }) {
       <Button
         variant="ghost"
         size="icon-sm"
-        aria-label="Back to repositories"
-        title="Back to repositories"
+        aria-label="back to repositories"
+        title="back to repositories"
         onClick={closeRepo}
       >
         <ArrowLeftIcon />
@@ -42,8 +42,8 @@ export function RepoHeader({ repoPath }: { repoPath: string }) {
       <Button
         variant="ghost"
         size="icon-sm"
-        aria-label="User guide"
-        title="User guide (F1)"
+        aria-label="user guide"
+        title="user guide (f1)"
         onClick={openHelp}
       >
         <QuestionIcon />

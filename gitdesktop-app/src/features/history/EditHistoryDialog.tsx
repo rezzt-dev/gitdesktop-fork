@@ -356,7 +356,7 @@ export function EditHistoryDialog({
                           variant="ghost"
                           size="xs"
                           disabled={ai.generating || !messages.isSuccess}
-                          title="Generate this commit's message with AI"
+                          title="generate this commit's message with ai"
                           // `ai.generating` here means ANOTHER row is
                           // generating — this row's own run renders Cancel.
                           reason={

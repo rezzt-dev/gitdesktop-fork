@@ -195,7 +195,7 @@ function NativeLinkedIssuesField({
                 variant="outline"
                 size="xs"
                 disabled={disabled}
-                aria-label="Link an issue"
+                aria-label="link an issue"
               />
             }
           >
@@ -280,7 +280,10 @@ function NativeLinkedIssuesField({
                     <span className="text-muted-foreground">
                       #{chip.number}
                     </span>
-                    <span className="max-w-40 truncate" title={chip.title}>
+                    <span
+                      className="verbatim max-w-40 truncate"
+                      title={chip.title}
+                    >
                       {chip.title}
                     </span>
                   </button>
@@ -384,7 +387,7 @@ function JiraMentionsField({
                 variant="outline"
                 size="xs"
                 disabled={disabled}
-                aria-label="Link an issue"
+                aria-label="link an issue"
               />
             }
           >

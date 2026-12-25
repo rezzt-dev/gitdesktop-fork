@@ -213,7 +213,7 @@ function ExploreDetailBody({
       <div className="space-y-2">
         <div className="flex items-start gap-2">
           <h2
-            className="min-w-0 flex-1 truncate font-heading text-sm font-medium"
+            className="verbatim min-w-0 flex-1 truncate font-heading text-sm font-medium"
             title={repo.fullName}
           >
             {repo.fullName}
@@ -260,7 +260,7 @@ function ExploreDetailBody({
           )}
         </div>
         {repo.description && (
-          <p className="text-xs/relaxed text-foreground/90">
+          <p className="verbatim text-xs/relaxed text-foreground/90">
             {repo.description}
           </p>
         )}

@@ -512,7 +512,7 @@ function RemoveUpstreamAction({ repoPath }: { repoPath: string }) {
     <>
       <div className="border-t" />
       <Row
-        title="Remove upstream remote"
+        title="remove upstream remote"
         desc="Detaches this clone from the fork's parent locally: the Fork/Upstream switcher and “Update from upstream” disappear, and branches that tracked upstream lose their tracking. Reversible — re-add the remote to restore it."
       >
         {confirming ? (
@@ -685,7 +685,7 @@ function LeaveForkNetworkAction({
   return (
     <>
       <div className="border-t" />
-      <Row title="Leave fork network" desc={DANGER_COPY[provider].forkDesc}>
+      <Row title="leave fork network" desc={DANGER_COPY[provider].forkDesc}>
         {/* Stacked so the description keeps its width — two side-by-side
             buttons squeezed the copy into a tall, narrow column. */}
         <div className="flex shrink-0 flex-col gap-2">
@@ -765,7 +765,7 @@ function VisibilityAction({
       <DangerDialog
         open={open}
         onOpenChange={setOpen}
-        title="Change visibility"
+        title="change visibility"
         description={copy.dialogDesc}
         confirmPhrase={info.fullName}
         confirmLabel="Change visibility"
@@ -782,11 +782,11 @@ function VisibilityAction({
           </Label>
           <Select value={target} onValueChange={(v) => v && setTarget(v)}>
             <SelectTrigger id="visibility-target" className="w-40">
-              <SelectValue className="capitalize" />
+              <SelectValue className="lowercase" />
             </SelectTrigger>
             <SelectContent>
               {visibilities.map((v) => (
-                <SelectItem key={v} value={v} className="capitalize">
+                <SelectItem key={v} value={v} className="lowercase">
                   {v}
                 </SelectItem>
               ))}
@@ -836,7 +836,7 @@ function TransferAction({
   if (provider === "bitbucket") {
     return (
       <Row
-        title="Transfer ownership"
+        title="transfer ownership"
         desc="Bitbucket transfers happen on the web."
       >
         <DangerButton
@@ -852,7 +852,7 @@ function TransferAction({
   }
 
   return (
-    <Row title="Transfer ownership" desc={copy.desc}>
+    <Row title="transfer ownership" desc={copy.desc}>
       <DangerButton
         variant="outline"
         disabled={!isOwner}

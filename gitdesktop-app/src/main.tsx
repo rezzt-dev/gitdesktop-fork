@@ -12,7 +12,7 @@ import { ErrorDialog } from "@/features/errors/ErrorDialog";
 import { initAnalytics, trackCaughtError } from "@/lib/analytics";
 import { calmTransition } from "@/lib/motion";
 import { queryClient } from "@/lib/query-client";
-import { loadSettings } from "@/lib/settings/api";
+import { settingsQueryOptions } from "@/lib/settings/queries";
 import { commitTheme, initTheme } from "@/lib/theme";
 import App from "./App.tsx";
 import "./App.css";
@@ -31,7 +31,10 @@ initTheme();
 
 // Boot analytics after settings load — never blocks the render. Session replay
 // stays off unless the user opted in (recordReplay).
-loadSettings()
+// Seed the same query App's `useSettings()` observes: the boot reconciliation
+// and the first render share one store read instead of racing two of them.
+queryClient
+  .fetchQuery(settingsQueryOptions())
   .then((s) => {
     // Reconcile the flash-mirror against the authoritative persisted value.
     commitTheme(s.theme);

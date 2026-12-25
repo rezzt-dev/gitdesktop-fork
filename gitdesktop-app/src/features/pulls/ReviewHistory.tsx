@@ -293,7 +293,7 @@ export function ReviewHistory({
                           onChange={(e) => setDraft(e.target.value)}
                           rows={8}
                           className="max-h-72 min-h-24 resize-y font-mono text-xs"
-                          aria-label="Edit the previous review's findings"
+                          aria-label="edit the previous review's findings"
                         />
                         <div className="flex items-center gap-2">
                           <Button

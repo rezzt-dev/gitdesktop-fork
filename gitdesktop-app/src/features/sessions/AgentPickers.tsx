@@ -104,8 +104,8 @@ export function ModelPicker({
       {/* Composer-toolbar weight: quiet until focus, matching the sibling
           Select-based pickers on the same row. */}
       <ComboboxInput
-        aria-label="Agent model"
-        placeholder="Default model"
+        aria-label="agent model"
+        placeholder="default model"
         // Long ids outrun the capped width with the caret hiding the tail, and
         // an input has no truncation tooltip of its own.
         title={value || undefined}
@@ -160,7 +160,7 @@ export function EffortPicker({
     >
       <SelectTrigger
         size="sm"
-        aria-label="Reasoning effort"
+        aria-label="reasoning effort"
         className="w-auto gap-1 border-0 text-muted-foreground shadow-none hover:bg-muted dark:bg-transparent"
       >
         <GaugeIcon className="size-3.5" />
@@ -401,7 +401,7 @@ export function ComposerOptions({
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Run options"
+            aria-label="run options"
             className="gap-1 border-0 text-muted-foreground shadow-none hover:bg-muted dark:bg-transparent"
           />
         }
@@ -517,7 +517,7 @@ export function ComposerOptions({
                     >
                       {s.name}
                     </span>
-                    <span className="shrink-0 text-[10px] text-muted-foreground uppercase">
+                    <span className="shrink-0 text-[10px] text-muted-foreground lowercase">
                       {s.transport}
                     </span>
                   </label>
@@ -568,7 +568,7 @@ export function AgentPicker({
     >
       <SelectTrigger
         size="sm"
-        aria-label="Agent"
+        aria-label="agent"
         className="w-auto border-0 text-muted-foreground shadow-none hover:bg-muted dark:bg-transparent"
       >
         <SelectValue />

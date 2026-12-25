@@ -107,7 +107,7 @@ export function LocalPrContextMenu({
       <ConfirmDialog
         open={confirmDelete}
         onCancel={() => setConfirmDelete(false)}
-        title="Delete this local pull request?"
+        title="delete this local pull request?"
         body={
           <>
             Permanently deletes "{pr.title}"

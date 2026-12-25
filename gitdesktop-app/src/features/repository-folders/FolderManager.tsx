@@ -105,7 +105,7 @@ function ManagerContent({ onClose }: { onClose: () => void }) {
     await run(async () => {
       const path = await pickDirectory({
         directory: true,
-        title: "Import repository folder",
+        title: "import repository folder",
       });
       if (typeof path === "string") setPreview(await scanFolder(path));
     });
@@ -385,7 +385,7 @@ function ManagerContent({ onClose }: { onClose: () => void }) {
                 void run(async () => {
                   const parent = await pickDirectory({
                     directory: true,
-                    title: "Move to folder",
+                    title: "move to folder",
                   });
                   if (typeof parent === "string")
                     await move(selected, parent, selected.name);

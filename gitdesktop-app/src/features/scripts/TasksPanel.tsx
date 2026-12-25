@@ -220,8 +220,8 @@ export function TasksPanel() {
             size="icon-xs"
             variant="ghost"
             onClick={() => openEditor("new")}
-            title="New task"
-            aria-label="New task"
+            title="new task"
+            aria-label="new task"
           >
             <PlusIcon />
           </Button>
@@ -276,7 +276,7 @@ export function TasksPanel() {
           <div
             ref={listRef}
             role="group"
-            aria-label="Tasks"
+            aria-label="tasks"
             onKeyDown={nav}
             className="space-y-0.5 p-2"
           >

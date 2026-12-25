@@ -234,7 +234,7 @@ export function CodeTodosPanel({
           variant="ghost"
           size="icon-sm"
           className="ml-auto"
-          aria-label="Rescan for TODOs"
+          aria-label="rescan for todos"
           disabled={busy || noMarkers}
           onClick={() => scan.refetch()}
         >
@@ -245,7 +245,7 @@ export function CodeTodosPanel({
         <Input
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
-          placeholder="Filter by text or path"
+          placeholder="filter by text or path"
           className="h-7"
           autoComplete="off"
         />
@@ -312,7 +312,7 @@ export function CodeTodosPanel({
               onKeyDown={onListKeyDown}
               className="min-h-0 flex-1 overflow-y-auto"
               role="listbox"
-              aria-label="Code TODOs"
+              aria-label="code todos"
             >
               <div
                 className="relative w-full"
@@ -396,7 +396,7 @@ function TodoRow({
       )}
     >
       <MarkerChip marker={item.marker} className="shrink-0" />
-      <span className="min-w-0 flex-1 truncate">
+      <span className="verbatim min-w-0 flex-1 truncate">
         {item.text || (
           <span className="text-muted-foreground">(no description)</span>
         )}

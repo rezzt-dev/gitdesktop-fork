@@ -300,7 +300,7 @@ function CliProviderConfig({
       <Input
         id={`${idPrefix}-cli-path`}
         autoComplete="off"
-        placeholder="Auto-detect on PATH"
+        placeholder="auto-detect on path"
         value={value.cliPath ?? ""}
         onChange={(e) => onChange({ ...value, cliPath: e.target.value })}
       />
@@ -464,7 +464,7 @@ function OpenAiCompatibleConfig({
             id={`${idPrefix}-oai-compat-preset`}
             className="w-full"
           >
-            <SelectValue placeholder="Custom" />
+            <SelectValue placeholder="custom" />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(PRESET_ITEMS).map(([id, label]) => (
@@ -611,7 +611,7 @@ function AllowedHostsField({
       <div className="flex items-start gap-2">
         <div className="flex-1 space-y-1">
           <Input
-            aria-label="Host to allow"
+            aria-label="host to allow"
             autoComplete="off"
             placeholder="192.168.1.50:11434"
             value={draft}

@@ -199,7 +199,7 @@ export function CloneRepoDialog({
   });
 
   async function pickDestination() {
-    const path = await openDialog({ directory: true, title: "Local path" });
+    const path = await openDialog({ directory: true, title: "local path" });
     if (path) form.setFieldValue("destination", path);
   }
 
@@ -267,8 +267,8 @@ export function CloneRepoDialog({
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                   onKeyDown={onFilterKeyDown}
-                  placeholder="Filter your repositories"
-                  aria-label="Filter your repositories"
+                  placeholder="filter your repositories"
+                  aria-label="filter your repositories"
                   role="combobox"
                   aria-expanded={repos.isSuccess}
                   aria-controls={REPO_LISTBOX_ID}
@@ -283,7 +283,7 @@ export function CloneRepoDialog({
                   type="button"
                   variant="outline"
                   size="icon-sm"
-                  aria-label="Refresh"
+                  aria-label="refresh"
                   disabled={repos.isFetching}
                   onClick={() => repos.refetch()}
                 >
@@ -323,7 +323,7 @@ export function CloneRepoDialog({
                   {(field) => (
                     <field.TextField
                       label="Local path"
-                      placeholder="Choose a folder to clone into…"
+                      placeholder="choose a folder to clone into…"
                     />
                   )}
                 </form.AppField>
@@ -525,7 +525,7 @@ function RepoBrowser({
       className="h-full overflow-auto"
       role="listbox"
       id={REPO_LISTBOX_ID}
-      aria-label="Your repositories"
+      aria-label="your repositories"
     >
       <div
         className="relative w-full"
@@ -545,7 +545,7 @@ function RepoBrowser({
               style={{ transform: `translateY(${v.start}px)` }}
             >
               {row.kind === "header" ? (
-                <p className="bg-muted/50 px-3 pt-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                <p className="bg-muted/50 px-3 pt-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground lowercase">
                   {row.owner}
                 </p>
               ) : (

@@ -95,7 +95,7 @@ export function SecretsSection({
               type="button"
               onClick={() => setKind(k)}
               className={cn(
-                "cursor-pointer rounded px-2.5 py-1 text-xs capitalize",
+                "cursor-pointer rounded px-2.5 py-1 text-xs lowercase",
                 kind === k
                   ? "bg-accent font-medium text-accent-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -245,7 +245,7 @@ function SecretsList({
               data-confirm-fallback
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="SECRET_NAME"
+              placeholder="secret_name"
               className="font-mono"
               autoComplete="off"
               spellCheck={false}
@@ -258,7 +258,7 @@ function SecretsList({
             type="password"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="Value"
+            placeholder="value"
             autoComplete="off"
           />
           <DisabledReasonButton
@@ -375,7 +375,7 @@ function VariablesList({
               data-confirm-fallback
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="VARIABLE_NAME"
+              placeholder="variable_name"
               className="font-mono"
               autoComplete="off"
               spellCheck={false}
@@ -387,7 +387,7 @@ function VariablesList({
           <Input
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="Value"
+            placeholder="value"
             autoComplete="off"
           />
           <DisabledReasonButton

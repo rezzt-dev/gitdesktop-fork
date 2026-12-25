@@ -234,7 +234,7 @@ function GitHubAccounts() {
                           key={`${account.host}/${account.login}`}
                           className="flex items-center gap-2 border-b px-3 py-2 last:border-b-0"
                         >
-                          <span className="text-xs font-medium">
+                          <span className="verbatim text-xs font-medium">
                             {account.login}
                           </span>
                           {account.active && (
@@ -318,7 +318,7 @@ function GitHubAccounts() {
                 onClick={() =>
                   copyText("winget upgrade GitHub.cli", "Command copied")
                 }
-                title="Copy command"
+                title="copy command"
               >
                 winget upgrade GitHub.cli
               </button>
@@ -358,7 +358,7 @@ function GitHubAccounts() {
               onClick={() =>
                 copyText("gh auth login -h <host>", "Command copied")
               }
-              title="Copy command"
+              title="copy command"
             >
               gh auth login -h &lt;host&gt;
             </button>{" "}
@@ -625,7 +625,7 @@ function GitLabAccount() {
                     <field.TextField
                       type="password"
                       label="Project or group access token"
-                      placeholder="Paste a GitLab project or group access token"
+                      placeholder="paste a gitlab project or group access token"
                     />
                   )}
                 </form.AppField>
@@ -671,7 +671,7 @@ function GitLabAccount() {
                 type="button"
                 className="cursor-pointer underline underline-offset-2"
                 onClick={() => openUrl(GITLAB_PROJECT_TOKEN_URL)}
-                title="Open the GitLab project access token docs"
+                title="open the gitlab project access token docs"
               >
                 Create one on GitLab
               </button>
@@ -912,7 +912,7 @@ function BitbucketAccount() {
                     <field.TextField
                       type="password"
                       label="API token"
-                      placeholder="Paste your Atlassian API token"
+                      placeholder="paste your atlassian api token"
                     />
                   )}
                 </form.AppField>
@@ -974,7 +974,7 @@ function BitbucketAccount() {
               type="button"
               className="cursor-pointer underline underline-offset-2"
               onClick={() => openUrl(ATLASSIAN_TOKEN_URL)}
-              title="Open the Atlassian API tokens page"
+              title="open the atlassian api tokens page"
             >
               id.atlassian.com
             </button>{" "}

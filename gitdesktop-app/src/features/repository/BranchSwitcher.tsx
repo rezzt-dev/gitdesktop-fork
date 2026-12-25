@@ -2314,7 +2314,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
             >
               <span className="flex w-full items-center gap-2">
                 <span
-                  className="min-w-0 flex-1 truncate"
+                  className="verbatim min-w-0 flex-1 truncate"
                   onMouseEnter={clipTitle(branch.name)}
                 >
                   {branch.name}
@@ -2802,7 +2802,9 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
               onClick={() => void switchTo(branch.name, branch.remote)}
             >
               <CloudArrowDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 flex-1 truncate">{branch.name}</span>
+              <span className="verbatim min-w-0 flex-1 truncate">
+                {branch.name}
+              </span>
               {multipleRemotes && (
                 <span className="shrink-0 text-[11px] text-muted-foreground">
                   {branch.remote}
@@ -2922,7 +2924,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
                   case status.data !== undefined:
                     return (
                       <span
-                        className="min-w-0 truncate"
+                        className="verbatim min-w-0 truncate"
                         // Sits under the wrapper's conditional title — a static
                         // or blanked title here would suppress that tooltip.
                         onMouseEnter={clipTitle(currentLabel)}
@@ -3039,7 +3041,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
                 <Input
                   value={branchFilter}
                   onChange={(e) => setBranchFilter(e.target.value)}
-                  placeholder="Filter branches"
+                  placeholder="filter branches"
                   className="h-7"
                   autoComplete="off"
                 />
@@ -3079,7 +3081,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
                       type="button"
                       className="flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-[11px] text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                       onClick={() => setShowRemote((v) => !v)}
-                      title="Branches on your remotes you haven't checked out yet"
+                      title="branches on your remotes you haven't checked out yet"
                     >
                       <CaretDownIcon
                         className={`size-3 transition-transform ${
@@ -3339,7 +3341,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
       <ConfirmDialog
         open={deleteTarget !== null}
         onCancel={closeDelete}
-        title="Delete branch?"
+        title="delete branch?"
         body={
           <>
             Deletes {shownDeleteTarget} locally, including commits that exist
@@ -3406,7 +3408,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
       <ConfirmDialog
         open={discardAllIn !== null}
         onCancel={() => setDiscardAllIn(null)}
-        title="Discard all changes?"
+        title="discard all changes?"
         body="All uncommitted changes are discarded: tracked files reset to the last commit, untracked files move to the recycle bin."
         confirmLabel="Discard all"
         confirmVariant="destructive"
@@ -3417,7 +3419,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
       <ConfirmDialog
         open={stashAllIn !== null}
         onCancel={() => setStashAllIn(null)}
-        title="Stash all changes?"
+        title="stash all changes?"
         body={
           'Sets your working tree back to the last commit and saves all uncommitted changes — including untracked files — to the stash. "Pop latest stash" restores them.'
         }
@@ -3429,7 +3431,7 @@ export function BranchSwitcher({ repoPath }: { repoPath: string }) {
       <ConfirmDialog
         open={stashPopIn !== null}
         onCancel={() => setStashPopIn(null)}
-        title="Pop latest stash?"
+        title="pop latest stash?"
         body="Applies the most recent stash to your working tree and removes it from the stash list. If applying conflicts, the stash is kept."
         confirmLabel="Pop stash"
         pending={stashPop.isPending}

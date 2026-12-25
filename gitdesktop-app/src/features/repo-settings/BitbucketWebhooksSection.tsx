@@ -173,7 +173,7 @@ export function BitbucketWebhooksSection({
                     ref={swapFocus(rowFormSwapKey("edit", h.uuid))}
                     size="sm"
                     variant="ghost"
-                    title="Edit"
+                    title="edit"
                     onClick={() => setEditing(h)}
                   >
                     <PencilSimpleIcon />
@@ -183,7 +183,7 @@ export function BitbucketWebhooksSection({
                     size="sm"
                     variant="ghost"
                     className="text-muted-foreground hover:text-destructive"
-                    title="Delete"
+                    title="delete"
                     aria-label={`Delete webhook ${h.url}`}
                     onClick={() => setConfirming(h.uuid)}
                   >
@@ -283,7 +283,7 @@ function HookForm({
             id="bb-hook-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What this webhook is for"
+            placeholder="what this webhook is for"
             autoComplete="off"
           />
         </div>

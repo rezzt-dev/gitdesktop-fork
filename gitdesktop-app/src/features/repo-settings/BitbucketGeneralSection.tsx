@@ -230,7 +230,7 @@ function BitbucketGeneralForm({
         id="bb-repo-description"
         value={form.description}
         onChange={(v) => set("description", v)}
-        placeholder="Short description of this repository"
+        placeholder="short description of this repository"
         generate={
           aiEnabled &&
           (!aiConfigured ? (
@@ -331,7 +331,7 @@ function BitbucketGeneralForm({
           >
             <SelectTrigger id="bb-main-branch" className="w-full">
               <SelectValue
-                placeholder="No default branch yet"
+                placeholder="no default branch yet"
                 onMouseEnter={clipTitleFromText}
               />
             </SelectTrigger>
@@ -361,7 +361,7 @@ function BitbucketGeneralForm({
         </div>
         <div className="min-w-0">
           <p className="font-medium text-muted-foreground">Visibility</p>
-          <p className="mt-0.5 capitalize">
+          <p className="mt-0.5 lowercase">
             {settings.isPrivate ? "private" : "public"}
           </p>
         </div>

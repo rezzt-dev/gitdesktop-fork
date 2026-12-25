@@ -1075,8 +1075,8 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
           <Button
             variant="outline"
             size="icon-sm"
-            aria-label="Refresh pull requests"
-            title="Refresh pull requests"
+            aria-label="refresh pull requests"
+            title="refresh pull requests"
             aria-busy={prList.isFetching}
             onClick={refreshPrList}
           >
@@ -1102,11 +1102,11 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
             <>
               <p className="flex items-center gap-1.5 text-xs font-medium">
                 <GitPullRequestIcon className="size-3 shrink-0 text-muted-foreground" />
-                <span className="min-w-0 truncate" title={pr.title}>
+                <span className="verbatim min-w-0 truncate" title={pr.title}>
                   {pr.title}
                 </span>
                 {pr.status !== "open" && (
-                  <Badge variant="secondary" className="capitalize">
+                  <Badge variant="secondary" className="lowercase">
                     {pr.status}
                   </Badge>
                 )}
@@ -1228,12 +1228,12 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
           <>
             <p className="flex items-center gap-1.5 text-xs font-medium">
               <GitPullRequestIcon className="size-3 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 truncate" title={pr.title}>
+              <span className="verbatim min-w-0 truncate" title={pr.title}>
                 {pr.title}
               </span>
               {pr.isDraft && <Badge variant="secondary">Draft</Badge>}
               {pr.state !== "OPEN" && (
-                <Badge variant="secondary" className="capitalize">
+                <Badge variant="secondary" className="lowercase">
                   {pr.state.toLowerCase()}
                 </Badge>
               )}
@@ -1241,8 +1241,8 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
                 <span
                   className="ml-auto shrink-0 text-success"
                   role="img"
-                  title="Checks passing"
-                  aria-label="Checks passing"
+                  title="checks passing"
+                  aria-label="checks passing"
                 >
                   <CheckCircleIcon className="size-3" />
                 </span>
@@ -1251,8 +1251,8 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
                 <span
                   className="ml-auto shrink-0 text-destructive"
                   role="img"
-                  title="Checks failing"
-                  aria-label="Checks failing"
+                  title="checks failing"
+                  aria-label="checks failing"
                 >
                   <XCircleIcon className="size-3" />
                 </span>
@@ -1261,8 +1261,8 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
                 <span
                   className="ml-auto shrink-0 text-warning"
                   role="img"
-                  title="Checks pending"
-                  aria-label="Checks pending"
+                  title="checks pending"
+                  aria-label="checks pending"
                 >
                   <ClockIcon className="size-3" />
                 </span>
@@ -1273,8 +1273,8 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
                 <span
                   className="ml-auto shrink-0 text-muted-foreground"
                   role="img"
-                  title="Checks cancelled"
-                  aria-label="Checks cancelled"
+                  title="checks cancelled"
+                  aria-label="checks cancelled"
                 >
                   <ProhibitIcon className="size-3" />
                 </span>
@@ -1293,8 +1293,8 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
                   {" · "}
                   <span
                     role="img"
-                    title="Has conflicts with the base branch"
-                    aria-label="Has conflicts with the base branch"
+                    title="has conflicts with the base branch"
+                    aria-label="has conflicts with the base branch"
                     className="inline-flex items-center gap-1 align-middle text-warning"
                   >
                     <WarningIcon className="size-3 shrink-0" />
@@ -1325,7 +1325,7 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
               )}
             </p>
             <p
-              className="mt-0.5 truncate pl-4 text-[11px] text-muted-foreground"
+              className="verbatim mt-0.5 truncate pl-4 text-[11px] text-muted-foreground"
               onMouseEnter={clipTitleFromText}
             >
               {pr.headRefName} → {pr.baseRefName}
@@ -1351,7 +1351,7 @@ export function PullRequestsPanel({ repoPath }: { repoPath: string }) {
             selectedLocalPr.id === confirmDeleteId
           }
           onCancel={() => setConfirmDeleteId(null)}
-          title="Delete this local pull request?"
+          title="delete this local pull request?"
           body={
             shownSelectedLocalPr ? (
               <>

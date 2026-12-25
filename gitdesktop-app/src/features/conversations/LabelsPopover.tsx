@@ -149,7 +149,7 @@ export function LabelsPopover({
           <DisabledReasonButton
             variant="ghost"
             size="xs"
-            aria-label="Edit labels"
+            aria-label="edit labels"
             disabled={!!heldReason}
             reason={heldReason}
           />
@@ -204,7 +204,7 @@ export function LabelsPopover({
                     className="size-2 shrink-0 rounded-full"
                     style={{ backgroundColor: `#${label.color}` }}
                   />
-                  <span className="flex-1 truncate" title={label.name}>
+                  <span className="verbatim flex-1 truncate" title={label.name}>
                     {label.name}
                   </span>
                 </label>

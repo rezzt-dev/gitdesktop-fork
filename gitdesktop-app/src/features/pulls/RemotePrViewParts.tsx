@@ -556,7 +556,7 @@ export function MrTimeTracking({
             variant="ghost"
             size="xs"
             className="text-muted-foreground"
-            aria-label="Time tracking"
+            aria-label="time tracking"
           />
         }
       >

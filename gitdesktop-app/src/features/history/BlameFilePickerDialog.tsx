@@ -118,8 +118,8 @@ export function BlameFilePickerDialog({
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           onKeyDown={onFilterKeyDown}
-          placeholder="Filter files — ↑↓ to move, Enter to blame"
-          aria-label="Filter tracked files"
+          placeholder="filter files — ↑↓ to move, enter to blame"
+          aria-label="filter tracked files"
           className="h-8"
           autoComplete="off"
         />

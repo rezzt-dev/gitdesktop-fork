@@ -238,7 +238,7 @@ export function LocalIssueView({
             the actions would stay put and the title collapse instead. Growing also
             replaces the spacer that used to right-align them. */}
         <div className="flex flex-wrap items-start gap-2">
-          <h2 className="min-w-0 flex-auto text-sm font-medium break-words">
+          <h2 className="verbatim min-w-0 flex-auto text-sm font-medium break-words">
             {issue.title}
           </h2>
           <PlanIssueButton title={issue.title} body={issue.body} />
@@ -254,7 +254,7 @@ export function LocalIssueView({
               variant="outline"
               size="xs"
               onClick={openEdit}
-              title="Edit the title and description"
+              title="edit the title and description"
             >
               <PencilSimpleIcon data-icon="inline-start" />
               Edit
@@ -262,7 +262,7 @@ export function LocalIssueView({
           )}
           <Badge
             variant={isOpen ? "default" : "secondary"}
-            className="capitalize"
+            className="lowercase"
           >
             {issue.status}
           </Badge>
@@ -280,7 +280,7 @@ export function LocalIssueView({
               <Popover.Root>
                 <Popover.Trigger
                   render={
-                    <Button variant="ghost" size="xs" aria-label="Add label" />
+                    <Button variant="ghost" size="xs" aria-label="add label" />
                   }
                 >
                   <TagIcon data-icon="inline-start" />
@@ -362,7 +362,7 @@ export function LocalIssueView({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label="Description actions"
+                    aria-label="description actions"
                     className="shrink-0 text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                   />
                 }
@@ -405,7 +405,7 @@ export function LocalIssueView({
       <CommentComposer
         ref={composerRef}
         ariaLabel="Leave a note"
-        placeholder="Leave a note…"
+        placeholder="leave a note…"
         value={comment}
         onChange={setComment}
         onSubmit={addComment}
@@ -541,7 +541,7 @@ export function LocalIssueView({
         form={edit.form}
         open={edit.open}
         onOpenChange={edit.setOpen}
-        title="Edit issue"
+        title="edit issue"
         description="Updates the title and description of this local issue."
         contentClassName={undefined}
         bodyTextareaClassName="max-h-72"

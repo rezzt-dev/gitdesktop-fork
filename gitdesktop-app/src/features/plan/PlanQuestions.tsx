@@ -49,7 +49,7 @@ export function PlanQuestions({
 
   return (
     <section
-      aria-label="Open questions"
+      aria-label="open questions"
       className="mt-4 border bg-card text-card-foreground"
     >
       <header className="flex items-start gap-2.5 border-b px-3.5 py-3">
@@ -95,7 +95,7 @@ export function PlanQuestions({
           className="ml-auto"
           disabled={generating || answeredCount === 0}
           onClick={() => onRefine(decisions)}
-          title="Re-run the planner with your answers folded in"
+          title="re-run the planner with your answers folded in"
         >
           <ArrowsClockwiseIcon data-icon="inline-start" />
           Refine plan
@@ -170,7 +170,7 @@ function QuestionBlock({
             type="text"
             value={custom}
             onChange={(e) => onCustom(e.target.value)}
-            placeholder="Your answer…"
+            placeholder="your answer…"
             aria-label={`Your answer to: ${question.question}`}
             className="mt-1 w-full border border-input bg-transparent px-3 py-2 text-xs leading-relaxed outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 placeholder:text-muted-foreground dark:bg-input/30"
           />

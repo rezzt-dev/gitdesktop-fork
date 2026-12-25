@@ -410,7 +410,7 @@ function CodeScanningDetail({ alert }: { alert: CodeScanningAlertOut }) {
         </>
       }
     >
-      <p className="text-xs wrap-break-word">{alert.message}</p>
+      <p className="verbatim text-xs wrap-break-word">{alert.message}</p>
       {alert.ruleDescription ? (
         <p className="mt-3 text-xs wrap-break-word text-muted-foreground">
           {alert.ruleDescription}

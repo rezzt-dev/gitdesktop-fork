@@ -122,7 +122,7 @@ function CustomLanguageDialog({
     try {
       const picked = await openDialog({
         multiple: false,
-        filters: [{ name: "VSCode language config", extensions: ["json"] }],
+        filters: [{ name: "vscode language config", extensions: ["json"] }],
       });
       if (typeof picked !== "string") return;
       const result: ImportResult | null = importGrammar(
@@ -241,7 +241,7 @@ function CustomLanguageDialog({
                   autoFocus
                   value={draft.name}
                   onChange={(e) => set("name", e.target.value)}
-                  placeholder="Nip"
+                  placeholder="nip"
                 />
                 {builtinClash && (
                   <p className="text-xs text-warning">
@@ -565,7 +565,7 @@ export const SyntaxSection = withForm({
                 }
               }}
               placeholder="dbj"
-              aria-label="File extension"
+              aria-label="file extension"
               className="w-24 font-mono"
             />
             <span className="text-muted-foreground">→</span>

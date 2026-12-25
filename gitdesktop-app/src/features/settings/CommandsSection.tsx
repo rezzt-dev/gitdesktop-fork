@@ -114,7 +114,7 @@ function CommandDialog({
                 id="cc-desc"
                 value={draft.description}
                 onChange={(e) => set("description", e.target.value)}
-                placeholder="Prep the branch for review"
+                placeholder="prep the branch for review"
               />
             </div>
           </div>

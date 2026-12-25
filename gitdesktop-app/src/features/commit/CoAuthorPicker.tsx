@@ -102,7 +102,7 @@ export function CoAuthorPicker({
               variant="ghost"
               size="sm"
               disabled={disabled}
-              title="Credit co-authors on this commit"
+              title="credit co-authors on this commit"
             />
           }
         >
@@ -124,7 +124,7 @@ export function CoAuthorPicker({
                   setActiveIndex(0);
                 }}
                 onKeyDown={onInputKeyDown}
-                placeholder="Search, or Name <email>"
+                placeholder="search, or name <email>"
                 autoComplete="off"
                 role="combobox"
                 aria-expanded={optionCount > 0}
@@ -136,7 +136,7 @@ export function CoAuthorPicker({
               <div
                 id="coauthor-options"
                 role="listbox"
-                aria-label="Co-author suggestions"
+                aria-label="co-author suggestions"
                 className="mt-2 space-y-px"
               >
                 {canAddTyped && parsed && (

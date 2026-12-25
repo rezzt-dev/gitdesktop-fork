@@ -129,7 +129,7 @@ export function LanguagePicker({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search languages…"
+            placeholder="search languages…"
             className="h-7"
           />
         </div>
@@ -151,7 +151,7 @@ export function LanguagePicker({
           )}
           {groups.map((g) => (
             <div key={g.label}>
-              <p className="px-2 pt-1.5 pb-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+              <p className="px-2 pt-1.5 pb-0.5 text-[10px] lowercase tracking-wide text-muted-foreground">
                 {g.label}
               </p>
               {g.langs.map(row)}

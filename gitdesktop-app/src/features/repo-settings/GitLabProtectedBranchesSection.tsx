@@ -213,7 +213,7 @@ function ProtectedBranchRow({
     <div data-confirm-row className="space-y-2 rounded-md border p-2 text-xs">
       <div className="flex items-center gap-2">
         <p
-          className="min-w-0 flex-1 truncate font-mono font-medium"
+          className="verbatim min-w-0 flex-1 truncate font-mono font-medium"
           title={branch.name}
         >
           {branch.name}

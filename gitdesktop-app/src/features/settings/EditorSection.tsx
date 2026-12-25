@@ -70,11 +70,11 @@ export const EditorSection = withForm({
 
     async function choose() {
       const picked = await openDialog({
-        title: "Choose a program",
+        title: "choose a program",
         // macOS editors are `.app` bundles and Linux ones are bare binaries;
         // only Windows uses .exe/.cmd/.bat, so don't filter elsewhere.
         filters: isWindows
-          ? [{ name: "Programs", extensions: ["exe", "cmd", "bat"] }]
+          ? [{ name: "programs", extensions: ["exe", "cmd", "bat"] }]
           : undefined,
       });
       if (picked) setEditor(picked, programLabel(picked));
@@ -109,7 +109,7 @@ export const EditorSection = withForm({
               }
             }}
           >
-            <SelectTrigger id="editor-select" className="w-full">
+            <SelectTrigger id="editor-select" className="w-full max-w-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

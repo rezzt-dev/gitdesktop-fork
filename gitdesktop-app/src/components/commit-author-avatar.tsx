@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useCommitAvatarUrl } from "@/lib/git/commit-avatar";
+import { toDisplayLowerCase } from "@/lib/text-case";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,7 +28,9 @@ export function CommitAuthorAvatar({
     // screen reader announces the fallback letter before the name ("A, Alice").
     <Avatar aria-hidden size={size} className={cn("shrink-0", className)}>
       {src && <AvatarImage src={src} alt="" />}
-      <AvatarFallback>{(name || "?").charAt(0).toUpperCase()}</AvatarFallback>
+      <AvatarFallback>
+        {toDisplayLowerCase((name || "?").charAt(0))}
+      </AvatarFallback>
     </Avatar>
   );
 }

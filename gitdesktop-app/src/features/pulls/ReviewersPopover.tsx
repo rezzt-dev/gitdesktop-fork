@@ -143,7 +143,7 @@ export function ReviewersPopover({
           <DisabledReasonButton
             variant="ghost"
             size="xs"
-            aria-label="Edit reviewers"
+            aria-label="edit reviewers"
             disabled={!!disabledReason}
             reason={disabledReason}
           />

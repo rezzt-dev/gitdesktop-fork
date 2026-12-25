@@ -265,8 +265,8 @@ export const KeyboardSection = withForm({
             // Recording captures every keydown window-wide, so without this
             // the first thing typed here would be read as a binding attempt.
             onFocus={() => setRecordingId(null)}
-            placeholder="Filter shortcuts"
-            aria-label="Filter shortcuts"
+            placeholder="filter shortcuts"
+            aria-label="filter shortcuts"
             className="h-7 flex-1"
             autoComplete="off"
           />
@@ -327,14 +327,14 @@ export const KeyboardSection = withForm({
                         setRecordingId(recording ? null : action.id)
                       }
                       className={cn(
-                        "shrink-0 border px-2 py-0.5 font-mono text-[11px]",
+                        "keycap shrink-0 border px-2 py-0.5 font-mono text-[11px]",
                         recording
                           ? "border-ring bg-accent text-accent-foreground"
                           : binding
                             ? "bg-muted text-foreground hover:border-ring"
                             : "text-muted-foreground hover:border-ring",
                       )}
-                      title="Click, then press the new shortcut"
+                      title="click, then press the new shortcut"
                     >
                       {recording
                         ? "Press keys…"

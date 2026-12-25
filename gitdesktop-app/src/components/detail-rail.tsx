@@ -177,8 +177,8 @@ export function DetailRail({
             variant="ghost"
             size="icon-xs"
             aria-expanded="false"
-            aria-label="Expand file list"
-            title="Expand file list"
+            aria-label="expand file list"
+            title="expand file list"
             onClick={toggle}
           >
             <CaretRightIcon />
@@ -204,8 +204,8 @@ export function DetailRail({
           variant="ghost"
           size="icon-xs"
           aria-expanded="true"
-          aria-label="Collapse file list"
-          title="Collapse file list"
+          aria-label="collapse file list"
+          title="collapse file list"
           onClick={toggle}
         >
           <CaretLeftIcon />

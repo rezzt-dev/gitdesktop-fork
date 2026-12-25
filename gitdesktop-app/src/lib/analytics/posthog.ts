@@ -8,6 +8,14 @@ import { COLD_START, storeName } from "@/lib/test-mode";
  */
 export const PRIVACY_POLICY_URL = "https://gitdesktop.app/privacy";
 
+/** Whether this build carries PostHog credentials. Without them nothing is
+ *  ever sent, so the notice and the settings for it stay out of the UI. */
+export function analyticsConfigured(): boolean {
+  return Boolean(
+    import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST,
+  );
+}
+
 let initialized = false;
 // posthog-js (~190KB) is imported lazily on first init so it stays off the boot
 // path; null until initAnalytics loads it. track() and the sync/reset helpers

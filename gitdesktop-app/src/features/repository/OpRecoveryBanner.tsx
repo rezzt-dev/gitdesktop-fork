@@ -69,7 +69,7 @@ export function OpRecoveryBanner({ repoPath }: { repoPath: string }) {
         <Button
           variant="ghost"
           size="icon-xs"
-          aria-label="Dismiss"
+          aria-label="dismiss"
           disabled={dismiss.isPending}
           onClick={() => void dismiss.mutateAsync(op.id).catch(toastError)}
         >

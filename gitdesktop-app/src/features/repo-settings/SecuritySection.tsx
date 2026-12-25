@@ -302,7 +302,7 @@ function DependabotVersionUpdates({
               size="sm"
               className="shrink-0"
               onClick={() => setConfirmingRemove(true)}
-              aria-label="Remove Dependabot version updates"
+              aria-label="remove dependabot version updates"
             >
               Remove
             </Button>
@@ -400,11 +400,11 @@ function DependabotDialog({
           </Label>
           <Select value={interval} onValueChange={(v) => v && setInterval(v)}>
             <SelectTrigger id="dependabot-interval" className="w-40">
-              <SelectValue className="capitalize" />
+              <SelectValue className="lowercase" />
             </SelectTrigger>
             <SelectContent>
               {INTERVALS.map((i) => (
-                <SelectItem key={i} value={i} className="capitalize">
+                <SelectItem key={i} value={i} className="lowercase">
                   {i}
                 </SelectItem>
               ))}

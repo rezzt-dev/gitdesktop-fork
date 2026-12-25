@@ -77,7 +77,7 @@ export function SessionExpiryNotice({ repoPath }: { repoPath: string }) {
         variant="ghost"
         size="icon-sm"
         className="ml-auto shrink-0"
-        aria-label="Dismiss"
+        aria-label="dismiss"
         onClick={() => dismiss(key)}
       >
         <XIcon />

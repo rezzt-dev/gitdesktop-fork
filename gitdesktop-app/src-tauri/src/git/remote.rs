@@ -682,10 +682,18 @@ pub async fn git_fetch_remote(
     repo_path: String,
     remote: String,
 ) -> AppResult<()> {
+    git_fetch_remote_core(&state, repo_path, remote).await
+}
+
+pub(crate) async fn git_fetch_remote_core(
+    state: &AppState,
+    repo_path: String,
+    remote: String,
+) -> AppResult<()> {
     ensure_remote_exists(&repo_path, &remote).await?;
     let cred = crate::forge::credential_config_for_remote(&repo_path, &remote).await?;
     run_git_mutating_with_creds(
-        &state,
+        state,
         &repo_path,
         &cred,
         &["fetch", "--prune", "--no-prune-tags", &remote],

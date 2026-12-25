@@ -672,7 +672,7 @@ export const BoardCard = memo(function BoardCard({
                 <p> — Title's own default element is an <h2>. */}
             <Popover.Title
               render={<p />}
-              className="px-1 pb-1.5 text-xs font-medium"
+              className="verbatim px-1 pb-1.5 text-xs font-medium"
             >
               {content.title}
             </Popover.Title>

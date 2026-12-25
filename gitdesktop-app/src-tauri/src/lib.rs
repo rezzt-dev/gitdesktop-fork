@@ -3,6 +3,7 @@ mod agent_sandbox;
 mod app_menu;
 mod app_store;
 mod automation_claims;
+mod batch_sync;
 mod dependabot;
 mod error;
 mod forge;
@@ -29,6 +30,7 @@ mod mcp_server;
 mod oplog;
 mod path_launcher;
 mod pty;
+mod repo_meta_cache;
 mod repository_folders;
 mod research;
 mod review_notes;
@@ -140,7 +142,12 @@ pub fn run() {
         .manage(pty::PtyState::default())
         .manage(store_lock_commands::StoreLockState::default())
         .invoke_handler(tauri::generate_handler![
+            batch_sync::batch_sync_repos,
+            batch_sync::batch_sync_cancel,
+            repo_meta_cache::repo_meta_cache_get,
+            repo_meta_cache::repo_meta_cache_set,
             repository_folders::repository_folder_scan,
+            repository_folders::repository_folders_scan_many,
             repository_folders::repository_folder_create,
             repository_folders::repository_folder_move,
             repository_folders::repository_folder_delete_empty,

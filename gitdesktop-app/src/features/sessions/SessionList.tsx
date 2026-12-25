@@ -678,8 +678,8 @@ export function SessionList({ repoPath }: { repoPath: string }) {
                 ref={searchRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search research, plans & sessions"
-                aria-label="Search agent research, plans, and sessions"
+                placeholder="search research, plans & sessions"
+                aria-label="search agent research, plans, and sessions"
                 autoComplete="off"
                 className="h-7 pl-7"
               />
@@ -690,7 +690,7 @@ export function SessionList({ repoPath }: { repoPath: string }) {
           ) : (
             <div
               role="listbox"
-              aria-label="Agent research, plans, and sessions"
+              aria-label="agent research, plans, and sessions"
               onKeyDown={onKeyDown}
               className="min-h-0 flex-1 overflow-y-auto p-1"
             >
@@ -1002,7 +1002,7 @@ function SessionRow({
             {session.ensembleId && (
               <span
                 className="inline-flex shrink-0 items-center text-muted-foreground"
-                title="One arm of a best-of-N ensemble"
+                title="one arm of a best-of-n ensemble"
               >
                 <UsersThreeIcon className="size-3.5" />
               </span>

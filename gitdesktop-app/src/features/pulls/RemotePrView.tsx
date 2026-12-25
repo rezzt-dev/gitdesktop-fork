@@ -2783,7 +2783,7 @@ export function RemotePrView({
               onSubmit={() => undefined}
               submitLabel="Comment"
               ariaLabel="Leave a comment"
-              placeholder="Leave a comment…"
+              placeholder="leave a comment…"
               busy
               disabled
               reason={PR_SWITCH_LOADING_REASON}
@@ -3214,13 +3214,13 @@ export function RemotePrView({
               so the badge would stay put and the title collapse instead. Growing
               also replaces the spacer that used to right-align it. */}
           <div className="flex flex-wrap items-start gap-2">
-            <h2 className="min-w-0 flex-auto text-sm font-medium break-words">
+            <h2 className="verbatim min-w-0 flex-auto text-sm font-medium break-words">
               {pr.title}{" "}
               <span className="font-normal text-muted-foreground">
                 #{pr.number}
               </span>
             </h2>
-            <Badge variant="secondary" className="capitalize">
+            <Badge variant="secondary" className="lowercase">
               {pr.state.toLowerCase()}
             </Badge>
           </div>
@@ -3493,7 +3493,7 @@ export function RemotePrView({
             the actions would stay put and the title collapse instead. Growing also
             replaces the spacer that used to right-align them. */}
         <div className="flex flex-wrap items-start gap-2">
-          <h2 className="min-w-0 flex-auto text-sm font-medium break-words">
+          <h2 className="verbatim min-w-0 flex-auto text-sm font-medium break-words">
             {pr.title}{" "}
             <span className="font-normal text-muted-foreground">
               #{pr.number}
@@ -3546,7 +3546,7 @@ export function RemotePrView({
               disabled={detailsPlaceholder}
               reason={staleReason}
               onClick={openEditWithChips}
-              title="Edit the title and description"
+              title="edit the title and description"
             >
               <PencilSimpleIcon data-icon="inline-start" />
               Edit
@@ -3892,7 +3892,7 @@ export function RemotePrView({
                         <Button
                           variant="ghost"
                           size="icon-xs"
-                          aria-label="Description actions"
+                          aria-label="description actions"
                           className="shrink-0 text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                         />
                       }
@@ -4144,7 +4144,7 @@ export function RemotePrView({
               onClear={() => compose.set("")}
               submitLabel="Comment"
               ariaLabel="Leave a comment"
-              placeholder="Leave a comment…"
+              placeholder="leave a comment…"
               mentions={mentions}
               busy={busy}
               // Every term of `busy` gets words, so a held Submit is never mute —
@@ -4168,7 +4168,7 @@ export function RemotePrView({
                       // hold is never mute.
                       reason={composerReason ?? BUSY_HOLD_FALLBACK_REASON}
                       onClick={() => setSubmitOpen(true)}
-                      title="Submit a review (verdict, summary, and any pending comments)"
+                      title="submit a review (verdict, summary, and any pending comments)"
                     >
                       Review…
                     </DisabledReasonButton>
@@ -4463,7 +4463,7 @@ export function RemotePrView({
               size="sm"
               disabled={busy || writeBlocked}
               reason={writeReason ?? composerReason}
-              title="Turn this pull request back into a draft"
+              title="turn this pull request back into a draft"
               onClick={() => void convertToDraft()}
             >
               Convert to draft
@@ -4588,7 +4588,7 @@ export function RemotePrView({
                     {(["merge", "squash"] as const).map((s) => (
                       <DropdownMenuItem
                         key={`auto-${s}`}
-                        title="Merges when the running pipeline succeeds"
+                        title="merges when the running pipeline succeeds"
                         onClick={() => openMergeDialog(s, true)}
                       >
                         Auto-merge: {MERGE_LABEL[s]}
@@ -4767,7 +4767,7 @@ export function RemotePrView({
       <ConfirmDialog
         open={discardConfirmOpen && hold.interactive}
         onCancel={() => setDiscardConfirmOpen(false)}
-        title="Discard pending review?"
+        title="discard pending review?"
         body={`This deletes all ${draftCount} pending comment${draftCount === 1 ? "" : "s"}. They haven't been posted yet and can't be recovered.`}
         confirmLabel="Discard review"
         confirmVariant="destructive"

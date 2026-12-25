@@ -7,6 +7,7 @@ import type { ActionId } from "@/lib/hotkeys/registry";
 import { type RecentRepo, repoDisplayName } from "@/lib/settings/api";
 import { useSettings } from "@/lib/settings/queries";
 import { invoke } from "@/lib/tauri/invoke";
+import { toDisplayLowerCase } from "@/lib/text-case";
 
 /** The actions the macOS File/app menu can trigger. Menu payloads arrive from
  *  the native menu bar, so they're validated against this list before dispatch. */
@@ -46,7 +47,8 @@ function toMenuEntries(repos: RecentRepo[]): { label: string; path: string }[] {
   return repos.map((repo, i) => {
     const name = names[i];
     const parent = (counts.get(name) ?? 0) > 1 ? parentFolder(repo.path) : "";
-    return { label: parent ? `${name} — ${parent}` : name, path: repo.path };
+    const label = parent ? `${name} — ${parent}` : name;
+    return { label: toDisplayLowerCase(label), path: repo.path };
   });
 }
 

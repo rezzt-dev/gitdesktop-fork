@@ -118,7 +118,7 @@ export function OptionValue({ name, color }: { name: string; color: string }) {
         className="size-1.5 shrink-0 rounded-full"
         style={{ backgroundColor: optionColor(color) }}
       />
-      <span className="truncate" onMouseEnter={clipTitleFromText}>
+      <span className="verbatim truncate" onMouseEnter={clipTitleFromText}>
         {name}
       </span>
     </span>
@@ -216,7 +216,7 @@ export function fieldValueNode(
         // Capped rather than free-flowing: one long note would otherwise set the
         // whole line's width and push every other field off it.
         <span
-          className="inline-block max-w-40 truncate align-bottom"
+          className="verbatim inline-block max-w-40 truncate align-bottom"
           onMouseEnter={clipTitle(text)}
         >
           {text}

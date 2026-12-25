@@ -235,8 +235,8 @@ function ForkRow({
           // is a fork, so the glyph only has to distinguish private ones.
           <span
             role="img"
-            aria-label="Private fork"
-            title="Private fork"
+            aria-label="private fork"
+            title="private fork"
             className="flex shrink-0 self-center text-muted-foreground"
           >
             <LockSimpleIcon className="size-3" aria-hidden />
@@ -247,14 +247,17 @@ function ForkRow({
         {entry.webUrl ? (
           <button
             type="button"
-            className="min-w-0 cursor-pointer truncate text-left hover:underline focus-visible:underline focus-visible:outline-none"
+            className="verbatim min-w-0 cursor-pointer truncate text-left hover:underline focus-visible:underline focus-visible:outline-none"
             onMouseEnter={clipTitleFromText}
             onClick={() => openUrl(entry.webUrl).catch(toastError)}
           >
             {entry.fullName}
           </button>
         ) : (
-          <span className="min-w-0 truncate" onMouseEnter={clipTitleFromText}>
+          <span
+            className="verbatim min-w-0 truncate"
+            onMouseEnter={clipTitleFromText}
+          >
             {entry.fullName}
           </span>
         )}

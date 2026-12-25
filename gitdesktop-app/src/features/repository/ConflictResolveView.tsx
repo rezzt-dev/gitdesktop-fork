@@ -309,7 +309,7 @@ export function ConflictResolveView({
       {/* View switcher (ready only) */}
       {phase === "ready" && (
         <div className="flex items-center gap-2 border-b px-3 py-1.5">
-          <ButtonGroup aria-label="Resolution view">
+          <ButtonGroup aria-label="resolution view">
             {sideViews
               .filter((v) => v.body != null)
               .map((v) => (

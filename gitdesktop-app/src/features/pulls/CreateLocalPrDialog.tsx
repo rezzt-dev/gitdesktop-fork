@@ -438,7 +438,7 @@ export function CreateLocalPrDialog({
               {(field) => (
                 <field.TextField
                   label="Title"
-                  placeholder="Summarize the change"
+                  placeholder="summarize the change"
                 />
               )}
             </form.AppField>
@@ -446,7 +446,7 @@ export function CreateLocalPrDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Description"
-                  placeholder="Describe what changed and why"
+                  placeholder="describe what changed and why"
                   rows={7}
                   textareaClassName="max-h-72 min-h-24 resize-y font-mono"
                   actions={

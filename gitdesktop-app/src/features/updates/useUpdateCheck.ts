@@ -27,7 +27,7 @@ async function checkKeepingInstance(): Promise<Update | null> {
 
 export function useUpdateCheck() {
   const settings = useSettings();
-  const auto = settings.data ? (settings.data.autoCheckUpdates ?? true) : false;
+  const auto = settings.data?.autoCheckUpstreamUpdates ?? false;
   return useQuery({
     queryKey: UPDATE_KEY,
     queryFn: checkKeepingInstance,

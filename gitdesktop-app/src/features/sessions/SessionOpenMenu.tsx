@@ -46,7 +46,7 @@ export function SessionOpenMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         render={<Button variant="outline" size="sm" />}
-        title="Open the worktree to inspect the changes"
+        title="open the worktree to inspect the changes"
       >
         <FolderOpenIcon data-icon="inline-start" />
         Open

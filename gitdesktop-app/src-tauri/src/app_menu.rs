@@ -82,7 +82,7 @@ pub struct AppMenuState(Mutex<Submenu<Wry>>);
 /// Installs the application menu and routes its clicks into the frontend.
 #[cfg(target_os = "macos")]
 pub fn setup_app_menu(app: &AppHandle) -> tauri::Result<()> {
-    let recent = Submenu::with_items(app, "Open Recent", true, &[&empty_recent_item(app)?])?;
+    let recent = Submenu::with_items(app, "open recent", true, &[&empty_recent_item(app)?])?;
     let menu = build_menu(app, &recent)?;
     app.set_menu(menu)?;
     app.manage(AppMenuState(Mutex::new(recent)));
@@ -99,7 +99,7 @@ fn build_menu(app: &AppHandle, recent: &Submenu<Wry>) -> tauri::Result<Menu<Wry>
     let pkg_info = app.package_info();
     let config = app.config();
     let about_metadata = AboutMetadata {
-        name: Some(pkg_info.name.clone()),
+        name: Some("gitdesktop".to_string()),
         version: Some(pkg_info.version.to_string()),
         copyright: config.bundle.copyright.clone(),
         authors: config.bundle.publisher.clone().map(|p| vec![p]),
@@ -108,34 +108,34 @@ fn build_menu(app: &AppHandle, recent: &Submenu<Wry>) -> tauri::Result<Menu<Wry>
 
     let app_submenu = Submenu::with_items(
         app,
-        pkg_info.name.clone(),
+        "gitdesktop",
         true,
         &[
-            &PredefinedMenuItem::about(app, None, Some(about_metadata))?,
+            &PredefinedMenuItem::about(app, Some("about gitdesktop"), Some(about_metadata))?,
             &PredefinedMenuItem::separator(app)?,
-            &MenuItem::with_id(app, ID_SETTINGS, "Settings…", true, None::<&str>)?,
+            &MenuItem::with_id(app, ID_SETTINGS, "settings…", true, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
-            &PredefinedMenuItem::services(app, None)?,
+            &PredefinedMenuItem::services(app, Some("services"))?,
             &PredefinedMenuItem::separator(app)?,
-            &PredefinedMenuItem::hide(app, None)?,
-            &PredefinedMenuItem::hide_others(app, None)?,
-            &PredefinedMenuItem::show_all(app, None)?,
+            &PredefinedMenuItem::hide(app, Some("hide gitdesktop"))?,
+            &PredefinedMenuItem::hide_others(app, Some("hide others"))?,
+            &PredefinedMenuItem::show_all(app, Some("show all"))?,
             &PredefinedMenuItem::separator(app)?,
-            &PredefinedMenuItem::quit(app, None)?,
+            &PredefinedMenuItem::quit(app, Some("quit gitdesktop"))?,
         ],
     )?;
 
     let file_submenu = Submenu::with_items(
         app,
-        "File",
+        "file",
         true,
         &[
-            &MenuItem::with_id(app, ID_NEW_REPO, "New Repository…", true, None::<&str>)?,
-            &MenuItem::with_id(app, ID_OPEN_REPO, "Open Repository…", true, None::<&str>)?,
-            &MenuItem::with_id(app, ID_CLONE_REPO, "Clone Repository…", true, None::<&str>)?,
+            &MenuItem::with_id(app, ID_NEW_REPO, "new repository…", true, None::<&str>)?,
+            &MenuItem::with_id(app, ID_OPEN_REPO, "open repository…", true, None::<&str>)?,
+            &MenuItem::with_id(app, ID_CLONE_REPO, "clone repository…", true, None::<&str>)?,
             recent,
             &PredefinedMenuItem::separator(app)?,
-            &PredefinedMenuItem::close_window(app, None)?,
+            &PredefinedMenuItem::close_window(app, Some("close window"))?,
         ],
     )?;
 
@@ -144,41 +144,44 @@ fn build_menu(app: &AppHandle, recent: &Submenu<Wry>) -> tauri::Result<Menu<Wry>
     // typing in every field in the app.
     let edit_submenu = Submenu::with_items(
         app,
-        "Edit",
+        "edit",
         true,
         &[
-            &PredefinedMenuItem::undo(app, None)?,
-            &PredefinedMenuItem::redo(app, None)?,
+            &PredefinedMenuItem::undo(app, Some("undo"))?,
+            &PredefinedMenuItem::redo(app, Some("redo"))?,
             &PredefinedMenuItem::separator(app)?,
-            &PredefinedMenuItem::cut(app, None)?,
-            &PredefinedMenuItem::copy(app, None)?,
-            &PredefinedMenuItem::paste(app, None)?,
-            &PredefinedMenuItem::select_all(app, None)?,
+            &PredefinedMenuItem::cut(app, Some("cut"))?,
+            &PredefinedMenuItem::copy(app, Some("copy"))?,
+            &PredefinedMenuItem::paste(app, Some("paste"))?,
+            &PredefinedMenuItem::select_all(app, Some("select all"))?,
         ],
     )?;
 
     let view_submenu = Submenu::with_items(
         app,
-        "View",
+        "view",
         true,
-        &[&PredefinedMenuItem::fullscreen(app, None)?],
+        &[&PredefinedMenuItem::fullscreen(
+            app,
+            Some("enter full screen"),
+        )?],
     )?;
 
     let window_submenu = Submenu::with_id_and_items(
         app,
         WINDOW_SUBMENU_ID,
-        "Window",
+        "window",
         true,
         &[
-            &PredefinedMenuItem::minimize(app, None)?,
-            &PredefinedMenuItem::maximize(app, None)?,
+            &PredefinedMenuItem::minimize(app, Some("minimize"))?,
+            &PredefinedMenuItem::maximize(app, Some("maximize"))?,
             &PredefinedMenuItem::separator(app)?,
-            &PredefinedMenuItem::close_window(app, None)?,
+            &PredefinedMenuItem::close_window(app, Some("close window"))?,
         ],
     )?;
 
     // Empty, as in the default menu: macOS puts its own Search item here.
-    let help_submenu = Submenu::with_id_and_items(app, HELP_SUBMENU_ID, "Help", true, &[])?;
+    let help_submenu = Submenu::with_id_and_items(app, HELP_SUBMENU_ID, "help", true, &[])?;
 
     Menu::with_items(
         app,
@@ -200,7 +203,7 @@ fn empty_recent_item(app: &AppHandle) -> tauri::Result<MenuItem<Wry>> {
     MenuItem::with_id(
         app,
         ID_RECENT_EMPTY,
-        "No Recent Repositories",
+        "no recent repositories",
         false,
         None::<&str>,
     )
@@ -243,7 +246,7 @@ pub fn set_recent_repos_menu(
                 MenuItem::with_id(
                     &app,
                     format!("{ID_RECENT_PREFIX}{}", entry.path),
-                    &entry.label,
+                    entry.label.to_lowercase(),
                     true,
                     None::<&str>,
                 )

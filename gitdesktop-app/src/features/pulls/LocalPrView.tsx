@@ -666,10 +666,10 @@ export function LocalPrView({
               so the badge would stay put and the title collapse instead. Growing
               also replaces the spacer that used to right-align it. */}
           <div className="flex flex-wrap items-start gap-2">
-            <h2 className="min-w-0 flex-auto text-sm font-medium break-words">
+            <h2 className="verbatim min-w-0 flex-auto text-sm font-medium break-words">
               {pr.title}
             </h2>
-            <Badge variant="secondary" className="capitalize">
+            <Badge variant="secondary" className="lowercase">
               {pr.status}
             </Badge>
           </div>
@@ -724,7 +724,7 @@ export function LocalPrView({
             the actions would stay put and the title collapse instead. Growing also
             replaces the spacer that used to right-align them. */}
         <div className="flex flex-wrap items-start gap-2">
-          <h2 className="min-w-0 flex-auto text-sm font-medium break-words">
+          <h2 className="verbatim min-w-0 flex-auto text-sm font-medium break-words">
             {pr.title}
           </h2>
           {pr.status === "open" && (
@@ -732,7 +732,7 @@ export function LocalPrView({
               variant="outline"
               size="xs"
               onClick={openEdit}
-              title="Edit the title and description"
+              title="edit the title and description"
             >
               <PencilSimpleIcon data-icon="inline-start" />
               Edit
@@ -740,7 +740,7 @@ export function LocalPrView({
           )}
           <Badge
             variant={pr.status === "open" ? "default" : "secondary"}
-            className="capitalize"
+            className="lowercase"
           >
             {pr.status}
           </Badge>
@@ -766,7 +766,7 @@ export function LocalPrView({
               <Popover.Root>
                 <Popover.Trigger
                   render={
-                    <Button variant="ghost" size="xs" aria-label="Add label" />
+                    <Button variant="ghost" size="xs" aria-label="add label" />
                   }
                 >
                   <TagIcon data-icon="inline-start" />
@@ -922,7 +922,7 @@ export function LocalPrView({
                       <Button
                         variant="ghost"
                         size="icon-xs"
-                        aria-label="Description actions"
+                        aria-label="description actions"
                         className="shrink-0 text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                       />
                     }
@@ -1064,7 +1064,7 @@ export function LocalPrView({
             onClear={() => setComment("")}
             submitLabel="Comment"
             ariaLabel="Leave a note"
-            placeholder="Leave a note…"
+            placeholder="leave a note…"
             mentions={mentions}
             actions={
               pr.status === "open" && (
@@ -1091,7 +1091,7 @@ export function LocalPrView({
                 variant="ghost"
                 size="sm"
                 onClick={() => setSelectedCommitHash(null)}
-                aria-label="Back to commits"
+                aria-label="back to commits"
                 className="-ml-2 h-7 text-muted-foreground hover:text-foreground"
               >
                 ‹ Commits
@@ -1295,7 +1295,7 @@ export function LocalPrView({
           if (!open) prGen.cancel();
           edit.setOpen(open);
         }}
-        title="Edit pull request"
+        title="edit pull request"
         description="Updates the title and description of this local pull request."
         contentClassName={undefined}
         bodyTextareaClassName="max-h-72"

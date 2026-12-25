@@ -346,7 +346,7 @@ function GeneralForm({
         id="repo-description"
         value={form.description}
         onChange={(v) => set("description", v)}
-        placeholder="Short description of this repository"
+        placeholder="short description of this repository"
         generate={
           aiEnabled &&
           (!aiConfigured ? (

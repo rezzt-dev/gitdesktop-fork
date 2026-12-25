@@ -379,7 +379,7 @@ export function BranchRulesDialog({
                         size="xs"
                         disabled={importing}
                         onClick={importFromGitHub}
-                        title="Import GitHub's branch protection rules"
+                        title="import github's branch protection rules"
                       >
                         <GithubLogoIcon data-icon="inline-start" />
                         Import from GitHub
@@ -419,7 +419,7 @@ export function BranchRulesDialog({
                           <Button
                             variant="ghost"
                             size="icon-xs"
-                            aria-label="Remove"
+                            aria-label="remove"
                             onClick={() => removeProtection(p.id)}
                           >
                             <TrashIcon />

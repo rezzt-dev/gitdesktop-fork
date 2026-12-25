@@ -16,15 +16,15 @@ pub const WINDOW_STATE_FLAGS: StateFlags = StateFlags::SIZE
     .union(StateFlags::POSITION)
     .union(StateFlags::MAXIMIZED);
 
-/// The app's display name. In a `tauri dev` session it gets a "(Dev)" suffix so
+/// The app's display name. In a `tauri dev` session it gets a "(dev)" suffix so
 /// a running dev build is tellable apart from an installed release — both show a
 /// tray icon, and otherwise the tooltip/window title are identical. No-op (plain
-/// "GitDesktop") in a bundled release.
+/// "gitdesktop") in a bundled release.
 pub fn app_display_name() -> &'static str {
     if tauri::is_dev() {
-        "GitDesktop (Dev)"
+        "gitdesktop (dev)"
     } else {
-        "GitDesktop"
+        "gitdesktop"
     }
 }
 
@@ -33,9 +33,9 @@ pub fn app_display_name() -> &'static str {
 pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
     let name = app_display_name();
     let menu = MenuBuilder::new(app)
-        .text("open", format!("Open {name}"))
+        .text("open", format!("open {name}"))
         .separator()
-        .text("quit", "Quit")
+        .text("quit", "quit")
         .build()?;
 
     let mut builder = TrayIconBuilder::new()

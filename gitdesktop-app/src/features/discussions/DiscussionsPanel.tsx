@@ -48,6 +48,7 @@ import {
 import { useHotkeyAction } from "@/lib/hotkeys/hotkeys";
 import { listKeyboardNav } from "@/lib/list-keyboard-nav";
 import { useUiStore } from "@/lib/stores/ui";
+import { toDisplayLowerCase } from "@/lib/text-case";
 import { parseableDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { CreateDiscussionDialog } from "./CreateDiscussionDialog";
@@ -238,7 +239,7 @@ export function DiscussionsPanel({ repoPath }: { repoPath: string }) {
             alt={d.author}
           />
           <AvatarFallback>
-            {(d.author || "?").charAt(0).toUpperCase()}
+            {toDisplayLowerCase((d.author || "?").charAt(0))}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
@@ -246,7 +247,7 @@ export function DiscussionsPanel({ repoPath }: { repoPath: string }) {
             <span aria-hidden className="shrink-0">
               {d.categoryEmoji || "💬"}
             </span>
-            <span className="truncate" title={d.title}>
+            <span className="verbatim truncate" title={d.title}>
               {d.title}
             </span>
             {d.isAnswered && <Badge variant="secondary">answered</Badge>}
@@ -462,6 +463,7 @@ export function DiscussionsPanel({ repoPath }: { repoPath: string }) {
                 key={c.id}
                 onClick={() => chooseCategory(c.id)}
                 className={cn(
+                  "verbatim",
                   categoryId === c.id && "bg-accent text-accent-foreground",
                 )}
               >
@@ -483,7 +485,7 @@ export function DiscussionsPanel({ repoPath }: { repoPath: string }) {
                   "Sign in to GitHub to start a discussion",
                 )
           }
-          title="New discussion"
+          title="new discussion"
           onClick={() => setCreateOpen(true)}
         >
           <PlusIcon data-icon="inline-start" />
@@ -495,7 +497,7 @@ export function DiscussionsPanel({ repoPath }: { repoPath: string }) {
           ref={filterRef}
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
-          placeholder="Search by title, #, author, or category"
+          placeholder="search by title, #, author, or category"
           className="h-7"
           autoComplete="off"
         />

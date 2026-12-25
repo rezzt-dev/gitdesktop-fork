@@ -415,7 +415,7 @@ function AxisHeader({
           aria-colindex={1}
           // Named apart from its contents: the Today button inside would
           // otherwise join the header's name.
-          aria-label="Title"
+          aria-label="title"
           className="sticky left-0 z-10 flex shrink-0 items-end justify-between gap-2 border-r bg-background px-2 pb-1 text-xs font-medium"
           style={{ width: RAIL_WIDTH }}
         >

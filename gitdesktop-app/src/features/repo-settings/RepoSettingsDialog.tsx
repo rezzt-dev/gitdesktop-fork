@@ -724,7 +724,7 @@ function WebhookRow({
                 offlineReason ??
                 (ping.isPending ? ACT_PENDING_REASON : undefined)
               }
-              title="Send a ping event"
+              title="send a ping event"
               onClick={handlePing}
             >
               <BroadcastIcon data-icon="inline-start" />
@@ -739,7 +739,7 @@ function WebhookRow({
                   offlineReason ??
                   (test.isPending ? ACT_PENDING_REASON : undefined)
                 }
-                title="Trigger a test push event"
+                title="trigger a test push event"
                 onClick={handleTest}
               >
                 <ArrowClockwiseIcon data-icon="inline-start" />
@@ -750,7 +750,7 @@ function WebhookRow({
               ref={swapFocus(rowFormSwapKey("deliveries", hook.id))}
               size="sm"
               variant="ghost"
-              title="Recent deliveries"
+              title="recent deliveries"
               onClick={onDeliveries}
             >
               <ClockCounterClockwiseIcon data-icon="inline-start" />

@@ -1,4 +1,5 @@
 export {
+  analyticsConfigured,
   initAnalytics,
   PRIVACY_POLICY_URL,
   resetAnalyticsId,

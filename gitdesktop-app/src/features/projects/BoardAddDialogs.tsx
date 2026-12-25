@@ -127,7 +127,7 @@ function CandidateRow({
         #{candidate.number}
       </span>
       <span
-        className="min-w-0 flex-1 truncate"
+        className="verbatim min-w-0 flex-1 truncate"
         onMouseEnter={clipTitleFromText}
       >
         {candidate.title}
@@ -333,7 +333,7 @@ export function AddExistingItemsDialog({
                 </span>
                 <button
                   type="button"
-                  aria-label="Retry searching this repository"
+                  aria-label="retry searching this repository"
                   onClick={() => void candidates.refetch()}
                   className="cursor-pointer text-muted-foreground underline hover:text-foreground"
                 >
@@ -382,8 +382,8 @@ export function AddExistingItemsDialog({
             autoFocus
             value={raw}
             onChange={(e) => setRaw(e.target.value)}
-            placeholder="Search this repository…"
-            aria-label="Search this repository's issues and pull requests"
+            placeholder="search this repository…"
+            aria-label="search this repository's issues and pull requests"
             className="pl-8"
             spellCheck={false}
           />
@@ -510,7 +510,7 @@ export function NewDraftDialog({
               validators={{ onChange: ({ value }) => required(value) }}
             >
               {(field) => (
-                <field.TextField label="Title" placeholder="Name the note" />
+                <field.TextField label="Title" placeholder="name the note" />
               )}
             </form.AppField>
             <form.AppField name="body">

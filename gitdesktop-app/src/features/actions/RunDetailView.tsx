@@ -240,7 +240,7 @@ function JobRow({
             <CaretRightIcon className="size-3 shrink-0 text-muted-foreground" />
           )}
           <StatusIcon status={job.status} conclusion={job.conclusion} />
-          <span className="min-w-0 flex-1 truncate font-medium">
+          <span className="verbatim min-w-0 flex-1 truncate font-medium">
             {job.name}
           </span>
           <RunDuration
@@ -342,7 +342,7 @@ function JobRow({
                   <button
                     type="button"
                     onClick={() => openUrl(href)}
-                    title="Open this step's logs on GitHub"
+                    title="open this step's logs on github"
                     className="group flex w-full cursor-pointer items-center gap-2 py-1 pr-3 pl-10 text-left text-xs hover:bg-muted/40"
                   >
                     {inner}
@@ -512,7 +512,7 @@ function RunHeader({
         )}
         <div className="min-w-0 flex-1">
           <h2
-            className="truncate text-sm font-semibold"
+            className="verbatim truncate text-sm font-semibold"
             title={run?.displayTitle}
           >
             {run === undefined ? (
@@ -534,7 +534,7 @@ function RunHeader({
               />
             </div>
           ) : (
-            <p className="mt-0.5 text-xs text-muted-foreground">
+            <p className="verbatim mt-0.5 text-xs text-muted-foreground">
               {run.workflowName} · #{run.number} · {run.headBranch} ·{" "}
               {run.event} · {statusLabel(run.status, run.conclusion)}
               {parseableDate(run.createdAt) && (

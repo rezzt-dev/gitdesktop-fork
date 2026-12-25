@@ -169,7 +169,7 @@ export function CreateDiscussionDialog({
               {(field) => (
                 <field.TextField
                   label="Title"
-                  placeholder="Summarize the discussion"
+                  placeholder="summarize the discussion"
                 />
               )}
             </form.AppField>
@@ -177,7 +177,7 @@ export function CreateDiscussionDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Body"
-                  placeholder="What would you like to discuss?"
+                  placeholder="what would you like to discuss?"
                   rows={8}
                   textareaClassName="max-h-72 min-h-24 resize-y font-mono"
                 />

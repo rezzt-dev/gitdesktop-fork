@@ -310,7 +310,7 @@ export function ProjectStatusStrip({
 
   return (
     <section
-      aria-label="Project status"
+      aria-label="project status"
       className="mb-2 shrink-0 border-b pb-1.5 text-[11px]"
     >
       <button
@@ -354,7 +354,7 @@ export function ProjectStatusStrip({
           <div
             ref={listRef}
             role="list"
-            aria-label="Status update history"
+            aria-label="status update history"
             onKeyDown={onListKeyDown}
             onFocus={onListFocus}
           >
@@ -427,7 +427,7 @@ function StatusEntry({
               decorative
             />
             <span
-              className="truncate font-medium text-foreground"
+              className="verbatim truncate font-medium text-foreground"
               onMouseEnter={clipTitleFromText}
             >
               {update.creator.login}
@@ -450,7 +450,7 @@ function StatusEntry({
                 <Button
                   variant="ghost"
                   size="icon-xs"
-                  aria-label="Status update actions"
+                  aria-label="status update actions"
                   // Inside the roving row: a row the arrows haven't reached keeps
                   // its button out of the Tab order too.
                   tabIndex={rowProps.tabIndex}
@@ -791,7 +791,7 @@ export function ProjectStatusUpdateDialog({
                   >
                     <SelectTrigger id={statusId} className="w-full">
                       <SelectValue
-                        placeholder="Pick a status"
+                        placeholder="pick a status"
                         onMouseEnter={clipTitleFromText}
                       />
                     </SelectTrigger>
@@ -810,7 +810,7 @@ export function ProjectStatusUpdateDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Note"
-                  placeholder="What's changed, what's next, and anything in the way"
+                  placeholder="what's changed, what's next, and anything in the way"
                   rows={6}
                   textareaClassName="max-h-72 min-h-24 resize-y font-mono"
                 />

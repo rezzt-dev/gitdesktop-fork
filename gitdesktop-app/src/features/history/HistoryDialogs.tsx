@@ -333,7 +333,7 @@ function MainlineParentList({
                 <span className="font-mono">{p.hash.slice(0, 7)}</span> —
               </span>
               <span
-                className="min-w-0 truncate"
+                className="verbatim min-w-0 truncate"
                 onMouseEnter={clipTitleFromText}
               >
                 {p.subject}

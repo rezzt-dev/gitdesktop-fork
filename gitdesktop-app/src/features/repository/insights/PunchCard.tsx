@@ -42,9 +42,9 @@ export function PunchCardSkeleton() {
         ))}
         <div className="pt-0.5">&nbsp;</div>
       </div>
-      <p className="text-[11px]">
+      <div className="text-[11px]">
         <Skeleton className="inline-block h-[1em] w-48 align-middle" />
-      </p>
+      </div>
     </div>
   );
 }
@@ -116,7 +116,7 @@ export function PunchCard({ grid }: { grid: PunchCardData }) {
       <div
         ref={gridRef}
         role="grid"
-        aria-label="Commits by day of week and hour"
+        aria-label="commits by day of week and hour"
         onKeyDown={onKeyDown}
         className="space-y-px text-[10px] text-muted-foreground"
       >

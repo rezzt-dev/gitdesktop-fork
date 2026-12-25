@@ -98,6 +98,15 @@ panel-portal contract above, so they are lost and restored separately.
   trigger hangs off-screen: the positioner is `position: fixed` and floating
   UI's shift pins the near edge, leaving the overflow unreachable.
 
+## Sub-pixel overflow
+
+- **`scroll-area.tsx`** — `ScrollBar` passes `hideSubpixelScrollbar` as its
+  `ref` and styles `data-subpixel:invisible`. WebKit (the Linux webview)
+  rounds `scrollWidth`/`scrollHeight` one pixel past the client size at
+  fractional zoom, and Base UI's hidden state has no tolerance, so both bars
+  appear over content that fits. After regenerating, grep for
+  `hideSubpixelScrollbar`.
+
 Grep each file after regenerating it:
 
 ```sh

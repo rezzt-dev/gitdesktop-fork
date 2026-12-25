@@ -349,7 +349,7 @@ export function ProjectsPopover({
           <DisabledReasonButton
             variant="ghost"
             size="xs"
-            aria-label="Edit projects"
+            aria-label="edit projects"
             disabled={!!heldReason}
             reason={heldReason}
           />

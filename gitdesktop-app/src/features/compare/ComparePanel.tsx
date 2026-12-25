@@ -497,7 +497,7 @@ export function ComparePanel({ repoPath }: { repoPath: string }) {
               className="flex min-h-0 flex-1 flex-col"
               onKeyDown={onListKeyDown}
               role="listbox"
-              aria-label="Compare selection"
+              aria-label="compare selection"
               onContextMenuCapture={handleContextMenu}
             />
           }
@@ -577,7 +577,7 @@ export function ComparePanel({ repoPath }: { repoPath: string }) {
         form={branchForm}
         open={branchHash !== null}
         onClose={() => setBranchHash(null)}
-        title="Create branch from commit"
+        title="create branch from commit"
         description={`Creates a branch starting at ${shownBranchHash?.slice(0, 7) ?? ""} and switches to it.`}
         fieldLabel="Branch name"
         placeholder={fromCommitPlaceholder}
@@ -588,7 +588,7 @@ export function ComparePanel({ repoPath }: { repoPath: string }) {
         form={tagForm}
         open={tagHash !== null}
         onClose={() => setTagHash(null)}
-        title="Create tag"
+        title="create tag"
         description={`Tags commit ${shownTagHash?.slice(0, 7) ?? ""}.`}
         fieldLabel="Tag name"
         placeholder="v1.0.0"
@@ -645,7 +645,7 @@ function CommitSection({
         >
           <p className="flex items-center gap-1.5 text-xs font-medium">
             <GitCommitIcon className="size-3 shrink-0 text-muted-foreground" />
-            <span className="min-w-0 truncate" title={commit.subject}>
+            <span className="verbatim min-w-0 truncate" title={commit.subject}>
               {commit.subject}
             </span>
             {commit.tags.slice(0, 2).map((tag) => (
@@ -667,7 +667,7 @@ function CommitSection({
               </span>
             )}
           </p>
-          <p className="mt-0.5 truncate pl-4 text-[11px] text-muted-foreground">
+          <p className="verbatim mt-0.5 truncate pl-4 text-[11px] text-muted-foreground">
             {commit.author} • <RelativeTime date={commit.date} />
           </p>
         </button>

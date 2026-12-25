@@ -362,13 +362,15 @@ function RefCardBody({
         {/* The kind rides only here: the visible word names the state alone, so
             it is hidden from a reader rather than announced twice. */}
         <span className="sr-only">{`${pill.word} `}</span>
-        <span className="capitalize" aria-hidden="true">
+        <span className="lowercase" aria-hidden="true">
           {item.isDraft ? "draft" : item.state.toLowerCase()}
         </span>
         <span className="text-muted-foreground tabular-nums">{label}</span>
       </p>
-      <p className="line-clamp-2 font-medium break-words">{item.title}</p>
-      <p className="text-muted-foreground">
+      <p className="verbatim line-clamp-2 font-medium break-words">
+        {item.title}
+      </p>
+      <p className="verbatim text-muted-foreground">
         {item.author}
         {createdAt && parseableDate(createdAt) ? (
           <>

@@ -3,6 +3,7 @@ import {
   requestPermission,
   sendNotification,
 } from "@tauri-apps/plugin-notification";
+import { toDisplayLowerCase } from "@/lib/text-case";
 
 async function ensurePermission(): Promise<boolean> {
   let granted = await isPermissionGranted();
@@ -19,7 +20,12 @@ async function ensurePermission(): Promise<boolean> {
  */
 export async function notify(title: string, body?: string): Promise<void> {
   try {
-    if (await ensurePermission()) sendNotification({ title, body });
+    if (await ensurePermission()) {
+      sendNotification({
+        title: toDisplayLowerCase(title),
+        body: body !== undefined ? toDisplayLowerCase(body) : undefined,
+      });
+    }
   } catch {
     // ignore
   }

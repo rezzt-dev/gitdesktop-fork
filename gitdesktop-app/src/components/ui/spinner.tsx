@@ -5,7 +5,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <SpinnerIcon
       role="status"
-      aria-label="Loading"
+      aria-label="loading"
       className={cn("size-4 animate-spin", className)}
       {...props}
     />

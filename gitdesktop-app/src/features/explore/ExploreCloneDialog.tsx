@@ -91,7 +91,7 @@ export function ExploreCloneDialog({
   const isSubmitting = useSelector(form.store, (s) => s.isSubmitting);
 
   async function pickDestination() {
-    const path = await openDialog({ directory: true, title: "Local path" });
+    const path = await openDialog({ directory: true, title: "local path" });
     if (path) form.setFieldValue("destination", path);
   }
 
@@ -127,7 +127,7 @@ export function ExploreCloneDialog({
                   {(field) => (
                     <field.TextField
                       label="Local path"
-                      placeholder="Choose a folder to clone into…"
+                      placeholder="choose a folder to clone into…"
                     />
                   )}
                 </form.AppField>

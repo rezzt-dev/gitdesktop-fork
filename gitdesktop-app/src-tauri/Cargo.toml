@@ -92,3 +92,12 @@ windows-sys = { version = "0.61", features = [
 # vendor/portable-pty/src/win/psuedocon.rs. Drop this when fixed upstream (wezterm).
 [patch.crates-io]
 portable-pty = { path = "vendor/portable-pty" }
+
+# Release builds: LTO across crates and one codegen unit let the compiler inline
+# across module boundaries for the hot git/parse paths, while thin LTO keeps the
+# build time reasonable. Strip also shrinks the shipped binary.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

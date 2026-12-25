@@ -1094,7 +1094,7 @@ export function HistoryPanel({ repoPath }: { repoPath: string }) {
           branchSessionRef.current = null;
           setBranchHash(null);
         }}
-        title="Create branch from commit"
+        title="create branch from commit"
         description={`Creates a branch starting at ${shownBranchHash?.slice(0, 7) ?? ""} and switches to it.`}
         fieldLabel="Branch name"
         placeholder={fromCommitPlaceholder}
@@ -1108,7 +1108,7 @@ export function HistoryPanel({ repoPath }: { repoPath: string }) {
           tagSessionRef.current = null;
           setTagHash(null);
         }}
-        title="Create tag"
+        title="create tag"
         description={`Tags commit ${shownTagHash?.slice(0, 7) ?? ""}.`}
         fieldLabel="Tag name"
         placeholder="v1.0.0"
@@ -1238,7 +1238,10 @@ function CommitList({
             />
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 text-xs font-medium">
-                <span className="min-w-0 truncate" title={commit.subject}>
+                <span
+                  className="verbatim min-w-0 truncate"
+                  title={commit.subject}
+                >
                   {commit.subject}
                 </span>
                 {commit.tags.slice(0, 2).map((tag) => (
@@ -1267,14 +1270,14 @@ function CommitList({
                         ? `Not pushed yet — ahead of ${upstream}`
                         : "Not pushed yet"
                     }
-                    aria-label="Not pushed yet"
+                    aria-label="not pushed yet"
                   >
                     <ArrowUpIcon className="size-3" weight="bold" />
                   </span>
                 )}
               </p>
               <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                <span className="truncate">{commit.author}</span>
+                <span className="verbatim truncate">{commit.author}</span>
                 <span>•</span>
                 <span className="shrink-0">
                   <RelativeTime date={commit.date} />

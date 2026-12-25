@@ -95,7 +95,7 @@ export function CommitBox({ repoPath }: { repoPath: string }) {
       )}
       <div className="relative">
         <Input
-          placeholder="Commit title"
+          placeholder="commit title"
           value={title}
           onChange={(e) => setCommitTitle(e.target.value)}
           disabled={generating}
@@ -112,7 +112,7 @@ export function CommitBox({ repoPath }: { repoPath: string }) {
         </span>
       </div>
       <Textarea
-        placeholder="Description (optional)"
+        placeholder="description (optional)"
         value={body}
         onChange={(e) => setCommitBody(e.target.value)}
         disabled={generating}
@@ -195,7 +195,7 @@ export function CommitBox({ repoPath }: { repoPath: string }) {
                     variant="outline"
                     size="sm"
                     onClick={() => openSettings("ai")}
-                    title="Connect an AI provider to generate commit messages"
+                    title="connect an ai provider to generate commit messages"
                   >
                     <SparkleIcon data-icon="inline-start" />
                     Set up AI

@@ -178,7 +178,7 @@ export function GenerateBranchNameButton({
           variant="ghost"
           size="xs"
           className="text-muted-foreground"
-          title="Connect an AI provider to generate branch names"
+          title="connect an ai provider to generate branch names"
           onClick={onSetupAi}
         >
           <SparkleIcon data-icon="inline-start" />

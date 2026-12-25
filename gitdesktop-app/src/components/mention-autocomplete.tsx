@@ -506,7 +506,7 @@ function MentionPopover({
       ref={listRef}
       id={listId}
       role="listbox"
-      aria-label="Mention suggestions"
+      aria-label="mention suggestions"
       // Dragging the list's own scrollbar must not blur the textarea, which would
       // dismiss the popover out from under the drag.
       onMouseDown={(e) => e.preventDefault()}

@@ -185,7 +185,7 @@ export function RelatedRow({
       <button
         type="button"
         onClick={() => onOpen(issue.number)}
-        className="min-w-0 flex-1 cursor-pointer truncate text-left hover:underline"
+        className="verbatim min-w-0 flex-1 cursor-pointer truncate text-left hover:underline"
         title={`#${issue.number} ${issue.title}`}
       >
         <span className="text-muted-foreground">#{issue.number}</span>{" "}
@@ -285,7 +285,7 @@ export function IssuePicker({
       <ComboboxInput
         autoFocus
         className="w-full"
-        placeholder="Search issues by # or title"
+        placeholder="search issues by # or title"
         disabled={pending}
       />
       <ComboboxContent>
@@ -295,7 +295,7 @@ export function IssuePicker({
             <ComboboxItem key={item.number} value={item}>
               <StateIcon state={item.state} />
               <span className="text-muted-foreground">#{item.number}</span>
-              <span className="truncate">{item.title}</span>
+              <span className="verbatim truncate">{item.title}</span>
             </ComboboxItem>
           )}
         </ComboboxList>
@@ -430,7 +430,7 @@ export function IssueSubIssues({
           <ArrowBendUpLeftIcon className="size-3.5 shrink-0" />
           <span className="shrink-0">Parent</span>
           <StateIcon state={parent.state} />
-          <span className="truncate">
+          <span className="verbatim truncate">
             #{parent.number} {parent.title}
           </span>
         </button>
@@ -454,7 +454,7 @@ export function IssueSubIssues({
                   <DisabledReasonButton
                     variant="ghost"
                     size="xs"
-                    aria-label="Add a sub-issue"
+                    aria-label="add a sub-issue"
                     disabled={!!addHeldReason}
                     reason={addHeldReason}
                   />
@@ -658,7 +658,7 @@ export function IssueRelationships({
                 <DisabledReasonButton
                   variant="ghost"
                   size="xs"
-                  aria-label="Add a relationship"
+                  aria-label="add a relationship"
                   disabled={!!disabledReason}
                   reason={disabledReason}
                 />

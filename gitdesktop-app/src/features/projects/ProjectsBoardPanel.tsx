@@ -5892,7 +5892,7 @@ export function ProjectsBoardPanel({
       // The last-resort focus landing ({@link focusBodyLanding}): named, so focus
       // parked here announces where it is.
       role="region"
-      aria-label="Project board"
+      aria-label="project board"
       tabIndex={-1}
       className="flex h-full flex-col p-2 outline-none"
     >
@@ -5911,7 +5911,7 @@ export function ProjectsBoardPanel({
           >
             {/* Fixed width, so the row wraps the same at any title length and
                 BoardToolbarSkeleton can mirror it. */}
-            <SelectTrigger size="sm" aria-label="Project" className="w-64">
+            <SelectTrigger size="sm" aria-label="project" className="w-64">
               {/* An ellipsis where the title is cut, so a cut on a word boundary
                   never reads as the whole title. `block!` because the trigger
                   styles its value as a flex line-clamp, which clips without one;
@@ -5954,8 +5954,8 @@ export function ProjectsBoardPanel({
                 <Button
                   variant="outline"
                   size="icon-sm"
-                  aria-label="Project actions"
-                  title="Project actions"
+                  aria-label="project actions"
+                  title="project actions"
                 />
               }
             >

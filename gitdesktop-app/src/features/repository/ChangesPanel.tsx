@@ -1671,7 +1671,7 @@ export function ChangesPanel({
               ref={filterRef}
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              placeholder="Filter"
+              placeholder="filter"
               className="h-7 flex-1"
               autoComplete="off"
             />
@@ -1680,7 +1680,7 @@ export function ChangesPanel({
               variant={treeMode ? "secondary" : "outline"}
               size="icon-sm"
               aria-pressed={treeMode}
-              aria-label="Directory tree view"
+              aria-label="directory tree view"
               title={
                 treeMode
                   ? "Show changes as a flat list"
@@ -1809,7 +1809,7 @@ export function ChangesPanel({
           type="button"
           onClick={() => setStashesOpen(true)}
           className="flex shrink-0 items-center gap-2 border-t px-3 py-2 text-left text-xs hover:bg-muted/60"
-          title="View stashed changes on this branch"
+          title="view stashed changes on this branch"
         >
           <StackIcon className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="flex-1 font-medium">Stashed Changes</span>
@@ -2027,7 +2027,7 @@ function VirtualizedChangeList({
           onFocus={onListFocus}
           onContextMenuCapture={onContextMenuCapture}
           role="listbox"
-          aria-label="Changed files"
+          aria-label="changed files"
           aria-multiselectable="true"
         />
       }

@@ -1309,7 +1309,7 @@ export function CreatePrDialog({
                         <Button
                           variant="outline"
                           size="xs"
-                          aria-label="Add labels"
+                          aria-label="add labels"
                         />
                       }
                     >
@@ -1354,7 +1354,7 @@ export function CreatePrDialog({
                                 style={{ backgroundColor: `#${label.color}` }}
                               />
                               <span
-                                className="flex-1 truncate"
+                                className="verbatim flex-1 truncate"
                                 title={label.name}
                               >
                                 {label.name}
@@ -1417,7 +1417,7 @@ export function CreatePrDialog({
               {(field) => (
                 <field.TextField
                   label="Title"
-                  placeholder="Summarize the change"
+                  placeholder="summarize the change"
                 />
               )}
             </form.AppField>
@@ -1425,7 +1425,7 @@ export function CreatePrDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Description"
-                  placeholder="Describe what changed and why"
+                  placeholder="describe what changed and why"
                   rows={7}
                   textareaClassName="ph-no-capture max-h-72 min-h-24 resize-y font-mono"
                   actions={

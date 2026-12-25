@@ -69,13 +69,14 @@ export function CommitsList({
               )}
             >
               <p
-                className="truncate text-xs font-medium"
+                className="verbatim truncate text-xs font-medium"
                 onMouseEnter={clipTitle(c.subject)}
               >
                 {c.subject}
               </p>
               <p className="mt-0.5 text-[11px] text-muted-foreground">
-                <span className="font-mono">{c.shortSha}</span> · {c.author}
+                <span className="verbatim font-mono">{c.shortSha}</span> ·{" "}
+                {c.author}
                 {c.date && parseableDate(c.date) && (
                   <>
                     {" "}
@@ -87,13 +88,14 @@ export function CommitsList({
           ) : (
             <div key={c.id} className="border-b px-4 py-2">
               <p
-                className="truncate text-xs font-medium"
+                className="verbatim truncate text-xs font-medium"
                 onMouseEnter={clipTitle(c.subject)}
               >
                 {c.subject}
               </p>
               <p className="mt-0.5 text-[11px] text-muted-foreground">
-                <span className="font-mono">{c.shortSha}</span> · {c.author}
+                <span className="verbatim font-mono">{c.shortSha}</span> ·{" "}
+                {c.author}
                 {c.date && parseableDate(c.date) && (
                   <>
                     {" "}

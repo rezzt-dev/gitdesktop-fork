@@ -285,7 +285,7 @@ function GitLabGeneralForm({
         id="gl-repo-description"
         value={form.description}
         onChange={(v) => set("description", v)}
-        placeholder="Short description of this project"
+        placeholder="short description of this project"
         generate={
           aiEnabled &&
           (!aiConfigured ? (
@@ -354,7 +354,7 @@ function GitLabGeneralForm({
         >
           <SelectTrigger id="gl-repo-default-branch" className="w-full">
             <SelectValue
-              placeholder="No default branch yet"
+              placeholder="no default branch yet"
               onMouseEnter={clipTitleFromText}
             />
           </SelectTrigger>

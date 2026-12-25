@@ -129,8 +129,8 @@ function TaskRow({
           variant="ghost"
           size="icon-xs"
           className="shrink-0 text-muted-foreground hover:text-foreground"
-          aria-label="View the comment this task is on"
-          title="View the comment this task is on"
+          aria-label="view the comment this task is on"
+          title="view the comment this task is on"
           onClick={(e) => {
             e.stopPropagation();
             viewComment(task.commentId as string, task.url);
@@ -438,7 +438,7 @@ export function PrTasksSection({
           <Button
             variant="ghost"
             size="xs"
-            aria-label="Add a task"
+            aria-label="add a task"
             onClick={openAdd}
           >
             <PlusIcon data-icon="inline-start" />
@@ -473,7 +473,7 @@ export function PrTasksSection({
                 key={task.id}
                 value={editText}
                 onChange={setEditText}
-                placeholder="Task text…"
+                placeholder="task text…"
                 submitLabel="Save"
                 pending={editTask.isPending}
                 onSubmit={(text) => void submitEdit(task.id, text)}
@@ -504,7 +504,7 @@ export function PrTasksSection({
             <TaskInput
               value={addText}
               onChange={setAddText}
-              placeholder="Add a task…"
+              placeholder="add a task…"
               submitLabel="Add"
               pending={createTask.isPending}
               onSubmit={(text) => void submitAdd(text)}
@@ -519,7 +519,7 @@ export function PrTasksSection({
         onClose={() => setDeletingId(null)}
         pending={deleteTask.isPending}
         reason={pendingWriteReason(deleteTask.isPaused, "Deleting a task…")}
-        title="Delete task?"
+        title="delete task?"
         description="This permanently deletes the task on Bitbucket. This cannot be undone."
         onConfirm={(taskId) => void confirmDelete(taskId)}
       />

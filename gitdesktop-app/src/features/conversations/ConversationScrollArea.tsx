@@ -173,8 +173,8 @@ export function ConversationScrollArea({
               <m.button
                 key="top"
                 type="button"
-                aria-label="Jump to top"
-                title="Jump to top"
+                aria-label="jump to top"
+                title="jump to top"
                 onClick={() => jump("top")}
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -193,8 +193,8 @@ export function ConversationScrollArea({
               <m.button
                 key="bottom"
                 type="button"
-                aria-label="Jump to bottom"
-                title="Jump to bottom"
+                aria-label="jump to bottom"
+                title="jump to bottom"
                 onClick={() => jump("bottom")}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}

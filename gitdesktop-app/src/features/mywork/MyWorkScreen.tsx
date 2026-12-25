@@ -950,7 +950,7 @@ export function MyWorkScreen() {
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label="Back"
+          aria-label="back"
           onClick={closeMyWork}
         >
           <ArrowLeftIcon />
@@ -965,8 +965,8 @@ export function MyWorkScreen() {
           variant="ghost"
           size="icon-sm"
           className="ml-auto"
-          aria-label="Refresh"
-          title="Refresh"
+          aria-label="refresh"
+          title="refresh"
           disabled={refreshing}
           onClick={refresh}
         >
@@ -995,8 +995,8 @@ export function MyWorkScreen() {
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           onKeyDown={onInputKeyDown}
-          placeholder="Filter by title, repository, or number"
-          aria-label="Filter your work"
+          placeholder="filter by title, repository, or number"
+          aria-label="filter your work"
           role="combobox"
           aria-expanded={interactive.length > 0}
           // Same predicate as aria-expanded, and the same set the list renders:
@@ -1102,9 +1102,10 @@ function MyWorkBody({
     // screen, is where a first run needs the sign-in commands.
     return (
       <QuietLine>
-        No forge accounts connected. Run gh auth login or glab auth login for
-        GitHub or GitLab, or add an Atlassian API token in Settings → Accounts
-        for Bitbucket.
+        No forge accounts connected. Run{" "}
+        <code className="font-mono">gh auth login</code> or{" "}
+        <code className="font-mono">glab auth login</code> for GitHub or GitLab,
+        or add an Atlassian API token in Settings → Accounts for Bitbucket.
       </QuietLine>
     );
   }
@@ -1249,7 +1250,7 @@ function MyWorkList({
             className="min-h-0 flex-1 overflow-y-auto"
             role="listbox"
             id={MY_WORK_LISTBOX_ID}
-            aria-label="Your work"
+            aria-label="your work"
           >
             <div
               className="relative w-full"
@@ -1423,7 +1424,7 @@ function MyWorkRow({
         #{item.number}
       </span>
       <span
-        className="min-w-0 flex-1 truncate"
+        className="verbatim min-w-0 flex-1 truncate"
         onMouseEnter={clipTitleFromText}
       >
         {item.title}
@@ -1441,7 +1442,10 @@ function MyWorkRow({
           self-managed server doesn't reveal the forge. */}
       <span className="flex max-w-56 shrink-0 items-center gap-1 text-muted-foreground">
         <ProviderIcon provider={item.provider} className="size-3 shrink-0" />
-        <span className="min-w-0 truncate" onMouseEnter={clipTitleFromText}>
+        <span
+          className="verbatim min-w-0 truncate"
+          onMouseEnter={clipTitleFromText}
+        >
           {item.repoFullName}
         </span>
         <span className="sr-only">, {providerLabel(item.provider)}</span>

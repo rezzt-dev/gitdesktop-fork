@@ -180,7 +180,7 @@ export function ReviewComposer({
       )}
       <MarkdownEditor
         aria-label={`Comment on ${anchorLabel}`}
-        placeholder="Leave a comment…"
+        placeholder="leave a comment…"
         value={body}
         onChange={setBody}
         onKeyDown={onKeyDown}

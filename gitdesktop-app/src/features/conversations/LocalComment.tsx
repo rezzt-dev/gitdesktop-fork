@@ -61,7 +61,7 @@ export function LocalComment({
                 <RobotIcon aria-hidden className="size-3" />
               </AvatarFallback>
             </Avatar>
-            <span className="font-medium text-foreground">
+            <span className="verbatim font-medium text-foreground">
               {comment.author}
             </span>
           </>
@@ -77,7 +77,7 @@ export function LocalComment({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label="Comment actions"
+                    aria-label="comment actions"
                     className="text-muted-foreground hover:text-foreground data-popup-open:text-foreground"
                   />
                 }

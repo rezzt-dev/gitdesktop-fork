@@ -310,7 +310,7 @@ export function CreateJiraIssueDialog({
               {(field) => (
                 <field.TextField
                   label="Summary"
-                  placeholder="Summarize the issue"
+                  placeholder="summarize the issue"
                   readOnly={creating}
                   warning={(v) =>
                     v.trim() ? null : "Enter a summary to create the issue"
@@ -368,7 +368,7 @@ export function CreateJiraIssueDialog({
                   </SelectTrigger>
                   <SelectContent>
                     {creatable.map((t) => (
-                      <SelectItem key={t.id} value={t.id}>
+                      <SelectItem className="verbatim" key={t.id} value={t.id}>
                         {t.name}
                       </SelectItem>
                     ))}
@@ -381,7 +381,7 @@ export function CreateJiraIssueDialog({
                   <button
                     ref={typesRescue.retryRef}
                     type="button"
-                    aria-label="Retry loading issue types"
+                    aria-label="retry loading issue types"
                     onClick={() => void types.refetch()}
                     className={DEGRADED_ACTION_CLASS}
                   >
@@ -395,7 +395,7 @@ export function CreateJiraIssueDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Description"
-                  placeholder="Jot down rough notes, then draft with AI"
+                  placeholder="jot down rough notes, then draft with ai"
                   disabled={creating}
                   rows={8}
                   textareaClassName="max-h-72 min-h-24 resize-y font-mono"

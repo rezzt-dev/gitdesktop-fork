@@ -692,14 +692,14 @@ export function CreateReleaseDialog({
                     >
                       <ComboboxInput
                         className="h-7 w-64 font-mono text-xs"
-                        placeholder="Automatic"
+                        placeholder="automatic"
                       />
                       <ComboboxContent>
                         <ComboboxEmpty>No matching tags.</ComboboxEmpty>
                         <ComboboxList>
                           {(t: { name: string }) => (
                             <ComboboxItem key={t.name} value={t}>
-                              <span className="truncate font-mono">
+                              <span className="verbatim truncate font-mono">
                                 {t.name}
                               </span>
                             </ComboboxItem>
@@ -721,7 +721,7 @@ export function CreateReleaseDialog({
               )}
               <MarkdownEditor
                 ref={notesEditorRef}
-                aria-label="Release notes"
+                aria-label="release notes"
                 value={notes}
                 onChange={(v) => form.setFieldValue("notes", v)}
                 placeholder={
@@ -919,7 +919,7 @@ function TargetPicker({
               <>
                 <GitCommitIcon className="mt-0.5 shrink-0 self-start text-muted-foreground" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate">{c.subject}</span>
+                  <span className="verbatim block truncate">{c.subject}</span>
                   <span className="text-muted-foreground">
                     <span className="font-mono">{c.hash.slice(0, 7)}</span> ·{" "}
                     <RelativeTime date={c.date} />

@@ -149,7 +149,7 @@ export function GitLabMembersSection({
             data-confirm-fallback
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="GitLab username"
+            placeholder="gitlab username"
             autoComplete="off"
             spellCheck={false}
             onKeyDown={(e) => {
@@ -161,7 +161,7 @@ export function GitLabMembersSection({
             onValueChange={(v) => v && setLevel(Number(v))}
             itemToStringLabel={(v) => roleLabel(Number(v))}
           >
-            <SelectTrigger size="sm" className="w-28" aria-label="Role">
+            <SelectTrigger size="sm" className="w-28" aria-label="role">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -204,7 +204,7 @@ export function GitLabMembersSection({
       >
         <div
           role="listbox"
-          aria-label="Members"
+          aria-label="members"
           tabIndex={0}
           className="space-y-2 rounded-md outline-none focus-visible:ring-1 focus-visible:ring-ring"
           onKeyDown={listKeyboardNav({
@@ -358,7 +358,7 @@ function MemberRow({
               variant="ghost"
               className="text-muted-foreground hover:text-destructive"
               onClick={onConfirm}
-              title="Remove"
+              title="remove"
               aria-label={`Remove ${member.username}`}
             >
               <XIcon />

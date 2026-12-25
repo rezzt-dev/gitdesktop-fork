@@ -273,7 +273,7 @@ export function SubmitReviewDialog({
           </RadioGroup>
 
           <MarkdownEditor
-            aria-label="Review summary"
+            aria-label="review summary"
             placeholder={
               summaryRequired
                 ? "Explain what changes you're requesting…"

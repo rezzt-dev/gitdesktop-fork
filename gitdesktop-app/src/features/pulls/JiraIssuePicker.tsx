@@ -54,7 +54,7 @@ export function JiraIssuePicker({
       <ComboboxInput
         autoFocus
         className="w-full"
-        placeholder="Search issues by key or summary"
+        placeholder="search issues by key or summary"
         disabled={pending}
       />
       <ComboboxContent>

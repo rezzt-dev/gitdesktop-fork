@@ -15,7 +15,7 @@ export interface NavRailItem {
 }
 
 export interface NavRailGroup {
-  /** Optional uppercase group header; omit for a flat, header-less list. */
+  /** Optional lowercase group header; omit for a flat, header-less list. */
   label?: string;
   /** Draw a top divider above the group (e.g. to set off a Danger zone). */
   separated?: boolean;

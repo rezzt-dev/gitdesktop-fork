@@ -260,7 +260,7 @@ export function ImageLightbox({
           {hasNav && (
             <>
               <Button
-                aria-label="Previous image"
+                aria-label="previous image"
                 className={FIELD_BUTTON}
                 disabled={index === 0}
                 onClick={() => onIndexChange(index - 1)}
@@ -278,7 +278,7 @@ export function ImageLightbox({
                 </span>
               </span>
               <Button
-                aria-label="Next image"
+                aria-label="next image"
                 className={FIELD_BUTTON}
                 disabled={index === images.length - 1}
                 onClick={() => onIndexChange(index + 1)}

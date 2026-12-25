@@ -396,12 +396,20 @@ export function CommitDetailView({
   return (
     <div className="flex h-full flex-col" aria-busy={Boolean(staleDim)}>
       <header className="flex flex-col gap-1 border-b px-4 py-3">
-        <h2 className={cn("text-sm font-medium", PLACEHOLDER_FADE, staleDim)}>
+        <h2
+          className={cn(
+            "verbatim",
+            "text-sm font-medium",
+            PLACEHOLDER_FADE,
+            staleDim,
+          )}
+        >
           {commit.subject}
         </h2>
         {commit.body && (
           <p
             className={cn(
+              "verbatim",
               "max-h-24 overflow-y-auto text-xs whitespace-pre-wrap text-muted-foreground",
               PLACEHOLDER_FADE,
               staleDim,
@@ -422,7 +430,7 @@ export function CommitDetailView({
               name={commit.author}
               email={commit.authorEmail}
             />
-            <span>{commit.author}</span>
+            <span className="verbatim">{commit.author}</span>
             <span>•</span>
             <span>
               <RelativeTime date={commit.date} />
@@ -433,7 +441,7 @@ export function CommitDetailView({
             type="button"
             className="inline-flex items-center gap-1 font-mono hover:text-foreground"
             onClick={copyHash}
-            title="Copy full hash"
+            title="copy full hash"
           >
             {hash.slice(0, 7)}
             <CopyIcon className="size-3" />
@@ -454,7 +462,7 @@ export function CommitDetailView({
                 <Button
                   variant="ghost"
                   size="icon-xs"
-                  aria-label="Commit actions"
+                  aria-label="commit actions"
                 />
               }
             >

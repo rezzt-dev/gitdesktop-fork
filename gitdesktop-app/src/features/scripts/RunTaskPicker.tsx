@@ -106,8 +106,8 @@ export function RunTaskPicker({
               setHighlight(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Run a task…"
-            aria-label="Search tasks"
+            placeholder="run a task…"
+            aria-label="search tasks"
           />
         </div>
         {items.length === 0 ? (

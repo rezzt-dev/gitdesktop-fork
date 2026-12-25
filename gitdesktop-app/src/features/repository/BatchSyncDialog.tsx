@@ -1,5 +1,6 @@
 import { ArrowDownIcon, ArrowsClockwiseIcon } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { listen } from "@tauri-apps/api/event";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -15,19 +16,21 @@ import { Spinner } from "@/components/ui/spinner";
 import { containsFolder, folderKey } from "@/features/repository-folders/model";
 import { useFolderLibrary } from "@/features/repository-folders/store";
 import { presentError } from "@/lib/error-summary";
-import {
-  gitFetch,
-  gitFetchRemote,
-  gitPull,
-  gitRemotes,
-  gitStatus,
-} from "@/lib/git/api";
 import { useFetchStatusStore } from "@/lib/git/auto-fetch";
 import { isOfflineNow } from "@/lib/offline-writes";
 import { type RecentRepo, repoDisplayName } from "@/lib/settings/api";
 import { useSettings } from "@/lib/settings/queries";
 import { promotionBlocksCheckout } from "@/lib/stores/worktree-removal";
+import { invoke } from "@/lib/tauri/invoke";
 import { useBatchSync } from "./batch-sync-store";
+
+interface BatchSyncEventPayload {
+  path: string;
+  state: "running" | "done" | "skipped" | "failed";
+  detail?: string | null;
+  fullError?: string | null;
+  fetchedOrigin: boolean;
+}
 
 type Result = {
   path: string;
@@ -119,124 +122,58 @@ function BatchSyncContent() {
       next[index] = { ...next[index], state, detail, fullError };
       setResults([...next]);
     };
+    const indexByPath = new Map(next.map((row, index) => [row.path, index]));
+    const runnablePaths: string[] = [];
     for (let index = 0; index < next.length; index++) {
       const repo = next[index];
-      if (stopRequested.current) {
-        update(index, "skipped", "Stopped before this repository.");
+      if (request.mode === "pull" && promotionBlocksCheckout(repo.path)) {
+        update(index, "skipped", "a worktree operation is still in progress.");
         continue;
       }
-      update(index, "running");
-      try {
-        if (isOfflineNow()) {
-          update(
-            index,
-            "skipped",
-            "Connection lost. Retry this batch when online.",
-          );
-          continue;
+      runnablePaths.push(repo.path);
+    }
+
+    const unlisten = await listen<BatchSyncEventPayload>(
+      "batch-sync-progress",
+      (event) => {
+        const payload = event.payload;
+        const index = indexByPath.get(payload.path);
+        if (index === undefined) return;
+        update(
+          index,
+          payload.state,
+          payload.detail ?? undefined,
+          payload.fullError ?? undefined,
+        );
+        if (payload.state !== "running") {
+          if (payload.fetchedOrigin) markFetched(payload.path);
+          void client.invalidateQueries({ queryKey: ["repo", payload.path] });
         }
-        const remotes = await gitRemotes(repo.path);
-        if (remotes.length === 0) {
-          update(index, "skipped", "No remote configured.");
-          continue;
-        }
-        if (request.mode === "pull") {
-          const before = await gitStatus(repo.path);
-          const head = before.branch;
-          if (head.detached || !head.name) {
-            update(index, "skipped", "Check out a branch before pulling.");
-            continue;
-          }
-          if (!head.oid) {
-            update(index, "skipped", "The current branch has no commits yet.");
-            continue;
-          }
-          if (!head.upstream || head.upstreamGone) {
-            update(
-              index,
-              "skipped",
-              "The current branch has no available upstream.",
-            );
-            continue;
-          }
-          const remote = remotes
-            .filter((name) => head.upstream?.startsWith(`${name}/`))
-            .sort((a, b) => b.length - a.length)[0];
-          if (!remote) {
-            update(
-              index,
-              "skipped",
-              "The branch's upstream remote is unavailable.",
-            );
-            continue;
-          }
-          await gitFetchRemote(repo.path, remote);
-          if (remote === "origin") markFetched(repo.path);
-          const status = await gitStatus(repo.path);
-          const current = status.branch;
-          if (
-            current.name !== head.name ||
-            current.upstream !== head.upstream
-          ) {
-            update(
-              index,
-              "skipped",
-              "The current branch changed during this batch.",
-            );
-            continue;
-          }
-          if (current.upstreamGone) {
-            update(
-              index,
-              "skipped",
-              "The upstream branch is no longer available.",
-            );
-            continue;
-          }
-          if (current.ahead > 0 && current.behind > 0) {
-            update(
-              index,
-              "skipped",
-              "Branches diverged. Resolve this repository individually.",
-            );
-            continue;
-          }
-          if (current.behind === 0) {
-            update(index, "done", "Already up to date.");
-            continue;
-          }
-          if (status.entries.length > 0) {
-            update(
-              index,
-              "skipped",
-              "Uncommitted changes. Commit or stash them first.",
-            );
-            continue;
-          }
-          if (promotionBlocksCheckout(repo.path)) {
-            update(
-              index,
-              "skipped",
-              "A worktree operation is still in progress.",
-            );
-            continue;
-          }
-          await gitPull(repo.path, "ffOnly");
-        } else {
-          if (remotes.includes("origin")) {
-            await gitFetchRemote(repo.path, "origin");
-            markFetched(repo.path);
-          } else {
-            await gitFetch(repo.path);
-          }
-        }
-        update(index, "done", request.mode === "pull" ? "Pulled." : "Fetched.");
-      } catch (error) {
-        const presentation = presentError(error);
-        update(index, "failed", presentation.summary, presentation.fullText);
-      } finally {
-        void client.invalidateQueries({ queryKey: ["repo", repo.path] });
+      },
+    );
+
+    try {
+      if (runnablePaths.length > 0) {
+        await invoke<BatchSyncEventPayload[]>("batch_sync_repos", {
+          repos: runnablePaths,
+          mode: request.mode,
+          concurrency: 4,
+        });
       }
+    } catch (error) {
+      const presentation = presentError(error);
+      for (const path of runnablePaths) {
+        const index = indexByPath.get(path);
+        if (index === undefined) continue;
+        if (
+          next[index].state === "pending" ||
+          next[index].state === "running"
+        ) {
+          update(index, "failed", presentation.summary, presentation.fullText);
+        }
+      }
+    } finally {
+      unlisten();
     }
     active.current = false;
     setRunning(false);
@@ -291,7 +228,7 @@ function BatchSyncContent() {
         <div
           className="max-h-72 overflow-y-auto border"
           role="list"
-          aria-label="Repository sync results"
+          aria-label="repository sync results"
         >
           {rows.length === 0 ? (
             <p className="p-4 text-xs text-muted-foreground">
@@ -357,6 +294,7 @@ function BatchSyncContent() {
               onClick={() => {
                 stopRequested.current = true;
                 setStopping(true);
+                void invoke("batch_sync_cancel").catch(() => undefined);
               }}
             >
               {stopping ? "Stopping…" : "Stop after current"}

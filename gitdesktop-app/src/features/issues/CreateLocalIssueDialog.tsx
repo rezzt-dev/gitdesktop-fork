@@ -205,7 +205,7 @@ export function CreateLocalIssueDialog({
               {(field) => (
                 <field.TextField
                   label="Title"
-                  placeholder="Summarize the issue"
+                  placeholder="summarize the issue"
                 />
               )}
             </form.AppField>
@@ -213,7 +213,7 @@ export function CreateLocalIssueDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Description"
-                  placeholder="Jot down rough notes, then draft with AI"
+                  placeholder="jot down rough notes, then draft with ai"
                   rows={8}
                   textareaClassName="max-h-72 min-h-24 resize-y font-mono"
                   actions={

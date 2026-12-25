@@ -137,7 +137,7 @@ export function CodeTodoDetailView({
         />
         {/* Attribution line for the TODO's blame — hidden while stale/absent. */}
         {todoLine && isRealCommit(todoLine.hash) && (
-          <p className="mt-2 text-xs text-muted-foreground">
+          <p className="verbatim mt-2 text-xs text-muted-foreground">
             Added by {todoLine.author}
             {todoLine.time && validEpochMs(todoLine.time * 1000) ? (
               <>

@@ -25,7 +25,7 @@ Los rasgos que hacen reconocible a Enki son:
 - Esquinas rectas en botones, campos, tarjetas, pestañas y paneles.
 - Bordes finos y diferencias discretas de luminosidad para separar superficies.
 - Titulares grandes frente a microetiquetas monoespaciadas y espaciadas.
-- Mayúsculas en numerosos títulos, etiquetas y acciones de interfaz.
+- Interfaz en minúsculas en GitDesktop-fork (Enki usa mayúsculas en origen; véase 4.3).
 - Inversión entre tinta y fondo en acciones destacadas y selección de texto.
 - Iconos funcionales, contadores pequeños y estados integrados en el propio contexto.
 - Movimiento breve, con un perfil alternativo de animaciones sutiles.
@@ -119,13 +119,13 @@ La aplicación distingue `DisplayFontFamily`, `InterfaceLabelFontFamily`, `Conte
 
 Son valores de los estilos globales; las vistas pueden redefinir tamaños para su contexto. El peso de `page-title` en la aplicación es `Bold`, aunque la referencia web describa titulares con peso 900. Los tamaños de la web no deben trasladarse a la aplicación como si ya fueran valores de Avalonia.
 
-### 4.3. Mayúsculas y legibilidad
+### 4.3. Minúsculas y legibilidad
 
-Numerosos títulos de página, etiquetas, botones y opciones se presentan en mayúsculas mediante conversores de texto. El espaciado amplio ayuda a distinguir las microetiquetas, mientras que el titular utiliza letras más próximas.
+**En GitDesktop-fork toda la interfaz propia se escribe en minúsculas**: títulos, etiquetas, botones, opciones, menús y atajos. Esta decisión sustituye a las mayúsculas que usa la aplicación Avalonia de Enki. El espaciado amplio sigue distinguiendo las microetiquetas, y el titular utiliza letras más próximas. La regla se aplica en `gitdesktop-app/src/App.css`.
 
-El cuerpo de las notas, las conversaciones, los nombres de usuario y los textos explicativos mantienen su escritura natural. La transformación de una etiqueta de interfaz no debe alterar el contenido almacenado de una nota ni un identificador técnico.
+El contenido nunca se transforma: rutas, diffs, ramas, repositorios, títulos, comentarios, nombres de usuario, texto escrito y mensajes de error se muestran tal como están. Los elementos que lo contienen se marcan con la clase `verbatim` o usan `font-mono`, reservada a datos.
 
-En castellano se conservan las tildes y la letra ñ, también en mayúsculas. El contenido largo se distribuye en líneas o se recorta con puntos suspensivos según el contexto. Los títulos completos y las acciones deben seguir siendo identificables al cambiar de fuente o aumentar el zoom.
+En castellano se conservan las tildes y la letra ñ. El contenido largo se distribuye en líneas o se recorta con puntos suspensivos según el contexto. Los títulos completos y las acciones deben seguir siendo identificables al cambiar de fuente o aumentar el zoom.
 
 ## 5. Geometría, separación y alineación
 

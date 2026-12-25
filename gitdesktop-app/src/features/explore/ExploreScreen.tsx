@@ -154,7 +154,7 @@ export function ExploreScreen() {
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label="Back"
+          aria-label="back"
           onClick={closeExplore}
         >
           <ArrowLeftIcon />
@@ -180,8 +180,8 @@ export function ExploreScreen() {
           value={rawQuery}
           onChange={(e) => setRawQuery(e.target.value)}
           onKeyDown={onInputKeyDown}
-          placeholder="Search repositories"
-          aria-label="Search repositories"
+          placeholder="search repositories"
+          aria-label="search repositories"
           role="combobox"
           aria-expanded={flatRepos.length > 0}
           // Same predicate as aria-expanded: the listbox only mounts in the
@@ -207,7 +207,7 @@ export function ExploreScreen() {
             value={sort}
             onValueChange={(v) => v && setSort(v as SortOption)}
           >
-            <SelectTrigger size="sm" aria-label="Sort results">
+            <SelectTrigger size="sm" aria-label="sort results">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -501,7 +501,7 @@ function ResultsList({
         className="min-h-0 flex-1 overflow-y-auto"
         role="listbox"
         id={EXPLORE_LISTBOX_ID}
-        aria-label="Search results"
+        aria-label="search results"
       >
         <div
           className="relative w-full"
@@ -521,7 +521,7 @@ function ResultsList({
                 style={{ transform: `translateY(${v.start}px)` }}
               >
                 {row.kind === "header" ? (
-                  <p className="bg-muted/50 px-3 pt-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                  <p className="bg-muted/50 px-3 pt-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground lowercase">
                     {row.owner}
                   </p>
                 ) : (

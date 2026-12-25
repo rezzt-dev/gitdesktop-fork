@@ -44,7 +44,7 @@ export function MarkdownViewToggle({
   onChange: (view: MarkdownDiffView) => void;
 }) {
   return (
-    <ButtonGroup aria-label="Markdown view">
+    <ButtonGroup aria-label="markdown view">
       <Button
         variant={view === "raw" ? "secondary" : "ghost"}
         size="xs"

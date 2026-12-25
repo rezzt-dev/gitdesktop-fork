@@ -87,7 +87,7 @@ export function ExploreResultRow({
         )}
       </span>
       {repo.description && (
-        <span className="truncate pl-[1.375rem] text-[11px] text-muted-foreground">
+        <span className="verbatim truncate pl-[1.375rem] text-[11px] text-muted-foreground">
           {repo.description}
         </span>
       )}

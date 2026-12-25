@@ -125,7 +125,7 @@ function ResearchHeader({ run }: { run: ResearchRun }) {
       </span>
       <span
         className="shrink-0 font-mono text-[11px] text-muted-foreground"
-        title="Agent and model running this research"
+        title="agent and model running this research"
       >
         {provider}
       </span>
@@ -137,7 +137,7 @@ function ResearchHeader({ run }: { run: ResearchRun }) {
         size="sm"
         className="shrink-0 gap-1.5 text-muted-foreground"
         onClick={() => setActiveResearch(null)}
-        title="Back to the agent surface (keeps this research)"
+        title="back to the agent surface (keeps this research)"
       >
         <ArrowLeftIcon className="size-3.5" />
         Back
@@ -146,8 +146,8 @@ function ResearchHeader({ run }: { run: ResearchRun }) {
         variant="ghost"
         size="icon-xs"
         className="shrink-0 text-muted-foreground"
-        aria-label="Dismiss this research"
-        title="Dismiss this research"
+        aria-label="dismiss this research"
+        title="dismiss this research"
         onClick={() => remove(run.id)}
       >
         <TrashIcon className="size-4" />
@@ -180,7 +180,7 @@ function IntentPicker({
     >
       <SelectTrigger
         size="sm"
-        aria-label="Research intent"
+        aria-label="research intent"
         className="w-auto gap-1 border-0 text-muted-foreground shadow-none hover:bg-muted dark:bg-transparent"
       >
         <BinocularsIcon className="size-3.5" />
@@ -274,7 +274,7 @@ export function ResearchComposer({
               }
             }}
             placeholder={copy.placeholder}
-            aria-label="Describe a topic to research"
+            aria-label="describe a topic to research"
             className="max-h-48 min-h-16 w-full resize-none bg-transparent text-xs leading-relaxed outline-none placeholder:text-muted-foreground"
           />
           <p className="text-[11px] leading-relaxed text-muted-foreground">
@@ -549,7 +549,7 @@ function ResearchResult({ run }: { run: ResearchRun }) {
             {costUsd != null && (
               <span
                 className="text-[11px] text-muted-foreground tabular-nums"
-                title="Estimated cost of this research run"
+                title="estimated cost of this research run"
               >
                 {formatUsd(costUsd)}
               </span>
@@ -569,7 +569,7 @@ function ResearchResult({ run }: { run: ResearchRun }) {
                   onClick={() =>
                     copyText(assembleSessionReport(run), "Report copied")
                   }
-                  title="Copy the report (with the session history) to the clipboard"
+                  title="copy the report (with the session history) to the clipboard"
                 >
                   <CopyIcon className="size-3.5" />
                   Copy
@@ -670,8 +670,8 @@ function ResearchFollowUp({ run }: { run: ResearchRun }) {
         }}
         rows={1}
         disabled={run.generating}
-        placeholder="Dig deeper, or steer the research…"
-        aria-label="Continue the research"
+        placeholder="dig deeper, or steer the research…"
+        aria-label="continue the research"
         className="max-h-32 min-h-9 w-full resize-none overflow-y-auto bg-transparent text-xs leading-relaxed outline-none placeholder:text-muted-foreground disabled:opacity-60"
       />
       <div className="flex items-center gap-2 border-t pt-2">
@@ -679,7 +679,7 @@ function ResearchFollowUp({ run }: { run: ResearchRun }) {
         {/* The agent is fixed for the conversation — a quiet label, not a picker. */}
         <span
           className="shrink-0 text-[11px] text-muted-foreground"
-          title="The agent can't change mid-conversation"
+          title="the agent can't change mid-conversation"
         >
           {AGENT_LABEL[run.agent]}
         </span>

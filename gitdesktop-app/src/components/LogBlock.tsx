@@ -32,7 +32,7 @@ export function LogBlock({
           <button
             type="button"
             onClick={() => copyText(trimmed, "Logs copied")}
-            title="Copy logs"
+            title="copy logs"
             className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
           >
             <CopyIcon className="size-3" />

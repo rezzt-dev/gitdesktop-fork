@@ -81,6 +81,8 @@ export function toastComposedError(opts: {
     composedErrorPresentation(title, errors, headings, link),
   );
   toast.error(title, {
+    // The headline carries raw tool output (paths, refs): keep its casing.
+    classNames: { title: "verbatim" },
     description,
     duration: duration ?? 8000,
     action: link
@@ -115,6 +117,7 @@ export function ignoreToast(
 function showErrorToast(e: unknown, note: string | undefined) {
   const presentation = presentError(e);
   toast.error(presentation.summary, {
+    classNames: { title: "verbatim" },
     description: note,
     duration: 8000,
     action: errorToastAction(presentation),

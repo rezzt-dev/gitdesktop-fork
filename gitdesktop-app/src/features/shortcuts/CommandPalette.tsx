@@ -85,8 +85,8 @@ export function CommandPalette({
               setHighlight(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Type a command…"
-            aria-label="Search commands"
+            placeholder="type a command…"
+            aria-label="search commands"
           />
         </div>
         {items.length === 0 ? (

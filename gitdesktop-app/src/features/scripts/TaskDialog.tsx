@@ -355,7 +355,7 @@ export function TaskDialog({
 
   async function choose() {
     const picked = await openDialog({
-      title: "Choose a script to run",
+      title: "choose a script to run",
       defaultPath: repoPath ?? undefined,
     });
     if (typeof picked !== "string") return;
@@ -501,7 +501,7 @@ export function TaskDialog({
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Release"
+              placeholder="release"
               autoComplete="off"
             />
           </div>
@@ -595,7 +595,7 @@ export function TaskDialog({
             id="task-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What running this does, in a sentence"
+            placeholder="what running this does, in a sentence"
             autoComplete="off"
           />
         </div>
@@ -678,7 +678,7 @@ export function TaskDialog({
                 className="text-muted-foreground"
                 disabled={!canAnalyze || analyzeBlockedReason !== null}
                 reason={analyzeBlockedReason ?? analyzeEmptyReason}
-                title="Read the script and fill in the name, description, and documented arguments"
+                title="read the script and fill in the name, description, and documented arguments"
                 onClick={runAnalyze}
               >
                 <SparkleIcon data-icon="inline-start" />
@@ -763,7 +763,7 @@ export function TaskDialog({
                       variant="ghost"
                       size="xs"
                       className="text-muted-foreground"
-                      title="Connect an AI provider to generate scripts"
+                      title="connect an ai provider to generate scripts"
                       onClick={() => {
                         onOpenChange(false);
                         openSettings("ai");
@@ -801,7 +801,7 @@ export function TaskDialog({
                       runGenerate();
                     }
                   }}
-                  placeholder="Describe what the script should do…"
+                  placeholder="describe what the script should do…"
                   autoComplete="off"
                 />
                 <Button
@@ -894,7 +894,7 @@ export function TaskDialog({
                 onChange={(e) =>
                   updateRow(row.key, { description: e.target.value })
                 }
-                placeholder="What it does"
+                placeholder="what it does"
                 autoComplete="off"
                 aria-label={`Argument ${index + 1} description`}
               />

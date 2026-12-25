@@ -253,7 +253,7 @@ export function TitleCell({
       ) : (
         <span
           data-title-open=""
-          className="min-w-0 cursor-pointer truncate font-medium hover:underline"
+          className="verbatim min-w-0 cursor-pointer truncate font-medium hover:underline"
           onMouseEnter={clipTitleFromText}
         >
           {content.title}

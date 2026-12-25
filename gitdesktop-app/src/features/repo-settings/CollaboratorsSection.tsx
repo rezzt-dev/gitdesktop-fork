@@ -195,7 +195,7 @@ export function CollaboratorsSection({
             data-confirm-fallback
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="GitHub username"
+            placeholder="github username"
             autoComplete="off"
             spellCheck={false}
             onKeyDown={(e) => {
@@ -255,7 +255,7 @@ export function CollaboratorsSection({
       >
         <div
           role="listbox"
-          aria-label="Collaborators"
+          aria-label="collaborators"
           tabIndex={0}
           className="space-y-2 rounded-md outline-none focus-visible:ring-1 focus-visible:ring-ring"
           onKeyDown={listKeyboardNav({
@@ -498,7 +498,7 @@ function PersonRow({
               variant="ghost"
               className="text-muted-foreground hover:text-destructive"
               onClick={onConfirm}
-              title="Remove"
+              title="remove"
               aria-label={`Remove ${login}`}
             >
               <XIcon />

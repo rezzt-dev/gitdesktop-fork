@@ -137,7 +137,7 @@ export function ReactionBar({
             <DisabledReasonButton
               variant="ghost"
               size="icon-xs"
-              aria-label="Add reaction"
+              aria-label="add reaction"
               disabled={disabled}
               reason={reason}
               className="text-muted-foreground hover:text-foreground data-popup-open:text-foreground"

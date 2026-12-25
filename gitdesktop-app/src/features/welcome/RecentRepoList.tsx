@@ -18,7 +18,7 @@ export function RecentRepoList() {
     // box takes whatever the heading leaves and the list scrolls inside it.
     <div className="flex h-full min-w-0 flex-col gap-2">
       <div className="flex shrink-0 items-baseline justify-between gap-2 px-1">
-        <h2 className="font-heading text-sm font-medium">Repositories</h2>
+        <h2 className="section-title">Repositories</h2>
         {recents.length > 0 && (
           <span className="text-[11px] tabular-nums text-muted-foreground">
             {recents.length}

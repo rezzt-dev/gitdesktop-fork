@@ -100,11 +100,11 @@ export const TerminalSection = withForm({
 
     async function choose() {
       const picked = await openDialog({
-        title: "Choose a terminal program",
+        title: "choose a terminal program",
         // Windows programs are .exe/.cmd/.bat; macOS terminals are `.app`
         // bundles and Linux ones are bare binaries, so don't filter there.
         filters: isWindows
-          ? [{ name: "Programs", extensions: ["exe", "cmd", "bat"] }]
+          ? [{ name: "programs", extensions: ["exe", "cmd", "bat"] }]
           : undefined,
       });
       if (picked) setTerminal("custom", picked);
@@ -140,13 +140,13 @@ export const TerminalSection = withForm({
               }
             }}
           >
-            <SelectTrigger id="terminal-select" className="w-full">
+            <SelectTrigger id="terminal-select" className="w-full max-w-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={DEFAULT}>{DEFAULT_LABEL}</SelectItem>
               {terminals.map((t) => (
-                <SelectItem key={t.id} value={t.id}>
+                <SelectItem className="verbatim" key={t.id} value={t.id}>
                   {t.name}
                 </SelectItem>
               ))}

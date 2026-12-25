@@ -613,7 +613,7 @@ export function CreateIssueDialog({
                     <Button
                       variant="outline"
                       size="xs"
-                      aria-label="Add labels"
+                      aria-label="add labels"
                     />
                   }
                 >
@@ -655,7 +655,10 @@ export function CreateIssueDialog({
                             className="size-2 shrink-0 rounded-full"
                             style={{ backgroundColor: `#${label.color}` }}
                           />
-                          <span className="flex-1 truncate" title={label.name}>
+                          <span
+                            className="verbatim flex-1 truncate"
+                            title={label.name}
+                          >
                             {label.name}
                           </span>
                         </label>
@@ -689,7 +692,7 @@ export function CreateIssueDialog({
               {(field) => (
                 <field.TextField
                   label="Title"
-                  placeholder="Summarize the issue"
+                  placeholder="summarize the issue"
                   // Explicit now that pickers sit above it. The dialog used to
                   // land focus here by accident — the title was simply the first
                   // focusable thing in the body — and the reorder would otherwise
@@ -702,7 +705,7 @@ export function CreateIssueDialog({
               {(field) => (
                 <field.MarkdownField
                   label="Description"
-                  placeholder="Jot down rough notes, then draft with AI"
+                  placeholder="jot down rough notes, then draft with ai"
                   rows={8}
                   textareaClassName="max-h-72 min-h-24 resize-y font-mono"
                   actions={
@@ -880,7 +883,7 @@ function ProjectPickRow({
           left to clear it, so the node itself is replaced instead. */}
       <span
         key={blockedReason === null ? "live" : "held"}
-        className="min-w-0 flex-1 truncate"
+        className="verbatim min-w-0 flex-1 truncate"
         onMouseEnter={blockedReason === null ? clipTitleFromText : undefined}
       >
         {project.title}
@@ -1043,7 +1046,7 @@ function ProjectsField({
                 data-add-project-trigger=""
                 variant="outline"
                 size="xs"
-                aria-label="Add to project"
+                aria-label="add to project"
               />
             }
           >
@@ -1119,7 +1122,7 @@ function ProjectsField({
                   className="inline-flex cursor-default items-center gap-1 rounded-none outline-none focus-visible:ring-1 focus-visible:ring-ring/50"
                 >
                   <span
-                    className="max-w-40 truncate"
+                    className="verbatim max-w-40 truncate"
                     onMouseEnter={clipTitleFromText}
                   >
                     {project.title}

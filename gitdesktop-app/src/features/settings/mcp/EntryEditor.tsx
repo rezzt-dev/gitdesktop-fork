@@ -97,7 +97,7 @@ export function EntryEditor({
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Remove"
+                aria-label="remove"
                 onClick={() => onRemove(row.rowId)}
               >
                 <XIcon />

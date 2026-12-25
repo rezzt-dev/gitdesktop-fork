@@ -102,7 +102,7 @@ export function TaskRunView() {
             size="xs"
             variant="ghost"
             onClick={() => ptyClose(ptyId).catch(() => undefined)}
-            title="Stop the running task"
+            title="stop the running task"
           >
             <StopIcon data-icon="inline-start" />
             Stop
@@ -113,7 +113,7 @@ export function TaskRunView() {
               size="xs"
               variant="ghost"
               onClick={rerun}
-              title="Run this task again"
+              title="run this task again"
             >
               <ArrowClockwiseIcon data-icon="inline-start" />
               Rerun
@@ -123,8 +123,8 @@ export function TaskRunView() {
               variant="ghost"
               className="text-muted-foreground"
               onClick={clear}
-              title="Clear the run"
-              aria-label="Clear the run"
+              title="clear the run"
+              aria-label="clear the run"
             >
               <XIcon />
             </Button>

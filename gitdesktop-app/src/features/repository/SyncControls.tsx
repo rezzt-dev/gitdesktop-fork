@@ -697,7 +697,7 @@ export function SyncControls({ repoPath }: { repoPath: string }) {
           adjacency magic (it has now misfired on two arrangements). The group's
           `*:focus-visible:z-10` also can't reach the Buttons through the spans,
           so each Button carries `focus-visible:relative focus-visible:z-10`. */}
-      <ButtonGroup aria-label="Sync actions">
+      <ButtonGroup aria-label="sync actions">
         <DisabledReasonButton
           variant="outline"
           size="sm"
@@ -707,7 +707,7 @@ export function SyncControls({ repoPath }: { repoPath: string }) {
           disabled={sync.fetch.disabled}
           reason={sync.fetch.reason}
           title={fetchHintTitle}
-          aria-label="Fetch"
+          aria-label="fetch"
           aria-keyshortcuts={fetchKeyshortcuts}
           // max-md:pr-1.5 re-centers the glyph once the label is hidden: the
           // sm size is px-2.5 and the leading-icon rule already pulls the left
@@ -763,7 +763,7 @@ export function SyncControls({ repoPath }: { repoPath: string }) {
               <DisabledReasonButton
                 variant="outline"
                 size="sm"
-                aria-label="Pull options"
+                aria-label="pull options"
                 // Reachable whenever there's a menu item to show: the pull
                 // reconcile options (need a tracking upstream) or "Update from
                 // upstream" (needs the fork's upstream remote).

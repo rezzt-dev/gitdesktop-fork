@@ -96,7 +96,7 @@ export function BitbucketDefaultReviewersSection({
       >
         <div
           role="listbox"
-          aria-label="Default reviewers"
+          aria-label="default reviewers"
           tabIndex={0}
           className="space-y-2 rounded-md outline-none focus-visible:ring-1 focus-visible:ring-ring"
           onKeyDown={listKeyboardNav({
@@ -191,7 +191,7 @@ function ReviewerRow({
           variant="ghost"
           className="text-muted-foreground hover:text-destructive"
           onClick={onConfirm}
-          title="Remove"
+          title="remove"
           aria-label={`Remove ${rowName}`}
         >
           <XIcon />
@@ -272,7 +272,7 @@ function AddReviewerPopover({
             reason={heldReason}
           />
         }
-        aria-label="Add default reviewer"
+        aria-label="add default reviewer"
         data-confirm-fallback
       >
         {pending ? (
@@ -293,7 +293,7 @@ function AddReviewerPopover({
                 setActiveIndex(0);
               }}
               onKeyDown={onInputKeyDown}
-              placeholder="Search workspace members"
+              placeholder="search workspace members"
               autoComplete="off"
               role="combobox"
               aria-expanded={optionCount > 0}
@@ -305,7 +305,7 @@ function AddReviewerPopover({
             <div
               id="bb-reviewer-options"
               role="listbox"
-              aria-label="Member suggestions"
+              aria-label="member suggestions"
               className="mt-2 space-y-px"
             >
               {candidates.isPending && (

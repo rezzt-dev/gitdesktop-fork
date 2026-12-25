@@ -49,7 +49,7 @@ export function PendingPrRow({ create }: { create: PrCreate }) {
         ) : (
           <Spinner aria-hidden className="size-3 shrink-0" />
         )}
-        <span className="min-w-0 truncate" title={create.title}>
+        <span className="verbatim min-w-0 truncate" title={create.title}>
           {create.title}
         </span>
         {create.draft && <Badge variant="secondary">Draft</Badge>}

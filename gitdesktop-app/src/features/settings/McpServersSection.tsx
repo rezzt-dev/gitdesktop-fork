@@ -264,7 +264,7 @@ export const McpServersSection = withForm({
               variant="ghost"
               size="sm"
               onClick={() => setBrowseOpen(true)}
-              title="Browse the MCP registry and GitHub for servers"
+              title="browse the mcp registry and github for servers"
             >
               <MagnifyingGlassIcon data-icon="inline-start" /> Browse
             </Button>
@@ -272,7 +272,7 @@ export const McpServersSection = withForm({
               variant="ghost"
               size="sm"
               onClick={() => setImportOpen(true)}
-              title="Import servers you've already configured (.mcp.json / global)"
+              title="import servers you've already configured (.mcp.json / global)"
             >
               <DownloadSimpleIcon data-icon="inline-start" /> Import
             </Button>
@@ -303,7 +303,7 @@ export const McpServersSection = withForm({
               >
                 {showHeaders && (
                   <div className="space-y-0.5">
-                    <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                    <p className="text-[11px] font-medium tracking-wide text-muted-foreground lowercase">
                       {g.label}
                     </p>
                     {g.hint && (
@@ -363,7 +363,7 @@ export const McpServersSection = withForm({
                       >
                         {server.name}
                       </span>
-                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground uppercase">
+                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground lowercase">
                         {server.transport}
                       </span>
                       {incomplete && (

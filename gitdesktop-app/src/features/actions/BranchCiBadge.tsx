@@ -67,7 +67,7 @@ export function BranchCiBadge({ repoPath }: { repoPath: string }) {
         conclusion={run.conclusion}
         className="size-3.5"
       />
-      <span className="hidden min-w-0 max-w-32 truncate @4xl/repo-header:inline">
+      <span className="verbatim hidden min-w-0 max-w-32 truncate @4xl/repo-header:inline">
         {run.workflowName}
       </span>
     </button>

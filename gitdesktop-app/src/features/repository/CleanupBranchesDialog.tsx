@@ -599,7 +599,7 @@ export function CleanupBranchesDialog({
             <div
               className="inline-flex rounded-none ring-1 ring-border"
               role="group"
-              aria-label="Cleanup action"
+              aria-label="cleanup action"
             >
               {(["archive", "delete"] as const).map((m) => (
                 <button
@@ -609,7 +609,7 @@ export function CleanupBranchesDialog({
                   aria-pressed={mode === m}
                   onClick={() => changeMode(m)}
                   className={cn(
-                    "px-3 py-1 text-xs capitalize transition-colors first:border-r first:border-border disabled:opacity-50",
+                    "px-3 py-1 text-xs lowercase transition-colors first:border-r first:border-border disabled:opacity-50",
                     mode === m
                       ? m === "delete"
                         ? "bg-destructive text-white"
@@ -627,7 +627,7 @@ export function CleanupBranchesDialog({
               <div
                 className="inline-flex rounded-none ring-1 ring-border"
                 role="group"
-                aria-label="Inactivity window in days"
+                aria-label="inactivity window in days"
               >
                 {AGE_WINDOWS.map((d) => (
                   <button
@@ -637,6 +637,7 @@ export function CleanupBranchesDialog({
                     aria-pressed={windowDays === d}
                     onClick={() => changeWindow(d)}
                     className={cn(
+                      "verbatim",
                       "px-2 py-1 tabular-nums transition-colors not-last:border-r not-last:border-border disabled:opacity-50",
                       windowDays === d
                         ? "bg-primary text-primary-foreground"
@@ -819,7 +820,7 @@ export function CleanupBranchesDialog({
                         disabled={running}
                         onCheckedChange={() => toggle(name)}
                       />
-                      <span className="min-w-0 flex-1 truncate font-mono">
+                      <span className="verbatim min-w-0 flex-1 truncate font-mono">
                         {name}
                       </span>
                       <span className="flex shrink-0 items-center gap-2">
@@ -863,7 +864,7 @@ export function CleanupBranchesDialog({
       <ConfirmDialog
         open={confirmDelete}
         onCancel={() => setConfirmDelete(false)}
-        title="Delete branches?"
+        title="delete branches?"
         body={
           <>
             Permanently deletes {pluralBranches(selectedCount)}, including

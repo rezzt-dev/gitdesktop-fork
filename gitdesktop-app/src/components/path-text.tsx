@@ -74,7 +74,13 @@ export function PathText({
       className={cn("flex min-w-0 font-mono", className)}
       onMouseEnter={onMouseEnter}
     >
-      {dir ? <span className="min-w-0 truncate">{dir}</span> : null}
+      {dir ? (
+        <span
+          className={cn("truncate", dir.length > 2 ? "min-w-[2ch]" : "min-w-0")}
+        >
+          {dir}
+        </span>
+      ) : null}
       {/* max-w-full + truncate is the degradation path for a lone filename with
           no head to give: it end-ellipses instead of overflowing the row. */}
       <span className="max-w-full shrink-0 truncate">

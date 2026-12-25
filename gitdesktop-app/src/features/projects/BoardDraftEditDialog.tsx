@@ -179,7 +179,7 @@ export function BoardDraftEditDialog({
               validators={{ onChange: ({ value }) => required(value) }}
             >
               {(field) => (
-                <field.TextField label="Title" placeholder="Name the note" />
+                <field.TextField label="Title" placeholder="name the note" />
               )}
             </form.AppField>
             <form.AppField name="body">

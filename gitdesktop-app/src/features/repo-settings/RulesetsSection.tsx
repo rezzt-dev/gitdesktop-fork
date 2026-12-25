@@ -473,7 +473,7 @@ function RulesetList({
                 </p>
               </div>
               {org ? (
-                <Badge variant="secondary" className="capitalize">
+                <Badge variant="secondary" className="lowercase">
                   {rs.enforcement}
                 </Badge>
               ) : confirming === rs.id ? (
@@ -513,7 +513,7 @@ function RulesetList({
                     size="sm"
                     variant="ghost"
                     className="text-muted-foreground hover:text-destructive"
-                    title="Delete"
+                    title="delete"
                     aria-label={`Delete ruleset ${rs.name}`}
                     onClick={() => setConfirming(rs.id)}
                   >
@@ -657,7 +657,7 @@ function RulesetForm({
             id="ruleset-name"
             value={d.name}
             onChange={(e) => set("name", e.target.value)}
-            placeholder="e.g. Protect main"
+            placeholder="e.g. protect main"
             autoComplete="off"
           />
         </div>

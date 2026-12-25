@@ -208,7 +208,7 @@ export function useCommitLineAnchors(
                     Lines {c.startLine}–{line}
                   </span>
                 )}
-                <p className="text-[11px] font-medium">{c.author}</p>
+                <p className="verbatim text-[11px] font-medium">{c.author}</p>
               </div>
               <Markdown refs={bodyRefs}>{c.body}</Markdown>
             </div>
@@ -620,7 +620,7 @@ export function CommitComments({
       {canComment && (
         <CommentComposer
           ariaLabel="Comment on this commit"
-          placeholder="Leave a comment…"
+          placeholder="leave a comment…"
           value={draft.value}
           onChange={draft.set}
           onSubmit={() => void submit()}
@@ -751,7 +751,7 @@ export function CommitLineComposer({
       )}
       <MarkdownEditor
         aria-label={`Comment on ${anchorLabel}`}
-        placeholder="Leave a comment…"
+        placeholder="leave a comment…"
         value={body}
         onChange={setBody}
         onKeyDown={(e) => {
